@@ -51,6 +51,7 @@ record ruff-format         "$PY" -m ruff format --check .
 record mypy-strict         "$PY" -m mypy
 record bandit              "$PY" -m bandit -c pyproject.toml -r src
 record secret-scan         "$PY" scripts/scan_secrets.py
+record colour-contrast     "$PY" scripts/check_contrast.py
 record pip-audit           "$PY" -m pip_audit -r requirements/ci.txt --require-hashes \
                              --disable-pip --progress-spinner off
 record suites-verify       env PYTHONPATH=src "$PY" -m agent_eval_harness.cli suites verify

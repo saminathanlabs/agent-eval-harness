@@ -55,6 +55,10 @@ jobs:
       - name: Secret scan
         run: python scripts/scan_secrets.py
 
+      # Standard library only. Text 4.5:1, marks and button borders 3:1 (design spec section 8).
+      - name: Dashboard colour contrast
+        run: python scripts/check_contrast.py
+
       - name: Install locked dependencies
         id: install
         if: ${{ !cancelled() }}

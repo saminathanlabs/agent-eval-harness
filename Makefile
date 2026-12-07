@@ -32,8 +32,9 @@ format-check: ## Ruff format check (whole repository, also run in CI)
 type: ## Mypy, strict, settings from pyproject.toml
 	$(PY) -m mypy
 
-security: ## Secret scan, bandit and pip-audit of the locked requirements
+security: ## Secret scan, dashboard contrast, bandit and pip-audit of the locked requirements
 	$(PY) scripts/scan_secrets.py
+	$(PY) scripts/check_contrast.py
 	$(PY) -m bandit -c pyproject.toml -r src
 	$(PY) -m pip_audit -r requirements/ci.txt --require-hashes --disable-pip --progress-spinner off
 
