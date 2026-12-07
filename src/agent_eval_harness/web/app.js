@@ -552,6 +552,8 @@
       R = payload.report; G = payload.gates || {};
       if (!R || R.schema_version !== 1 || typeof R.configs !== "object") { throw new Error("schema"); }
     } catch (err) {
+      document.getElementById("meta").textContent = "Report data unreadable";
+      document.getElementById("all-tables").hidden = true;
       add(main, add(el("div", "wrap"), el("div", "banner", "The report data in this file could not be read, so no charts are shown. Open report.md next to this file instead.")));
       return;
     }

@@ -9,10 +9,12 @@ It opens the dashboard in headless Chromium with Playwright and, at 1440, 768,
 * checks for horizontal overflow, console errors, page errors and network requests,
 * walks the page with the Tab key and checks every stop shows a focus ring,
 * opens and closes the table views, one by one and with "Show all tables",
-* shows a chart tooltip by pointer and by keyboard focus.
+* shows a chart tooltip by pointer and by keyboard focus and checks its value,
+* checks every button is at least 44 px tall.
 
 It also checks reduced motion (the hero animation stops), compares numbers on the
-page with report.json, and builds a second dashboard from a copy of the report
+page with report.json, checks the missing-section, unreadable-data and
+JavaScript-off states, and builds a second dashboard from a copy of the report
 whose strings are hostile markup, to show none of it runs.
 
 Results go to OUT_DIR/browser-check.json and the screenshots to OUT_DIR. Exit 0
@@ -216,6 +218,18 @@ async def run(args: argparse.Namespace) -> int:
                 bool(hover_tip) and bool(focus_tip) and hidden,
                 (hover_tip or "")[:80],
             )
+            rate = report["taubench"]["runs"]["gpt-4o/retail"]["estimate"]["rate"]
+            log.check(
+                f"{width}px: tooltip value matches report.json and the table view",
+                f"{100 * rate:.1f}%" in (hover_tip or ""),
+                f"{100 * rate:.1f}%",
+            )
+            small = await page.evaluate(
+                "[...document.querySelectorAll('button')]"
+                ".map((b) => b.getBoundingClientRect())"
+                ".filter((r) => r.width > 0 && r.height < 44).length"
+            )
+            log.check(f"{width}px: every button is at least 44 px tall", small == 0, f"{small}")
             await ctx.close()
 
         # Reduced motion: the hero loop must stop after its first frame.
@@ -248,6 +262,53 @@ async def run(args: argparse.Namespace) -> int:
         for label, value in wanted.items():
             log.check(f"page shows report.json {label}", value in text, value)
         await ctx.close()
+
+        # Empty, broken and script-less states.
+        partial = copy.deepcopy(report)
+        partial.pop("taubench", None)
+        state = out / "state-dashboard.html"
+        state.write_text(build_dashboard(partial), encoding="utf-8")
+        ctx, page, _, errors, *_ = await open_page(browser, state.resolve().as_uri(), 1440)
+        text = await page.inner_text("body")
+        log.check(
+            "a missing section shows a one-line note instead of an empty chart",
+            "No τ-bench data in this report" in text and not errors,
+            "τ-bench removed from the report",
+        )
+        await ctx.close()
+        html = build_dashboard(report)
+        start = html.index('id="report-data">') + len('id="report-data">')
+        state.write_text(html[:start] + "{not json" + html[html.index("</script>", start) :])
+        ctx, page, *_ = await open_page(browser, state.resolve().as_uri(), 1440)
+        text = await page.inner_text("body")
+        charts = await page.locator(".chart").count()
+        meta = await page.inner_text("#meta")
+        button_shown = await page.locator("#all-tables").is_visible()
+        log.check(
+            "unreadable report data shows a banner and no charts",
+            "could not be read" in text and charts == 0,
+            f"{charts} charts drawn",
+        )
+        log.check(
+            "unreadable report data says so in the header and hides the table button",
+            meta == "Report data unreadable" and not button_shown,
+            f"header {meta!r}, table button shown {button_shown}",
+        )
+        await page.screenshot(path=str(out / "state-unreadable-data.png"))
+        await ctx.close()
+        context = await browser.new_context(
+            viewport={"width": 1440, "height": 900}, java_script_enabled=False
+        )
+        page = await context.new_page()
+        await page.goto(dashboard.as_uri())
+        text = await page.inner_text("body")
+        log.check(
+            "with JavaScript off the page points to report.md",
+            "needs JavaScript" in text and "report.md" in text,
+            "noscript note",
+        )
+        await context.close()
+        state.unlink()
 
         # Hostile strings: build a second dashboard and make sure nothing runs.
         evil = copy.deepcopy(report)
