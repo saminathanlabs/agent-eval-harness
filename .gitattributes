@@ -1,0 +1,9 @@
+# Keep LF line endings on every platform. Several files are checked by SHA-256,
+# and a CRLF checkout on Windows would change their bytes and fail the check.
+* text=auto eol=lf
+
+# Pinned datasets stay byte-for-byte as published and are never converted.
+src/agent_eval_harness/data/** -text
+
+*.png binary
+*.jpg binary

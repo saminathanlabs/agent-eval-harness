@@ -29,7 +29,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1
 WORKDIR /src
 # .gitignore is copied so hatchling applies the same file exclusions as a local build.
-COPY pyproject.toml README.md LICENSE .gitignore ./
+# LICENSE and NOTICE go into the wheel, so the image carries the third-party notices.
+COPY pyproject.toml README.md LICENSE NOTICE .gitignore ./
 COPY src ./src
 RUN python -m pip wheel --no-deps -w /dist .
 

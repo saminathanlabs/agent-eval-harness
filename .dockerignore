@@ -1,5 +1,5 @@
 # Keep the build context small and free of secrets, history and local state.
-# The Dockerfile copies only pyproject.toml, README.md, LICENSE, .gitignore, src/ and configs/.
+# The Dockerfile copies only pyproject.toml, README.md, LICENSE, NOTICE, .gitignore, src/ and configs/.
 
 # VCS and CI
 .git
