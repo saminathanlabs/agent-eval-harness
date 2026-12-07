@@ -1,0 +1,40 @@
+# Live Claude run. NOT RUN in this repository: it calls a paid API.
+# To run it you must, on purpose:
+#   1. set ANTHROPIC_API_KEY (or sign in with the SDK's supported method),
+#   2. set allow_paid: true and a positive budget_usd here, or export
+#      AEH_ALLOW_PAID=1 and AEH_BUDGET_USD=<dollars>.
+# The runner reserves the worst-case cost of each attempt before it starts and
+# stops scheduling attempts when the budget is spent.
+schema_version: 1
+name: live-anthropic
+suites: [ops, bfcl]
+attempts: 5
+seed: 20261207
+fault_rate: 0.1
+deadline_s: 120
+concurrency: 4
+budget_usd: 0
+allow_paid: false
+max_input_tokens_per_call: 20000
+output_dir: runs/live-anthropic
+agents:
+  - name: opus-5-5
+    provider: anthropic
+    model: claude-opus-5-5
+    effort: medium
+    max_tokens: 4096
+    label: "Claude Opus 5.5, effort medium (live)"
+  - name: sonnet-5-5
+    provider: anthropic
+    model: claude-sonnet-5-5
+    effort: medium
+    max_tokens: 4096
+    label: "Claude Sonnet 5.5, effort medium (live)"
+  - name: haiku-5-5
+    provider: anthropic
+    model: claude-haiku-5-5
+    effort: medium
+    max_tokens: 4096
+    label: "Claude Haiku 5.5, effort medium (live)"
+judge:
+  kind: none

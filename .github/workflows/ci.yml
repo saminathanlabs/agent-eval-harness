@@ -1,0 +1,220 @@
+# CI for agent-eval-harness.
+#
+# Ground rules:
+#   * Read-only token, no secrets, no pull_request_target: nothing here can write to
+#     the repository or reach a paid API. The anthropic extra is never installed and
+#     the harness's own paid-run switch is held off below.
+#   * Every dependency comes from the hash-locked requirements/ci.txt.
+#   * Every action is pinned to a full commit SHA (tag in the trailing comment). The
+#     SHAs were read from each action's own git tags on github.com.
+
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  PYTHONUNBUFFERED: "1"
+  # Belt and braces: no API key is ever set in CI and the anthropic extra is not
+  # installed; these also keep the harness's own paid-run switch off.
+  AEH_ALLOW_PAID: "0"
+  AEH_BUDGET_USD: "0"
+
+jobs:
+  quality:
+    name: Lint, types and security
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements/ci.txt
+
+      # Standard library only, so it runs before anything is installed.
+      - name: Secret scan
+        run: python scripts/scan_secrets.py
+
+      - name: Install locked dependencies
+        id: install
+        if: ${{ !cancelled() }}
+        run: |
+          python -m pip install --require-hashes -r requirements/ci.txt
+          python -m pip install --no-deps -e .
+
+      # The checks below run even if an earlier check failed, so one run shows every problem.
+      - name: Ruff lint
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: ruff check --output-format=github .
+
+      # `ruff format --check src` is left out on purpose: src/ is not ruff-formatted yet.
+      # Add it (or run `make format-check`) once the code has been formatted.
+
+      - name: Mypy (strict, settings from pyproject.toml)
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: mypy
+
+      - name: Bandit
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: bandit -c pyproject.toml -r src
+
+      - name: pip-audit (locked requirements)
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: pip-audit -r requirements/ci.txt --require-hashes --disable-pip --progress-spinner off
+
+  test:
+    name: Tests (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: requirements/ci.txt
+
+      - name: Install locked dependencies
+        run: |
+          python -m pip install --require-hashes -r requirements/ci.txt
+          python -m pip install --no-deps -e .
+
+      - name: Pytest with coverage
+        run: pytest --cov=agent_eval_harness --cov-report=term-missing --cov-fail-under=85
+
+  gate-demo:
+    name: Regression gate demo
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements/ci.txt
+
+      - name: Install locked dependencies
+        run: |
+          python -m pip install --require-hashes -r requirements/ci.txt
+          python -m pip install --no-deps .
+
+      # Offline fixtures only. The command exits non-zero unless the no-op gate passes
+      # and the planted-regression gate blocks.
+      - name: Run the demo pipeline
+        run: |
+          agent-eval demo --out runs/ci-demo --reps 300
+          for f in dashboard.html gate-noop.decision.json gate-regressed.decision.json \
+                   fixtures/report.md baseline.json; do
+            test -s "runs/ci-demo/$f" || { echo "::error::missing runs/ci-demo/$f"; exit 1; }
+          done
+
+      # Re-evaluates the two gates from the demo's own files (deterministic) to append
+      # their Markdown tables to the job summary.
+      - name: Write gate decisions to the job summary
+        run: |
+          out=runs/ci-demo
+          {
+            echo "# Regression gate demo (offline fixtures: no network, no spend)"
+            echo
+            echo "**No-op change, new seed (expected: pass)**"
+            echo
+          } >> "$GITHUB_STEP_SUMMARY"
+          agent-eval gate --baseline "$out/baseline.json" --run-dir "$out/gate-noop" \
+            --config candidate --summary "$GITHUB_STEP_SUMMARY" > /dev/null
+          {
+            echo
+            echo "**Planted 10-point regression (expected: block)**"
+            echo
+          } >> "$GITHUB_STEP_SUMMARY"
+          status=0
+          agent-eval gate --baseline "$out/baseline.json" --run-dir "$out/gate-regressed" \
+            --config candidate --summary "$GITHUB_STEP_SUMMARY" > /dev/null || status=$?
+          if [ "$status" -ne 1 ]; then
+            echo "::error::planted-regression gate exited $status, expected 1 (block)"
+            exit 1
+          fi
+
+      - name: Upload dashboard and gate decisions
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: gate-demo
+          path: |
+            runs/ci-demo/dashboard.html
+            runs/ci-demo/gate-noop.decision.json
+            runs/ci-demo/gate-regressed.decision.json
+            runs/ci-demo/fixtures/report.md
+          if-no-files-found: warn
+          retention-days: 14
+
+  build:
+    name: Build wheel
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Build the wheel
+        run: python -m pip wheel --no-deps -w dist .
+
+      - name: Check the wheel ships the dashboard assets
+        run: |
+          python - <<'EOF'
+          import glob
+          import sys
+          import zipfile
+
+          wheels = glob.glob("dist/agent_eval_harness-*.whl")
+          if len(wheels) != 1:
+              sys.exit(f"expected exactly one wheel in dist/, found {wheels}")
+          names = set(zipfile.ZipFile(wheels[0]).namelist())
+          need = ("agent_eval_harness/web/app.js", "agent_eval_harness/web/style.css")
+          missing = [n for n in need if n not in names]
+          if missing:
+              sys.exit(f"{wheels[0]} is missing {missing}")
+          print(f"{wheels[0]}: {len(names)} files, dashboard assets present")
+          EOF

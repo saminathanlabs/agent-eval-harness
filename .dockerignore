@@ -1,0 +1,47 @@
+# Keep the build context small and free of secrets, history and local state.
+# The Dockerfile copies only pyproject.toml, README.md, LICENSE, .gitignore, src/ and configs/.
+
+# VCS and CI
+.git
+.github
+
+# Virtualenvs, caches and build outputs
+.venv
+venv
+**/__pycache__
+**/*.py[cod]
+.mypy_cache
+.ruff_cache
+.pytest_cache
+.hypothesis
+.coverage
+.coverage.*
+coverage.xml
+htmlcov
+build
+dist
+*.egg-info
+**/*.egg-info
+*.whl
+node_modules
+
+# Run outputs
+runs
+out
+*.log
+
+# Not needed in the image
+tests
+docs
+
+# Secrets: never send these to the Docker daemon
+.env
+.env.*
+*.env
+**/.env
+**/.env.*
+**/*.env
+*.pem
+*.key
+**/*.pem
+**/*.key

@@ -1,0 +1,17 @@
+# Gate demo 2: a planted regression.
+# The candidate's planted pass rate is 10 points lower on every task (shift -0.10),
+# with the same seeds as the baseline. The gate must block (exit 1).
+schema_version: 1
+name: gate-regressed
+suites: [ops, bfcl]
+attempts: 5
+seed: 20261207
+fault_rate: 0.1
+deadline_s: 120
+concurrency: 8
+output_dir: runs/gate-regressed
+agents:
+  - name: candidate
+    provider: fixture
+    profile: fixture-reliable-regressed
+    label: "Candidate: planted 10-point regression (simulated)"

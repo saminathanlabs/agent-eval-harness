@@ -1,0 +1,18 @@
+# Gate demo 1: a change that does nothing.
+# Same fixture agent and tasks as the "reliable" baseline in fixtures.yaml, but a
+# different seed, so every tool fault and sampled outcome is drawn again. Any
+# difference is pure noise, which is the hard case for a gate. It must pass.
+schema_version: 1
+name: gate-noop
+suites: [ops, bfcl]
+attempts: 5
+seed: 20261208
+fault_rate: 0.1
+deadline_s: 120
+concurrency: 8
+output_dir: runs/gate-noop
+agents:
+  - name: candidate
+    provider: fixture
+    profile: fixture-reliable
+    label: "Candidate: same agent, new seed (simulated)"

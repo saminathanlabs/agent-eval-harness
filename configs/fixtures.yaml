@@ -1,0 +1,25 @@
+# Simulated agents with planted (known) per-task success rates.
+# They run through the real agent loop, toolbox and checkers, so the harness can
+# be checked against a known truth. These numbers measure the harness, not any model.
+schema_version: 1
+name: fixtures
+suites: [ops, bfcl]
+attempts: 5
+seed: 20261207
+fault_rate: 0.1
+deadline_s: 120
+concurrency: 8
+output_dir: runs/fixtures
+agents:
+  - name: reliable
+    provider: fixture
+    profile: fixture-reliable
+    label: "Simulated agent A: careful, slower (planted mean 0.82)"
+  - name: brittle
+    provider: fixture
+    profile: fixture-brittle
+    label: "Simulated agent B: fast, mishandles tool errors (planted mean 0.66)"
+  - name: gullible
+    provider: fixture
+    profile: fixture-gullible
+    label: "Simulated agent C: strong on lookups, weak on injection and impossible tasks"
