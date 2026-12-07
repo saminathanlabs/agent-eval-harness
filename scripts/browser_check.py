@@ -231,10 +231,21 @@ async def run(args: argparse.Namespace) -> int:
                 (hover_tip or "")[:80],
             )
             rate = report["taubench"]["runs"]["gpt-4o/retail"]["estimate"]["rate"]
+            # The table view in the same card: the row for this mark.
+            row = await target.evaluate(
+                """(m) => {
+                  const card = m.closest('.card');
+                  const rows = card ? [...card.querySelectorAll('.tablewrap tr')] : [];
+                  const hit = rows.find((r) => r.textContent.includes('gpt-4o')
+                    && r.textContent.toLowerCase().includes('retail'));
+                  return hit ? hit.textContent : '';
+                }"""
+            )
+            want = f"{100 * rate:.1f}%"
             log.check(
                 f"{width}px: tooltip value matches report.json and the table view",
-                f"{100 * rate:.1f}%" in (hover_tip or ""),
-                f"{100 * rate:.1f}%",
+                want in (hover_tip or "") and want in row,
+                f"report.json {want}; table row {row.strip()[:60]!r}",
             )
             # Every chart mark: keyboard focus shows a tooltip with the same
             # lines as the mark's accessible name.
