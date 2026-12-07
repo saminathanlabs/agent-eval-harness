@@ -1,0 +1,999 @@
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 1, "idx": 0, "motivation_app": "Grammarly", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_opt-7b", "gpt35": 1, "idx": 1, "motivation_app": "Grammarly", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 1, "idx": 2, "motivation_app": "Grammarly", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 1, "idx": 3, "motivation_app": "Grammarly", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 2, "idx": 4, "motivation_app": "Google Search", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 2, "idx": 5, "motivation_app": "Google Search", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_opt-7b", "gpt35": 1, "idx": 6, "motivation_app": "Wikipedia", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 1, "idx": 7, "motivation_app": "Wikipedia", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 1, "idx": 8, "motivation_app": "Wikipedia", "pandalm7b": 0}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 1, "idx": 9, "motivation_app": "Wikipedia", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 10, "motivation_app": "Wikipedia", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 1, "idx": 11, "motivation_app": "Wikipedia", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 12, "motivation_app": "Wikipedia", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 13, "motivation_app": "Wikipedia", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 1, "idx": 14, "motivation_app": "Wikipedia", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 15, "motivation_app": "Wikipedia", "pandalm7b": 0}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 16, "motivation_app": "Wikipedia", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_llama-7b", "gpt35": 1, "idx": 17, "motivation_app": "Wikipedia", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_opt-7b", "gpt35": 2, "idx": 18, "motivation_app": "Wikipedia", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 2, "idx": 19, "motivation_app": "Wikipedia", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 20, "motivation_app": "Wikipedia", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 2, "idx": 21, "motivation_app": "Wikipedia", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 2, "idx": 22, "motivation_app": "Wikipedia", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "llama-7b_opt-7b", "gpt35": 2, "idx": 23, "motivation_app": "Wikipedia", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 2, "idx": 24, "motivation_app": "Wikipedia", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 2, "idx": 25, "motivation_app": "Wikipedia", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 2, "idx": 26, "motivation_app": "Coursera", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 27, "motivation_app": "Coursera", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 1, "idx": 28, "motivation_app": "Coursera", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 29, "motivation_app": "Coursera", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 2, "idx": 30, "motivation_app": "Coursera", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 1, "idx": 31, "motivation_app": "Coursera", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 2, "idx": 32, "motivation_app": "Coursera", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 33, "motivation_app": "Coursera", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_opt-7b", "gpt35": 2, "idx": 34, "motivation_app": "Coursera", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 2, "idx": 35, "motivation_app": "Coursera", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 2, "idx": 36, "motivation_app": "Coursera", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 2, "idx": 37, "motivation_app": "Coursera", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 38, "motivation_app": "Coursera", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 1, "idx": 39, "motivation_app": "Coursera", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 40, "motivation_app": "Coursera", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 2, "idx": 41, "motivation_app": "Coursera", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 1, "idx": 42, "motivation_app": "Coursera", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 2, "idx": 43, "motivation_app": "Coursera", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 1, "idx": 44, "motivation_app": "National Geographic", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 1, "idx": 45, "motivation_app": "National Geographic", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 1, "idx": 46, "motivation_app": "National Geographic", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 1, "idx": 47, "motivation_app": "National Geographic", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 2, "idx": 48, "motivation_app": "National Geographic", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 2, "idx": 49, "motivation_app": "National Geographic", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 50, "motivation_app": "National Geographic", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_opt-7b", "gpt35": 2, "idx": 51, "motivation_app": "National Geographic", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 1, "idx": 52, "motivation_app": "National Geographic", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 53, "motivation_app": "National Geographic", "pandalm7b": 0}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 54, "motivation_app": "National Geographic", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 55, "motivation_app": "National Geographic", "pandalm7b": 0}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 1, "idx": 56, "motivation_app": "National Geographic", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 57, "motivation_app": "National Geographic", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 58, "motivation_app": "National Geographic", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 1, "idx": 59, "motivation_app": "National Geographic", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 1, "idx": 60, "motivation_app": "National Geographic", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 2, "idx": 61, "motivation_app": "instructables", "pandalm7b": 0}
+{"annotators": [1, 1, 1], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 1, "idx": 62, "motivation_app": "instructables", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 63, "motivation_app": "instructables", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 64, "motivation_app": "instructables", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 1, "idx": 65, "motivation_app": "instructables", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 66, "motivation_app": "Socratic by Google", "pandalm7b": 0}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_opt-7b", "gpt35": 1, "idx": 67, "motivation_app": "Socratic by Google", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 1, "idx": 68, "motivation_app": "Socratic by Google", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 1, "idx": 69, "motivation_app": "Socratic by Google", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 1, "idx": 70, "motivation_app": "Socratic by Google", "pandalm7b": 0}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 71, "motivation_app": "Socratic by Google", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 2, "idx": 72, "motivation_app": "Socratic by Google", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 73, "motivation_app": "Wysa", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_llama-7b", "gpt35": 1, "idx": 74, "motivation_app": "Wysa", "pandalm7b": 0}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 1, "idx": 75, "motivation_app": "Wysa", "pandalm7b": 0}
+{"annotators": [2, 2, 2], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 76, "motivation_app": "Wysa", "pandalm7b": 0}
+{"annotators": [1, 1, 1], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 1, "idx": 77, "motivation_app": "Wysa", "pandalm7b": 0}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 2, "idx": 78, "motivation_app": "Weather", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 2, "idx": 79, "motivation_app": "Weather", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_llama-7b", "gpt35": 1, "idx": 80, "motivation_app": "Weather", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 2, "idx": 81, "motivation_app": "Doulingo", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 82, "motivation_app": "Doulingo", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 2, "idx": 83, "motivation_app": "Doulingo", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 1, "idx": 84, "motivation_app": "Doulingo", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 85, "motivation_app": "Doulingo", "pandalm7b": 0}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 86, "motivation_app": "Doulingo", "pandalm7b": 1}
+{"annotators": [1, 0, 1], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 0, "idx": 87, "motivation_app": "Doulingo", "pandalm7b": 1}
+{"annotators": [2, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 88, "motivation_app": "Doulingo", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 1, "idx": 89, "motivation_app": "Doulingo", "pandalm7b": 1}
+{"annotators": [1, 0, 1], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 0, "idx": 90, "motivation_app": "Doulingo", "pandalm7b": 2}
+{"annotators": [0, 0, 0], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 2, "idx": 91, "motivation_app": "Doulingo", "pandalm7b": 0}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 92, "motivation_app": "Doulingo", "pandalm7b": 2}
+{"annotators": [0, 0, 0], "cmp_key": "bloom-7b_opt-7b", "gpt35": 2, "idx": 93, "motivation_app": "Doulingo", "pandalm7b": 0}
+{"annotators": [0, 0, 0], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 2, "idx": 94, "motivation_app": "Doulingo", "pandalm7b": 0}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 95, "motivation_app": "Doulingo", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 96, "motivation_app": "Doulingo", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 1, "idx": 97, "motivation_app": "Doulingo", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 2, "idx": 98, "motivation_app": "Tasty", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 1, "idx": 99, "motivation_app": "Tasty", "pandalm7b": 0}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_opt-7b", "gpt35": 2, "idx": 100, "motivation_app": "Tasty", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 2, "idx": 101, "motivation_app": "Tasty", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 2, "idx": 102, "motivation_app": "Tasty", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "llama-7b_opt-7b", "gpt35": 2, "idx": 103, "motivation_app": "Tasty", "pandalm7b": 0}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 104, "motivation_app": "Tasty", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_opt-7b", "gpt35": 1, "idx": 105, "motivation_app": "Tasty", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 1, "idx": 106, "motivation_app": "Tasty", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 107, "motivation_app": "Tasty", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_llama-7b", "gpt35": 1, "idx": 108, "motivation_app": "Tasty", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 1, "idx": 109, "motivation_app": "Tasty", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 110, "motivation_app": "Tasty", "pandalm7b": 2}
+{"annotators": [1, 1, 2], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 111, "motivation_app": "Tasty", "pandalm7b": 1}
+{"annotators": [1, 1, 0], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 1, "idx": 112, "motivation_app": "Tasty", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 0, "idx": 113, "motivation_app": "Sudoku", "pandalm7b": 2}
+{"annotators": [1, 0, 1], "cmp_key": "bloom-7b_llama-7b", "gpt35": "invalid", "idx": 114, "motivation_app": "Sudoku", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 0, "idx": 115, "motivation_app": "Sudoku", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": "invalid", "idx": 116, "motivation_app": "Sudoku", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 1, "idx": 117, "motivation_app": "Sudoku", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 0, "idx": 118, "motivation_app": "Sudoku", "pandalm7b": 1}
+{"annotators": [2, 0, 2], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 119, "motivation_app": "Sudoku", "pandalm7b": 2}
+{"annotators": [1, 2, 2], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 2, "idx": 120, "motivation_app": "Sudoku", "pandalm7b": 2}
+{"annotators": [2, 2, 1], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 1, "idx": 121, "motivation_app": "Sudoku", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 2, "idx": 122, "motivation_app": "Sudoku", "pandalm7b": 2}
+{"annotators": [0, 0, 0], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 123, "motivation_app": "Sudoku", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_opt-7b", "gpt35": 2, "idx": 124, "motivation_app": "Sudoku", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 2, "idx": 125, "motivation_app": "Sudoku", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 126, "motivation_app": "Sudoku", "pandalm7b": 1}
+{"annotators": [0, 0, 0], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 0, "idx": 127, "motivation_app": "Sudoku", "pandalm7b": 0}
+{"annotators": [0, 0, 0], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 1, "idx": 128, "motivation_app": "Sudoku", "pandalm7b": 0}
+{"annotators": [2, 2, 2], "cmp_key": "llama-7b_opt-7b", "gpt35": 2, "idx": 129, "motivation_app": "Sudoku", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 2, "idx": 130, "motivation_app": "Sudoku", "pandalm7b": 2}
+{"annotators": [0, 0, 0], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 1, "idx": 131, "motivation_app": "Sudoku", "pandalm7b": 0}
+{"annotators": [0, 0, 0], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 132, "motivation_app": "Goodreads", "pandalm7b": 0}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 2, "idx": 133, "motivation_app": "Goodreads", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 134, "motivation_app": "Goodreads", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 2, "idx": 135, "motivation_app": "Goodreads", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 1, "idx": 136, "motivation_app": "Goodreads", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 137, "motivation_app": "Goodreads", "pandalm7b": 1}
+{"annotators": [1, 2, 2], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 1, "idx": 138, "motivation_app": "Goodreads", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 1, "idx": 139, "motivation_app": "Goodreads", "pandalm7b": 1}
+{"annotators": [0, 0, 0], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 140, "motivation_app": "Wolfram alpha", "pandalm7b": 1}
+{"annotators": [0, 0, 0], "cmp_key": "bloom-7b_llama-7b", "gpt35": 1, "idx": 141, "motivation_app": "Wolfram alpha", "pandalm7b": 1}
+{"annotators": [0, 0, 0], "cmp_key": "bloom-7b_opt-7b", "gpt35": 1, "idx": 142, "motivation_app": "Wolfram alpha", "pandalm7b": 1}
+{"annotators": [0, 0, 0], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 1, "idx": 143, "motivation_app": "Wolfram alpha", "pandalm7b": 1}
+{"annotators": [0, 0, 0], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 1, "idx": 144, "motivation_app": "Wolfram alpha", "pandalm7b": 1}
+{"annotators": [0, 0, 0], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 145, "motivation_app": "Wolfram alpha", "pandalm7b": 1}
+{"annotators": [0, 0, 0], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 2, "idx": 146, "motivation_app": "Wolfram alpha", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 2, "idx": 147, "motivation_app": "Wolfram alpha", "pandalm7b": 0}
+{"annotators": [0, 0, 0], "cmp_key": "bloom-7b_llama-7b", "gpt35": 1, "idx": 148, "motivation_app": "Wolfram alpha", "pandalm7b": 0}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_opt-7b", "gpt35": 1, "idx": 149, "motivation_app": "Wolfram alpha", "pandalm7b": 2}
+{"annotators": [0, 0, 0], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 1, "idx": 150, "motivation_app": "Wolfram alpha", "pandalm7b": 0}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 1, "idx": 151, "motivation_app": "Wolfram alpha", "pandalm7b": 0}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 1, "idx": 152, "motivation_app": "Wolfram alpha", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 2, "idx": 153, "motivation_app": "Wolfram alpha", "pandalm7b": 0}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 154, "motivation_app": "Wolfram alpha", "pandalm7b": 2}
+{"annotators": [0, 0, 0], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 1, "idx": 155, "motivation_app": "Wolfram alpha", "pandalm7b": 0}
+{"annotators": [2, 2, 2], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 2, "idx": 156, "motivation_app": "Wolfram alpha", "pandalm7b": 2}
+{"annotators": [1, 1, 0], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 157, "motivation_app": "Wolfram alpha", "pandalm7b": 0}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_llama-7b", "gpt35": 1, "idx": 158, "motivation_app": "Wolfram alpha", "pandalm7b": 0}
+{"annotators": [1, 1, 0], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 1, "idx": 159, "motivation_app": "Wolfram alpha", "pandalm7b": 0}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 160, "motivation_app": "Wolfram alpha", "pandalm7b": 0}
+{"annotators": [2, 2, 0], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": "invalid", "idx": 161, "motivation_app": "Wolfram alpha", "pandalm7b": 0}
+{"annotators": [2, 2, 2], "cmp_key": "llama-7b_opt-7b", "gpt35": 2, "idx": 162, "motivation_app": "Wolfram alpha", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 2, "idx": 163, "motivation_app": "Wolfram alpha", "pandalm7b": 1}
+{"annotators": [1, 1, 0], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 1, "idx": 164, "motivation_app": "Wolfram alpha", "pandalm7b": 0}
+{"annotators": [0, 0, 0], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 165, "motivation_app": "Wolfram alpha", "pandalm7b": 1}
+{"annotators": [0, 0, 0], "cmp_key": "bloom-7b_llama-7b", "gpt35": 1, "idx": 166, "motivation_app": "Wolfram alpha", "pandalm7b": 1}
+{"annotators": [0, 0, 0], "cmp_key": "bloom-7b_opt-7b", "gpt35": 1, "idx": 167, "motivation_app": "Wolfram alpha", "pandalm7b": 1}
+{"annotators": [0, 0, 0], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 2, "idx": 168, "motivation_app": "Wolfram alpha", "pandalm7b": 1}
+{"annotators": [0, 0, 0], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 169, "motivation_app": "Wolfram alpha", "pandalm7b": 2}
+{"annotators": [0, 0, 0], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 0, "idx": 170, "motivation_app": "Wolfram alpha", "pandalm7b": 1}
+{"annotators": [0, 0, 0], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 2, "idx": 171, "motivation_app": "Wolfram alpha", "pandalm7b": 2}
+{"annotators": [0, 0, 0], "cmp_key": "llama-7b_opt-7b", "gpt35": "invalid", "idx": 172, "motivation_app": "Wolfram alpha", "pandalm7b": 1}
+{"annotators": [0, 0, 0], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 2, "idx": 173, "motivation_app": "Wolfram alpha", "pandalm7b": 2}
+{"annotators": [0, 0, 0], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 2, "idx": 174, "motivation_app": "Wolfram alpha", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 175, "motivation_app": "ESPN", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 176, "motivation_app": "ESPN", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_opt-7b", "gpt35": 2, "idx": 177, "motivation_app": "ESPN", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 178, "motivation_app": "ESPN", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 2, "idx": 179, "motivation_app": "ESPN", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 180, "motivation_app": "ESPN", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 1, "idx": 181, "motivation_app": "ESPN", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 182, "motivation_app": "ESPN", "pandalm7b": 2}
+{"annotators": [1, 0, 0], "cmp_key": "bloom-7b_opt-7b", "gpt35": 2, "idx": 183, "motivation_app": "ESPN", "pandalm7b": 1}
+{"annotators": [2, 2, 0], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 184, "motivation_app": "ESPN", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 185, "motivation_app": "(Wolfram alpha)?", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_llama-7b", "gpt35": 1, "idx": 186, "motivation_app": "(Wolfram alpha)?", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 0, "idx": 187, "motivation_app": "(Wolfram alpha)?", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 0, "idx": 188, "motivation_app": "(Wolfram alpha)?", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "llama-7b_opt-7b", "gpt35": 2, "idx": 189, "motivation_app": "(Wolfram alpha)?", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 2, "idx": 190, "motivation_app": "(Wolfram alpha)?", "pandalm7b": 2}
+{"annotators": [1, 1, 0], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 191, "motivation_app": "IMDB", "pandalm7b": 1}
+{"annotators": [2, 0, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 192, "motivation_app": "IMDB", "pandalm7b": 2}
+{"annotators": [2, 1, 1], "cmp_key": "bloom-7b_opt-7b", "gpt35": 1, "idx": 193, "motivation_app": "IMDB", "pandalm7b": 2}
+{"annotators": [2, 1, 1], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 1, "idx": 194, "motivation_app": "IMDB", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 195, "motivation_app": "IMDB", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 2, "idx": 196, "motivation_app": "IMDB", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 2, "idx": 197, "motivation_app": "IMDB", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 198, "motivation_app": "IMDB", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 1, "idx": 199, "motivation_app": "IMDB", "pandalm7b": 1}
+{"annotators": [1, 0, 0], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 1, "idx": 200, "motivation_app": "IMDB", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 201, "motivation_app": "(Wolfram alpha)?", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_llama-7b", "gpt35": 1, "idx": 202, "motivation_app": "(Wolfram alpha)?", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_opt-7b", "gpt35": 1, "idx": 203, "motivation_app": "(Wolfram alpha)?", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 1, "idx": 204, "motivation_app": "(Wolfram alpha)?", "pandalm7b": 1}
+{"annotators": [0, 0, 0], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 1, "idx": 205, "motivation_app": "(Wolfram alpha)?", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 2, "idx": 206, "motivation_app": "(Wolfram alpha)?", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "llama-7b_opt-7b", "gpt35": 2, "idx": 207, "motivation_app": "(Wolfram alpha)?", "pandalm7b": 2}
+{"annotators": [2, 0, 0], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 2, "idx": 208, "motivation_app": "(Wolfram alpha)?", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 1, "idx": 209, "motivation_app": "(Wolfram alpha)?", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 2, "idx": 210, "motivation_app": "MS Excel", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 1, "idx": 211, "motivation_app": "MS Excel", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 0, "idx": 212, "motivation_app": "MS Excel", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 1, "idx": 213, "motivation_app": "MS Excel", "pandalm7b": 1}
+{"annotators": [1, 0, 1], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 1, "idx": 214, "motivation_app": "MS Excel", "pandalm7b": 1}
+{"annotators": [2, 0, 0], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 2, "idx": 215, "motivation_app": "MS Excel", "pandalm7b": 2}
+{"annotators": [0, 0, 0], "cmp_key": "llama-7b_opt-7b", "gpt35": 2, "idx": 216, "motivation_app": "merriam-webster.com", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 2, "idx": 217, "motivation_app": "(Wolfram alpha)?", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 218, "motivation_app": "(Wolfram alpha)?", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_opt-7b", "gpt35": 2, "idx": 219, "motivation_app": "(Wolfram alpha)?", "pandalm7b": 2}
+{"annotators": [2, 0, 2], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 2, "idx": 220, "motivation_app": "(Wolfram alpha)?", "pandalm7b": 2}
+{"annotators": [1, 1, 2], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 1, "idx": 221, "motivation_app": "(Wolfram alpha)?", "pandalm7b": 2}
+{"annotators": [2, 1, 2], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 2, "idx": 222, "motivation_app": "(Wolfram alpha)?", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 223, "motivation_app": "Messenger", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_opt-7b", "gpt35": 1, "idx": 224, "motivation_app": "Messenger", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": "invalid", "idx": 225, "motivation_app": "Messenger", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": "invalid", "idx": 226, "motivation_app": "Messenger", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 227, "motivation_app": "Messenger", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": "invalid", "idx": 228, "motivation_app": "Messenger", "pandalm7b": 2}
+{"annotators": [2, 0, 0], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 229, "motivation_app": "Messenger", "pandalm7b": 0}
+{"annotators": [2, 0, 0], "cmp_key": "bloom-7b_llama-7b", "gpt35": 1, "idx": 230, "motivation_app": "Messenger", "pandalm7b": 0}
+{"annotators": [2, 0, 0], "cmp_key": "bloom-7b_opt-7b", "gpt35": 2, "idx": 231, "motivation_app": "Messenger", "pandalm7b": 0}
+{"annotators": [2, 0, 0], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 2, "idx": 232, "motivation_app": "Messenger", "pandalm7b": 0}
+{"annotators": [0, 0, 0], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 233, "motivation_app": "Messenger", "pandalm7b": 0}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 234, "motivation_app": "Messenger", "pandalm7b": 2}
+{"annotators": [0, 0, 0], "cmp_key": "bloom-7b_opt-7b", "gpt35": 1, "idx": 235, "motivation_app": "Messenger", "pandalm7b": 0}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 236, "motivation_app": "Messenger", "pandalm7b": 2}
+{"annotators": [0, 0, 0], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": "invalid", "idx": 237, "motivation_app": "Messenger", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 238, "motivation_app": "Messenger", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 1, "idx": 239, "motivation_app": "Messenger", "pandalm7b": 1}
+{"annotators": [0, 0, 0], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 1, "idx": 240, "motivation_app": "Messenger", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 241, "motivation_app": "Messenger", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 242, "motivation_app": "Messenger", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_opt-7b", "gpt35": 2, "idx": 243, "motivation_app": "Messenger", "pandalm7b": 2}
+{"annotators": [0, 0, 0], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 1, "idx": 244, "motivation_app": "Messenger", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 245, "motivation_app": "Messenger", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 2, "idx": 246, "motivation_app": "Messenger", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": "invalid", "idx": 247, "motivation_app": "Messenger", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 248, "motivation_app": "Messenger", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 1, "idx": 249, "motivation_app": "Messenger", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 1, "idx": 250, "motivation_app": "Messenger", "pandalm7b": 1}
+{"annotators": [0, 0, 0], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 251, "motivation_app": "Messenger", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 252, "motivation_app": "Messenger", "pandalm7b": 2}
+{"annotators": [0, 0, 0], "cmp_key": "bloom-7b_opt-7b", "gpt35": 1, "idx": 253, "motivation_app": "Messenger", "pandalm7b": 1}
+{"annotators": [0, 0, 0], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 1, "idx": 254, "motivation_app": "Messenger", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 255, "motivation_app": "Messenger", "pandalm7b": 2}
+{"annotators": [0, 0, 0], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 1, "idx": 256, "motivation_app": "Messenger", "pandalm7b": 1}
+{"annotators": [0, 0, 0], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 1, "idx": 257, "motivation_app": "Messenger", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 258, "motivation_app": "Messenger", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 1, "idx": 259, "motivation_app": "Messenger", "pandalm7b": 1}
+{"annotators": [0, 0, 2], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 2, "idx": 260, "motivation_app": "Messenger", "pandalm7b": 1}
+{"annotators": [2, 1, 2], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 2, "idx": 261, "motivation_app": "Messenger", "pandalm7b": 2}
+{"annotators": [1, 2, 1], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 2, "idx": 262, "motivation_app": "Messenger", "pandalm7b": 2}
+{"annotators": [1, 2, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 2, "idx": 263, "motivation_app": "Messenger", "pandalm7b": 2}
+{"annotators": [2, 1, 2], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 2, "idx": 264, "motivation_app": "Messenger", "pandalm7b": 2}
+{"annotators": [0, 0, 0], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 265, "motivation_app": "https://cohere.ai/", "pandalm7b": 0}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 266, "motivation_app": "https://cohere.ai/", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 267, "motivation_app": "https://cohere.ai/", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 1, "idx": 268, "motivation_app": "https://cohere.ai/", "pandalm7b": 0}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 269, "motivation_app": "MS Excel", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_llama-7b", "gpt35": 1, "idx": 270, "motivation_app": "MS Excel", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_opt-7b", "gpt35": 1, "idx": 271, "motivation_app": "MS Excel", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 2, "idx": 272, "motivation_app": "MS Excel", "pandalm7b": 2}
+{"annotators": [1, 1, 2], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 2, "idx": 273, "motivation_app": "MS Excel", "pandalm7b": 2}
+{"annotators": [1, 1, 0], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 274, "motivation_app": "MS Excel", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 2, "idx": 275, "motivation_app": "MS Excel", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 1, "idx": 276, "motivation_app": "https://cohere.ai/", "pandalm7b": 1}
+{"annotators": [0, 0, 0], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 0, "idx": 277, "motivation_app": "https://cohere.ai/", "pandalm7b": 0}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 1, "idx": 278, "motivation_app": "https://cohere.ai/", "pandalm7b": 1}
+{"annotators": [0, 0, 0], "cmp_key": "llama-7b_opt-7b", "gpt35": 0, "idx": 279, "motivation_app": "https://cohere.ai/", "pandalm7b": 0}
+{"annotators": [2, 2, 2], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 1, "idx": 280, "motivation_app": "https://cohere.ai/", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 281, "motivation_app": "https://cohere.ai/", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 282, "motivation_app": "https://cohere.ai/", "pandalm7b": 2}
+{"annotators": [1, 0, 1], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 1, "idx": 283, "motivation_app": "https://cohere.ai/", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 284, "motivation_app": "https://cohere.ai/", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 1, "idx": 285, "motivation_app": "https://cohere.ai/", "pandalm7b": 1}
+{"annotators": [1, 0, 1], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 1, "idx": 286, "motivation_app": "https://cohere.ai/", "pandalm7b": 1}
+{"annotators": [2, 1, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 1, "idx": 287, "motivation_app": "https://cohere.ai/", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 2, "idx": 288, "motivation_app": "CNN News", "pandalm7b": 2}
+{"annotators": [1, 0, 0], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": "invalid", "idx": 289, "motivation_app": "CNN News", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 2, "idx": 290, "motivation_app": "CNN News", "pandalm7b": 2}
+{"annotators": [1, 0, 0], "cmp_key": "llama-7b_opt-7b", "gpt35": "invalid", "idx": 291, "motivation_app": "CNN News", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 2, "idx": 292, "motivation_app": "CNN News", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 2, "idx": 293, "motivation_app": "CNN News", "pandalm7b": 2}
+{"annotators": [0, 0, 0], "cmp_key": "bloom-7b_llama-7b", "gpt35": "invalid", "idx": 294, "motivation_app": "https://cohere.ai/", "pandalm7b": 0}
+{"annotators": [0, 0, 0], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": "invalid", "idx": 295, "motivation_app": "https://cohere.ai/", "pandalm7b": 0}
+{"annotators": [0, 0, 0], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": "invalid", "idx": 296, "motivation_app": "https://cohere.ai/", "pandalm7b": 0}
+{"annotators": [0, 0, 0], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": "invalid", "idx": 297, "motivation_app": "https://cohere.ai/", "pandalm7b": 0}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 298, "motivation_app": "Quora", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_opt-7b", "gpt35": 2, "idx": 299, "motivation_app": "Quora", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 2, "idx": 300, "motivation_app": "Quora", "pandalm7b": 2}
+{"annotators": [2, 1, 1], "cmp_key": "bloom-7b_llama-7b", "gpt35": 1, "idx": 301, "motivation_app": "Quora", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 1, "idx": 302, "motivation_app": "Quora", "pandalm7b": 1}
+{"annotators": [1, 1, 0], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 1, "idx": 303, "motivation_app": "Quora", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 1, "idx": 304, "motivation_app": "Quora", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 2, "idx": 305, "motivation_app": "Quora", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 1, "idx": 306, "motivation_app": "Indeed", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 2, "idx": 307, "motivation_app": "Indeed", "pandalm7b": 2}
+{"annotators": [1, 2, 1], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 1, "idx": 308, "motivation_app": "Indeed", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 309, "motivation_app": "Indeed", "pandalm7b": 1}
+{"annotators": [1, 1, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 310, "motivation_app": "Indeed", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_opt-7b", "gpt35": 2, "idx": 311, "motivation_app": "Indeed", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 1, "idx": 312, "motivation_app": "Indeed", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 313, "motivation_app": "Indeed", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 2, "idx": 314, "motivation_app": "Indeed", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 315, "motivation_app": "Indeed", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 1, "idx": 316, "motivation_app": "Indeed", "pandalm7b": 1}
+{"annotators": [2, 1, 2], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 2, "idx": 317, "motivation_app": "Indeed", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 318, "motivation_app": "Indeed", "pandalm7b": 0}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 319, "motivation_app": "Indeed", "pandalm7b": 0}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 320, "motivation_app": "Indeed", "pandalm7b": 0}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 1, "idx": 321, "motivation_app": "Indeed", "pandalm7b": 0}
+{"annotators": [2, 2, 2], "cmp_key": "llama-7b_opt-7b", "gpt35": 2, "idx": 322, "motivation_app": "Indeed", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 1, "idx": 323, "motivation_app": "Indeed", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 1, "idx": 324, "motivation_app": "Indeed", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 325, "motivation_app": "Indeed", "pandalm7b": 1}
+{"annotators": [2, 1, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 326, "motivation_app": "Indeed", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_opt-7b", "gpt35": 1, "idx": 327, "motivation_app": "Indeed", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 328, "motivation_app": "Indeed", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 2, "idx": 329, "motivation_app": "Indeed", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 330, "motivation_app": "Indeed", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 2, "idx": 331, "motivation_app": "Indeed", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 332, "motivation_app": "Meetup", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 333, "motivation_app": "Meetup", "pandalm7b": 2}
+{"annotators": [1, 2, 1], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 1, "idx": 334, "motivation_app": "Meetup", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 335, "motivation_app": "Meetup", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 2, "idx": 336, "motivation_app": "Meetup", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 2, "idx": 337, "motivation_app": "Meetup", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 338, "motivation_app": "Meetup", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 1, "idx": 339, "motivation_app": "Meetup", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 2, "idx": 340, "motivation_app": "MS Powerpoint", "pandalm7b": 2}
+{"annotators": [0, 0, 0], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 341, "motivation_app": "MS Powerpoint", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_opt-7b", "gpt35": 2, "idx": 342, "motivation_app": "MS Powerpoint", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 2, "idx": 343, "motivation_app": "MS Powerpoint", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 1, "idx": 344, "motivation_app": "MS Powerpoint", "pandalm7b": 1}
+{"annotators": [2, 1, 1], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 2, "idx": 345, "motivation_app": "MS Powerpoint", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "llama-7b_opt-7b", "gpt35": 2, "idx": 346, "motivation_app": "MS Powerpoint", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 2, "idx": 347, "motivation_app": "MS Powerpoint", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 1, "idx": 348, "motivation_app": "MS Powerpoint", "pandalm7b": 0}
+{"annotators": [0, 0, 0], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": "invalid", "idx": 349, "motivation_app": "https://abcnotation.com/", "pandalm7b": 2}
+{"annotators": [0, 0, 0], "cmp_key": "bloom-7b_llama-7b", "gpt35": "invalid", "idx": 350, "motivation_app": "https://abcnotation.com/", "pandalm7b": 2}
+{"annotators": [0, 0, 0], "cmp_key": "bloom-7b_opt-7b", "gpt35": "invalid", "idx": 351, "motivation_app": "https://abcnotation.com/", "pandalm7b": 2}
+{"annotators": [0, 0, 0], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": "invalid", "idx": 352, "motivation_app": "https://abcnotation.com/", "pandalm7b": 2}
+{"annotators": [0, 0, 0], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 2, "idx": 353, "motivation_app": "https://abcnotation.com/", "pandalm7b": 2}
+{"annotators": [0, 0, 0], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 2, "idx": 354, "motivation_app": "https://abcnotation.com/", "pandalm7b": 2}
+{"annotators": [0, 0, 0], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 355, "motivation_app": "https://abcnotation.com/", "pandalm7b": 2}
+{"annotators": [0, 0, 0], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 2, "idx": 356, "motivation_app": "https://abcnotation.com/", "pandalm7b": 2}
+{"annotators": [0, 0, 0], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": "invalid", "idx": 357, "motivation_app": "https://abcnotation.com/", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_opt-7b", "gpt35": 2, "idx": 358, "motivation_app": "Gmail", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 2, "idx": 359, "motivation_app": "Gmail", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 2, "idx": 360, "motivation_app": "Gmail", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 2, "idx": 361, "motivation_app": "Gmail", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "llama-7b_opt-7b", "gpt35": 2, "idx": 362, "motivation_app": "Gmail", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 2, "idx": 363, "motivation_app": "Gmail", "pandalm7b": 2}
+{"annotators": [0, 0, 1], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 2, "idx": 364, "motivation_app": "Netflix", "pandalm7b": 2}
+{"annotators": [0, 0, 0], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 2, "idx": 365, "motivation_app": "Netflix", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 0, "idx": 366, "motivation_app": "Netflix", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 0, "idx": 367, "motivation_app": "Netflix", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_opt-7b", "gpt35": 2, "idx": 368, "motivation_app": "Netflix", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 0, "idx": 369, "motivation_app": "Netflix", "pandalm7b": 2}
+{"annotators": [1, 0, 1], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 2, "idx": 370, "motivation_app": "Netflix", "pandalm7b": 2}
+{"annotators": [2, 0, 2], "cmp_key": "llama-7b_opt-7b", "gpt35": 2, "idx": 371, "motivation_app": "Netflix", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 372, "motivation_app": "Grammarly", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_opt-7b", "gpt35": 1, "idx": 373, "motivation_app": "Grammarly", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 2, "idx": 374, "motivation_app": "Grammarly", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 375, "motivation_app": "Grammarly", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 376, "motivation_app": "Grammarly", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 1, "idx": 377, "motivation_app": "Grammarly", "pandalm7b": 1}
+{"annotators": [0, 0, 0], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 2, "idx": 378, "motivation_app": "Grammarly", "pandalm7b": 2}
+{"annotators": [0, 0, 0], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 1, "idx": 379, "motivation_app": "Grammarly", "pandalm7b": 2}
+{"annotators": [0, 0, 0], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 1, "idx": 380, "motivation_app": "Grammarly", "pandalm7b": 2}
+{"annotators": [0, 0, 0], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 1, "idx": 381, "motivation_app": "Grammarly", "pandalm7b": 2}
+{"annotators": [2, 0, 0], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 2, "idx": 382, "motivation_app": "merriam-webster.com", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 383, "motivation_app": "MS Excel", "pandalm7b": 0}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 2, "idx": 384, "motivation_app": "MS Excel", "pandalm7b": 0}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 385, "motivation_app": "MS Excel", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 2, "idx": 386, "motivation_app": "MS Excel", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 387, "motivation_app": "MS Excel", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 2, "idx": 388, "motivation_app": "MS Excel", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 389, "motivation_app": "Coursera", "pandalm7b": 1}
+{"annotators": [1, 1, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 390, "motivation_app": "Coursera", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_opt-7b", "gpt35": 1, "idx": 391, "motivation_app": "Coursera", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 2, "idx": 392, "motivation_app": "Coursera", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 393, "motivation_app": "Coursera", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 1, "idx": 394, "motivation_app": "Coursera", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 2, "idx": 395, "motivation_app": "Coursera", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 396, "motivation_app": "Coursera", "pandalm7b": 1}
+{"annotators": [2, 1, 1], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 1, "idx": 397, "motivation_app": "Coursera", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 2, "idx": 398, "motivation_app": "Coursera", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 2, "idx": 399, "motivation_app": "Google Search", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 400, "motivation_app": "Google Search", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 2, "idx": 401, "motivation_app": "Google Search", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 1, "idx": 402, "motivation_app": "Google Search", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 403, "motivation_app": "Google Search", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 2, "idx": 404, "motivation_app": "Google Search", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 2, "idx": 405, "motivation_app": "Quora", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_opt-7b", "gpt35": 1, "idx": 406, "motivation_app": "Quora", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 407, "motivation_app": "Quora", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 1, "idx": 408, "motivation_app": "Quora", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 409, "motivation_app": "Quora", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 2, "idx": 410, "motivation_app": "Quora", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_opt-7b", "gpt35": 2, "idx": 411, "motivation_app": "Netflix", "pandalm7b": 1}
+{"annotators": [1, 2, 2], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 412, "motivation_app": "Grammarly", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 1, "idx": 413, "motivation_app": "Grammarly", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 1, "idx": 414, "motivation_app": "Grammarly", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 1, "idx": 415, "motivation_app": "Grammarly", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 1, "idx": 416, "motivation_app": "Grammarly", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 1, "idx": 417, "motivation_app": "Grammarly", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 1, "idx": 418, "motivation_app": "Grammarly", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 419, "motivation_app": "merriam-webster.com", "pandalm7b": 2}
+{"annotators": [1, 0, 1], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 420, "motivation_app": "merriam-webster.com", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_opt-7b", "gpt35": 2, "idx": 421, "motivation_app": "merriam-webster.com", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 1, "idx": 422, "motivation_app": "merriam-webster.com", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 423, "motivation_app": "merriam-webster.com", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 2, "idx": 424, "motivation_app": "merriam-webster.com", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 2, "idx": 425, "motivation_app": "merriam-webster.com", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "llama-7b_opt-7b", "gpt35": 2, "idx": 426, "motivation_app": "merriam-webster.com", "pandalm7b": 0}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 1, "idx": 427, "motivation_app": "merriam-webster.com", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 1, "idx": 428, "motivation_app": "merriam-webster.com", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 429, "motivation_app": "Tasty", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 430, "motivation_app": "Tasty", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 1, "idx": 431, "motivation_app": "Tasty", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 432, "motivation_app": "Tasty", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 2, "idx": 433, "motivation_app": "Tasty", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 434, "motivation_app": "Tasty", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 1, "idx": 435, "motivation_app": "Tasty", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 1, "idx": 436, "motivation_app": "Tasty", "pandalm7b": 1}
+{"annotators": [0, 0, 0], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 437, "motivation_app": "Google Meet", "pandalm7b": 0}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 438, "motivation_app": "Google Meet", "pandalm7b": 2}
+{"annotators": [0, 0, 0], "cmp_key": "bloom-7b_opt-7b", "gpt35": 1, "idx": 439, "motivation_app": "Google Meet", "pandalm7b": 0}
+{"annotators": [0, 0, 0], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 1, "idx": 440, "motivation_app": "Google Meet", "pandalm7b": 0}
+{"annotators": [1, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 441, "motivation_app": "Google Meet", "pandalm7b": 2}
+{"annotators": [0, 0, 0], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 1, "idx": 442, "motivation_app": "Google Meet", "pandalm7b": 0}
+{"annotators": [0, 0, 0], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 1, "idx": 443, "motivation_app": "Google Meet", "pandalm7b": 0}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 444, "motivation_app": "Google Meet", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 1, "idx": 445, "motivation_app": "Google Meet", "pandalm7b": 1}
+{"annotators": [0, 0, 0], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 1, "idx": 446, "motivation_app": "Google Meet", "pandalm7b": 0}
+{"annotators": [1, 0, 1], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 447, "motivation_app": "Spotify", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 448, "motivation_app": "Spotify", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_opt-7b", "gpt35": 2, "idx": 449, "motivation_app": "Spotify", "pandalm7b": 1}
+{"annotators": [1, 0, 1], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 1, "idx": 450, "motivation_app": "Spotify", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 451, "motivation_app": "Spotify", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 2, "idx": 452, "motivation_app": "Spotify", "pandalm7b": 2}
+{"annotators": [0, 0, 0], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 1, "idx": 453, "motivation_app": "Spotify", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 454, "motivation_app": "Spotify", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 1, "idx": 455, "motivation_app": "Spotify", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 1, "idx": 456, "motivation_app": "Spotify", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 2, "idx": 457, "motivation_app": "merriam-webster.com", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_llama-7b", "gpt35": 1, "idx": 458, "motivation_app": "merriam-webster.com", "pandalm7b": 1}
+{"annotators": [2, 1, 2], "cmp_key": "bloom-7b_opt-7b", "gpt35": 2, "idx": 459, "motivation_app": "merriam-webster.com", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 1, "idx": 460, "motivation_app": "merriam-webster.com", "pandalm7b": 1}
+{"annotators": [0, 0, 0], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 461, "motivation_app": "merriam-webster.com", "pandalm7b": 1}
+{"annotators": [0, 0, 0], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 2, "idx": 462, "motivation_app": "merriam-webster.com", "pandalm7b": 1}
+{"annotators": [2, 1, 1], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 1, "idx": 463, "motivation_app": "Reddit", "pandalm7b": 1}
+{"annotators": [2, 1, 1], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": "invalid", "idx": 464, "motivation_app": "Reddit", "pandalm7b": 0}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 1, "idx": 465, "motivation_app": "Reddit", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 2, "idx": 466, "motivation_app": "Reddit", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 467, "motivation_app": "Reddit", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 1, "idx": 468, "motivation_app": "Reddit", "pandalm7b": 1}
+{"annotators": [2, 1, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 1, "idx": 469, "motivation_app": "Amazon", "pandalm7b": 1}
+{"annotators": [2, 1, 1], "cmp_key": "bloom-7b_opt-7b", "gpt35": 1, "idx": 470, "motivation_app": "Amazon", "pandalm7b": 1}
+{"annotators": [2, 1, 1], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 1, "idx": 471, "motivation_app": "Amazon", "pandalm7b": 1}
+{"annotators": [1, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 1, "idx": 472, "motivation_app": "Amazon", "pandalm7b": 1}
+{"annotators": [1, 1, 2], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 1, "idx": 473, "motivation_app": "Amazon", "pandalm7b": 1}
+{"annotators": [1, 1, 2], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 2, "idx": 474, "motivation_app": "Amazon", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 475, "motivation_app": "Amazon", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 1, "idx": 476, "motivation_app": "Amazon", "pandalm7b": 2}
+{"annotators": [1, 2, 1], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 2, "idx": 477, "motivation_app": "Amazon", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 478, "motivation_app": "tripadvisor.com", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 479, "motivation_app": "tripadvisor.com", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_opt-7b", "gpt35": 1, "idx": 480, "motivation_app": "tripadvisor.com", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 1, "idx": 481, "motivation_app": "tripadvisor.com", "pandalm7b": 1}
+{"annotators": [2, 1, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 482, "motivation_app": "tripadvisor.com", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 2, "idx": 483, "motivation_app": "tripadvisor.com", "pandalm7b": 2}
+{"annotators": [1, 1, 0], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 2, "idx": 484, "motivation_app": "tripadvisor.com", "pandalm7b": 1}
+{"annotators": [1, 2, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 2, "idx": 485, "motivation_app": "tripadvisor.com", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 2, "idx": 486, "motivation_app": "tripadvisor.com", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 1, "idx": 487, "motivation_app": "tripadvisor.com", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 488, "motivation_app": "ludwig.guru", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 489, "motivation_app": "ludwig.guru", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 490, "motivation_app": "ludwig.guru", "pandalm7b": 2}
+{"annotators": [1, 0, 1], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": "invalid", "idx": 491, "motivation_app": "ludwig.guru", "pandalm7b": 0}
+{"annotators": [0, 2, 2], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 2, "idx": 492, "motivation_app": "ludwig.guru", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 493, "motivation_app": "sth related to real estate?", "pandalm7b": 0}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_llama-7b", "gpt35": 1, "idx": 494, "motivation_app": "sth related to real estate?", "pandalm7b": 0}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_opt-7b", "gpt35": 1, "idx": 495, "motivation_app": "sth related to real estate?", "pandalm7b": 0}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 1, "idx": 496, "motivation_app": "sth related to real estate?", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 1, "idx": 497, "motivation_app": "sth related to real estate?", "pandalm7b": 0}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 1, "idx": 498, "motivation_app": "sth related to real estate?", "pandalm7b": 0}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 1, "idx": 499, "motivation_app": "sth related to real estate?", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 1, "idx": 500, "motivation_app": "sth related to real estate?", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 1, "idx": 501, "motivation_app": "sth related to real estate?", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 502, "motivation_app": "Redfin", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 2, "idx": 503, "motivation_app": "Redfin", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 504, "motivation_app": "Redfin", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 2, "idx": 505, "motivation_app": "Redfin", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 506, "motivation_app": "Redfin", "pandalm7b": 0}
+{"annotators": [2, 2, 2], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 2, "idx": 507, "motivation_app": "Redfin", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_llama-7b", "gpt35": 1, "idx": 508, "motivation_app": "Redfin", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_opt-7b", "gpt35": 1, "idx": 509, "motivation_app": "Redfin", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 1, "idx": 510, "motivation_app": "Redfin", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 511, "motivation_app": "Redfin", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 2, "idx": 512, "motivation_app": "Redfin", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 2, "idx": 513, "motivation_app": "Redfin", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 1, "idx": 514, "motivation_app": "Redfin", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 515, "motivation_app": "Redfin", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 516, "motivation_app": "Redfin", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 1, "idx": 517, "motivation_app": "Redfin", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 518, "motivation_app": "Amazon", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_llama-7b", "gpt35": 1, "idx": 519, "motivation_app": "Amazon", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 1, "idx": 520, "motivation_app": "Amazon", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_opt-7b", "gpt35": 1, "idx": 521, "motivation_app": "Jira", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 1, "idx": 522, "motivation_app": "Jira", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 523, "motivation_app": "Jira", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 1, "idx": 524, "motivation_app": "Jira", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 2, "idx": 525, "motivation_app": "Jira", "pandalm7b": 2}
+{"annotators": [0, 0, 0], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 526, "motivation_app": "Jira", "pandalm7b": 1}
+{"annotators": [0, 0, 0], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 2, "idx": 527, "motivation_app": "Jira", "pandalm7b": 2}
+{"annotators": [0, 0, 0], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 2, "idx": 528, "motivation_app": "Jira", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 529, "motivation_app": "Jira", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 2, "idx": 530, "motivation_app": "Jira", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 531, "motivation_app": "Jira", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 2, "idx": 532, "motivation_app": "Jira", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 533, "motivation_app": "Jira", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 2, "idx": 534, "motivation_app": "Jira", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 535, "motivation_app": "Jira", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 536, "motivation_app": "Jira", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 2, "idx": 537, "motivation_app": "Jira", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 538, "motivation_app": "ludwig.guru", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 0, "idx": 539, "motivation_app": "ludwig.guru", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 540, "motivation_app": "Google Sheet", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_opt-7b", "gpt35": 1, "idx": 541, "motivation_app": "Google Sheet", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 1, "idx": 542, "motivation_app": "Google Sheet", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 543, "motivation_app": "Google Sheet", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 544, "motivation_app": "Google Sheet", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 1, "idx": 545, "motivation_app": "Google Sheet", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 546, "motivation_app": "Google Docs", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 547, "motivation_app": "Google Docs", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 2, "idx": 548, "motivation_app": "Google Docs", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 2, "idx": 549, "motivation_app": "Google Docs", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_opt-7b", "gpt35": 0, "idx": 550, "motivation_app": "Yelp", "pandalm7b": 0}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 2, "idx": 551, "motivation_app": "Yelp", "pandalm7b": 0}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 2, "idx": 552, "motivation_app": "Play Store", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 553, "motivation_app": "Play Store", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_opt-7b", "gpt35": 2, "idx": 554, "motivation_app": "Play Store", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 2, "idx": 555, "motivation_app": "Play Store", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 2, "idx": 556, "motivation_app": "Google Docs", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 557, "motivation_app": "Google Docs", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_opt-7b", "gpt35": 2, "idx": 558, "motivation_app": "Google Docs", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 2, "idx": 559, "motivation_app": "Google Docs", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_opt-7b", "gpt35": 2, "idx": 560, "motivation_app": "LinkedIn", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 2, "idx": 561, "motivation_app": "LinkedIn", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 562, "motivation_app": "LinkedIn", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 2, "idx": 563, "motivation_app": "LinkedIn", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 1, "idx": 564, "motivation_app": "LinkedIn", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 565, "motivation_app": "Facebook", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 566, "motivation_app": "Twitter", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 1, "idx": 567, "motivation_app": "Twitter", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 1, "idx": 568, "motivation_app": "Twitter", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 1, "idx": 569, "motivation_app": "Twitter", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 570, "motivation_app": "Yelp", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_opt-7b", "gpt35": 2, "idx": 571, "motivation_app": "Yelp", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 572, "motivation_app": "Yelp", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 2, "idx": 573, "motivation_app": "Yelp", "pandalm7b": 2}
+{"annotators": [0, 0, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 2, "idx": 574, "motivation_app": "Yelp", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 1, "idx": 575, "motivation_app": "Yelp", "pandalm7b": 2}
+{"annotators": [1, 1, 0], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 1, "idx": 576, "motivation_app": "Yelp", "pandalm7b": 2}
+{"annotators": [0, 0, 0], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 577, "motivation_app": "Yelp", "pandalm7b": 2}
+{"annotators": [2, 1, 2], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 2, "idx": 578, "motivation_app": "Yelp", "pandalm7b": 2}
+{"annotators": [0, 0, 0], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 579, "motivation_app": "Yelp", "pandalm7b": 2}
+{"annotators": [0, 2, 2], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 2, "idx": 580, "motivation_app": "Yelp", "pandalm7b": 2}
+{"annotators": [0, 2, 0], "cmp_key": "llama-7b_opt-7b", "gpt35": 2, "idx": 581, "motivation_app": "Yelp", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 2, "idx": 582, "motivation_app": "Yelp", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 2, "idx": 583, "motivation_app": "Yelp", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 584, "motivation_app": "Grammarly", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 585, "motivation_app": "Grammarly", "pandalm7b": 2}
+{"annotators": [0, 2, 2], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 2, "idx": 586, "motivation_app": "Grammarly", "pandalm7b": 1}
+{"annotators": [0, 2, 2], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 2, "idx": 587, "motivation_app": "Grammarly", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 588, "motivation_app": "Tasty", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_llama-7b", "gpt35": 1, "idx": 589, "motivation_app": "Tasty", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_opt-7b", "gpt35": 1, "idx": 590, "motivation_app": "Tasty", "pandalm7b": 1}
+{"annotators": [2, 1, 2], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 2, "idx": 591, "motivation_app": "Tasty", "pandalm7b": 1}
+{"annotators": [2, 1, 1], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 592, "motivation_app": "Tasty", "pandalm7b": 2}
+{"annotators": [1, 2, 2], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 2, "idx": 593, "motivation_app": "Tasty", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 2, "idx": 594, "motivation_app": "Tasty", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "llama-7b_opt-7b", "gpt35": 2, "idx": 595, "motivation_app": "Tasty", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 2, "idx": 596, "motivation_app": "Tasty", "pandalm7b": 2}
+{"annotators": [2, 1, 2], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 2, "idx": 597, "motivation_app": "Tasty", "pandalm7b": 2}
+{"annotators": [2, 1, 2], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 598, "motivation_app": "LinkedIn", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_llama-7b", "gpt35": 1, "idx": 599, "motivation_app": "LinkedIn", "pandalm7b": 1}
+{"annotators": [1, 2, 2], "cmp_key": "bloom-7b_opt-7b", "gpt35": 0, "idx": 600, "motivation_app": "LinkedIn", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 1, "idx": 601, "motivation_app": "LinkedIn", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 1, "idx": 602, "motivation_app": "LinkedIn", "pandalm7b": 1}
+{"annotators": [1, 2, 1], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 2, "idx": 603, "motivation_app": "LinkedIn", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 1, "idx": 604, "motivation_app": "LinkedIn", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "llama-7b_opt-7b", "gpt35": 2, "idx": 605, "motivation_app": "LinkedIn", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 1, "idx": 606, "motivation_app": "LinkedIn", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_opt-7b", "gpt35": 1, "idx": 607, "motivation_app": "Grammarly", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 1, "idx": 608, "motivation_app": "Grammarly", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 609, "motivation_app": "Grammarly", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 2, "idx": 610, "motivation_app": "Grammarly", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 0, "idx": 611, "motivation_app": "merriam-webster.com", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 0, "idx": 612, "motivation_app": "merriam-webster.com", "pandalm7b": 0}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_opt-7b", "gpt35": 0, "idx": 613, "motivation_app": "merriam-webster.com", "pandalm7b": 0}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 0, "idx": 614, "motivation_app": "merriam-webster.com", "pandalm7b": 0}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 0, "idx": 615, "motivation_app": "merriam-webster.com", "pandalm7b": 0}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 0, "idx": 616, "motivation_app": "merriam-webster.com", "pandalm7b": 0}
+{"annotators": [2, 2, 2], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 0, "idx": 617, "motivation_app": "merriam-webster.com", "pandalm7b": 0}
+{"annotators": [0, 0, 0], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 2, "idx": 618, "motivation_app": "merriam-webster.com", "pandalm7b": 2}
+{"annotators": [0, 0, 0], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 619, "motivation_app": "merriam-webster.com", "pandalm7b": 2}
+{"annotators": [0, 0, 0], "cmp_key": "bloom-7b_opt-7b", "gpt35": 2, "idx": 620, "motivation_app": "merriam-webster.com", "pandalm7b": 2}
+{"annotators": [0, 0, 0], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 621, "motivation_app": "merriam-webster.com", "pandalm7b": 0}
+{"annotators": [0, 0, 0], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 2, "idx": 622, "motivation_app": "merriam-webster.com", "pandalm7b": 0}
+{"annotators": [0, 2, 0], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 2, "idx": 623, "motivation_app": "merriam-webster.com", "pandalm7b": 2}
+{"annotators": [0, 2, 0], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 2, "idx": 624, "motivation_app": "merriam-webster.com", "pandalm7b": 2}
+{"annotators": [0, 2, 0], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 2, "idx": 625, "motivation_app": "merriam-webster.com", "pandalm7b": 2}
+{"annotators": [2, 2, 1], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 626, "motivation_app": "merriam-webster.com", "pandalm7b": 2}
+{"annotators": [0, 0, 2], "cmp_key": "bloom-7b_opt-7b", "gpt35": 2, "idx": 627, "motivation_app": "merriam-webster.com", "pandalm7b": 2}
+{"annotators": [2, 2, 1], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 2, "idx": 628, "motivation_app": "merriam-webster.com", "pandalm7b": 2}
+{"annotators": [2, 2, 1], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 629, "motivation_app": "merriam-webster.com", "pandalm7b": 2}
+{"annotators": [1, 0, 0], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 1, "idx": 630, "motivation_app": "merriam-webster.com", "pandalm7b": 1}
+{"annotators": [2, 2, 1], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 1, "idx": 631, "motivation_app": "merriam-webster.com", "pandalm7b": 1}
+{"annotators": [2, 1, 2], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 2, "idx": 632, "motivation_app": "Grammarly", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 633, "motivation_app": "Grammarly", "pandalm7b": 1}
+{"annotators": [1, 2, 1], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 1, "idx": 634, "motivation_app": "Grammarly", "pandalm7b": 1}
+{"annotators": [1, 2, 1], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 1, "idx": 635, "motivation_app": "Grammarly", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 636, "motivation_app": "Telegram", "pandalm7b": 1}
+{"annotators": [2, 2, 1], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 637, "motivation_app": "Telegram", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_opt-7b", "gpt35": 1, "idx": 638, "motivation_app": "Telegram", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 1, "idx": 639, "motivation_app": "Telegram", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 640, "motivation_app": "Telegram", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 641, "motivation_app": "Telegram", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 1, "idx": 642, "motivation_app": "Telegram", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 2, "idx": 643, "motivation_app": "Telegram", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 2, "idx": 644, "motivation_app": "LinkedIn", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 645, "motivation_app": "LinkedIn", "pandalm7b": 0}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 2, "idx": 646, "motivation_app": "LinkedIn", "pandalm7b": 0}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 1, "idx": 647, "motivation_app": "LinkedIn", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 1, "idx": 648, "motivation_app": "LinkedIn", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 649, "motivation_app": "LinkedIn", "pandalm7b": 0}
+{"annotators": [2, 2, 2], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 0, "idx": 650, "motivation_app": "LinkedIn", "pandalm7b": 0}
+{"annotators": [2, 2, 2], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 2, "idx": 651, "motivation_app": "LinkedIn", "pandalm7b": 0}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 652, "motivation_app": "Reddit", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 653, "motivation_app": "Reddit", "pandalm7b": 0}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 654, "motivation_app": "Reddit", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 1, "idx": 655, "motivation_app": "Reddit", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 656, "motivation_app": "LinkedIn", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_llama-7b", "gpt35": 1, "idx": 657, "motivation_app": "LinkedIn", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_opt-7b", "gpt35": 1, "idx": 658, "motivation_app": "LinkedIn", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 1, "idx": 659, "motivation_app": "LinkedIn", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 660, "motivation_app": "LinkedIn", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 2, "idx": 661, "motivation_app": "LinkedIn", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 2, "idx": 662, "motivation_app": "LinkedIn", "pandalm7b": 2}
+{"annotators": [0, 0, 0], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 2, "idx": 663, "motivation_app": "LinkedIn", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 664, "motivation_app": "LinkedIn", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_opt-7b", "gpt35": 1, "idx": 665, "motivation_app": "LinkedIn", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 2, "idx": 666, "motivation_app": "LinkedIn", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 667, "motivation_app": "LinkedIn", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 1, "idx": 668, "motivation_app": "LinkedIn", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 2, "idx": 669, "motivation_app": "LinkedIn", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 670, "motivation_app": "LinkedIn", "pandalm7b": 1}
+{"annotators": [0, 0, 0], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 1, "idx": 671, "motivation_app": "Amazon", "pandalm7b": 0}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 672, "motivation_app": "Amazon", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 673, "motivation_app": "Amazon", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_opt-7b", "gpt35": 1, "idx": 674, "motivation_app": "Amazon", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 2, "idx": 675, "motivation_app": "Amazon", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 1, "idx": 676, "motivation_app": "Amazon", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 677, "motivation_app": "Amazon", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 2, "idx": 678, "motivation_app": "Amazon", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 679, "motivation_app": "Amazon", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 1, "idx": 680, "motivation_app": "Amazon", "pandalm7b": 1}
+{"annotators": [0, 0, 0], "cmp_key": "llama-7b_opt-7b", "gpt35": 0, "idx": 681, "motivation_app": "Amazon", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 2, "idx": 682, "motivation_app": "Amazon", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_opt-7b", "gpt35": 2, "idx": 683, "motivation_app": "Amazon", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 2, "idx": 684, "motivation_app": "Amazon", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 2, "idx": 685, "motivation_app": "Amazon", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 2, "idx": 686, "motivation_app": "Amazon", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 1, "idx": 687, "motivation_app": "Amazon", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "llama-7b_opt-7b", "gpt35": 2, "idx": 688, "motivation_app": "Amazon", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 1, "idx": 689, "motivation_app": "Amazon", "pandalm7b": 0}
+{"annotators": [1, 1, 1], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 1, "idx": 690, "motivation_app": "Amazon", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 691, "motivation_app": "Netflix", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 2, "idx": 692, "motivation_app": "Netflix", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 2, "idx": 693, "motivation_app": "Netflix", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_opt-7b", "gpt35": 1, "idx": 694, "motivation_app": "Netflix", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 695, "motivation_app": "Netflix", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 696, "motivation_app": "Netflix", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 697, "motivation_app": "Netflix", "pandalm7b": 0}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 1, "idx": 698, "motivation_app": "Netflix", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_opt-7b", "gpt35": 1, "idx": 699, "motivation_app": "Netflix", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 1, "idx": 700, "motivation_app": "Netflix", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 1, "idx": 701, "motivation_app": "Netflix", "pandalm7b": 0}
+{"annotators": [1, 1, 1], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 1, "idx": 702, "motivation_app": "Netflix", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 703, "motivation_app": "Grammarly", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_opt-7b", "gpt35": 1, "idx": 704, "motivation_app": "Spotify", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": "invalid", "idx": 705, "motivation_app": "Spotify", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 2, "idx": 706, "motivation_app": "Spotify", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 2, "idx": 707, "motivation_app": "Spotify", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 708, "motivation_app": "Spotify", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 2, "idx": 709, "motivation_app": "Spotify", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 710, "motivation_app": "Spotify", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_opt-7b", "gpt35": 2, "idx": 711, "motivation_app": "Spotify", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 1, "idx": 712, "motivation_app": "Spotify", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 713, "motivation_app": "Spotify", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 2, "idx": 714, "motivation_app": "Spotify", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 2, "idx": 715, "motivation_app": "Spotify", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 2, "idx": 716, "motivation_app": "Spotify", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 2, "idx": 717, "motivation_app": "Spotify", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 718, "motivation_app": "Spotify", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 1, "idx": 719, "motivation_app": "Spotify", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_opt-7b", "gpt35": 1, "idx": 720, "motivation_app": "Spotify", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 1, "idx": 721, "motivation_app": "Spotify", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 722, "motivation_app": "Spotify", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 2, "idx": 723, "motivation_app": "Spotify", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 2, "idx": 724, "motivation_app": "Spotify", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 725, "motivation_app": "Spotify", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 1, "idx": 726, "motivation_app": "Spotify", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 2, "idx": 727, "motivation_app": "Spotify", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 2, "idx": 728, "motivation_app": "Spotify", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 2, "idx": 729, "motivation_app": "Spotify", "pandalm7b": 0}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 730, "motivation_app": "Spotify", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 731, "motivation_app": "Spotify", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_opt-7b", "gpt35": 2, "idx": 732, "motivation_app": "Spotify", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 2, "idx": 733, "motivation_app": "Spotify", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 734, "motivation_app": "Spotify", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 2, "idx": 735, "motivation_app": "Spotify", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 2, "idx": 736, "motivation_app": "Spotify", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 0, "idx": 737, "motivation_app": "Spotify", "pandalm7b": 0}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 738, "motivation_app": "Reddit", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 739, "motivation_app": "Reddit", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_opt-7b", "gpt35": 2, "idx": 740, "motivation_app": "Reddit", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 1, "idx": 741, "motivation_app": "Reddit", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 742, "motivation_app": "Reddit", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 1, "idx": 743, "motivation_app": "Reddit", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 1, "idx": 744, "motivation_app": "Reddit", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 745, "motivation_app": "Reddit", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 1, "idx": 746, "motivation_app": "Reddit", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 1, "idx": 747, "motivation_app": "Reddit", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 748, "motivation_app": "CNN News", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 1, "idx": 749, "motivation_app": "CNN News", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_opt-7b", "gpt35": 1, "idx": 750, "motivation_app": "CNN News", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 1, "idx": 751, "motivation_app": "CNN News", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 752, "motivation_app": "CNN News", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 753, "motivation_app": "CNN News", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 1, "idx": 754, "motivation_app": "CNN News", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 0, "idx": 755, "motivation_app": "Gmail", "pandalm7b": 0}
+{"annotators": [2, 1, 2], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 1, "idx": 756, "motivation_app": "Gmail", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 757, "motivation_app": "Gmail", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 0, "idx": 758, "motivation_app": "Gmail", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 2, "idx": 759, "motivation_app": "Gmail", "pandalm7b": 1}
+{"annotators": [1, 2, 2], "cmp_key": "llama-7b_opt-7b", "gpt35": 0, "idx": 760, "motivation_app": "Gmail", "pandalm7b": 2}
+{"annotators": [1, 1, 2], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 0, "idx": 761, "motivation_app": "Gmail", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 762, "motivation_app": "Google Search", "pandalm7b": 2}
+{"annotators": [2, 1, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 763, "motivation_app": "Google Search", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_opt-7b", "gpt35": 1, "idx": 764, "motivation_app": "Google Search", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 2, "idx": 765, "motivation_app": "Google Search", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 766, "motivation_app": "Google Search", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 2, "idx": 767, "motivation_app": "Google Search", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 768, "motivation_app": "Google Search", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 2, "idx": 769, "motivation_app": "Google Search", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 2, "idx": 770, "motivation_app": "Google Search", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 2, "idx": 771, "motivation_app": "Gmail", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 772, "motivation_app": "Gmail", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_opt-7b", "gpt35": 2, "idx": 773, "motivation_app": "Gmail", "pandalm7b": 2}
+{"annotators": [2, 1, 2], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 2, "idx": 774, "motivation_app": "Gmail", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 775, "motivation_app": "Gmail", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 1, "idx": 776, "motivation_app": "Gmail", "pandalm7b": 1}
+{"annotators": [2, 1, 2], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 2, "idx": 777, "motivation_app": "Gmail", "pandalm7b": 1}
+{"annotators": [0, 0, 0], "cmp_key": "llama-7b_opt-7b", "gpt35": 2, "idx": 778, "motivation_app": "Gmail", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 2, "idx": 779, "motivation_app": "Gmail", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 2, "idx": 780, "motivation_app": "Gmail", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 2, "idx": 781, "motivation_app": "yelp", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 782, "motivation_app": "yelp", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_opt-7b", "gpt35": 2, "idx": 783, "motivation_app": "yelp", "pandalm7b": 2}
+{"annotators": [1, 1, 0], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 2, "idx": 784, "motivation_app": "yelp", "pandalm7b": 0}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 785, "motivation_app": "yelp", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 2, "idx": 786, "motivation_app": "yelp", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 1, "idx": 787, "motivation_app": "yelp", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 2, "idx": 788, "motivation_app": "yelp", "pandalm7b": 0}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 1, "idx": 789, "motivation_app": "yelp", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 1, "idx": 790, "motivation_app": "yelp", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 2, "idx": 791, "motivation_app": "Twitter", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 792, "motivation_app": "Twitter", "pandalm7b": 1}
+{"annotators": [2, 2, 1], "cmp_key": "bloom-7b_opt-7b", "gpt35": 2, "idx": 793, "motivation_app": "Twitter", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 2, "idx": 794, "motivation_app": "Twitter", "pandalm7b": 0}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 1, "idx": 795, "motivation_app": "Twitter", "pandalm7b": 1}
+{"annotators": [1, 2, 1], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 1, "idx": 796, "motivation_app": "Twitter", "pandalm7b": 1}
+{"annotators": [1, 2, 1], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 1, "idx": 797, "motivation_app": "Twitter", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 2, "idx": 798, "motivation_app": "Twitter", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 1, "idx": 799, "motivation_app": "Twitter", "pandalm7b": 2}
+{"annotators": [1, 2, 2], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 2, "idx": 800, "motivation_app": "Twitter", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 801, "motivation_app": "Twitter", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 802, "motivation_app": "Twitter", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 1, "idx": 803, "motivation_app": "Twitter", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 804, "motivation_app": "Indeed", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_llama-7b", "gpt35": 1, "idx": 805, "motivation_app": "Indeed", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_opt-7b", "gpt35": 1, "idx": 806, "motivation_app": "Indeed", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 1, "idx": 807, "motivation_app": "Indeed", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 1, "idx": 808, "motivation_app": "Indeed", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 1, "idx": 809, "motivation_app": "Indeed", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 1, "idx": 810, "motivation_app": "Indeed", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 811, "motivation_app": "Indeed", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 2, "idx": 812, "motivation_app": "Indeed", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 2, "idx": 813, "motivation_app": "Indeed", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 814, "motivation_app": "Gmail", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 2, "idx": 815, "motivation_app": "Gmail", "pandalm7b": 2}
+{"annotators": [1, 2, 2], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 2, "idx": 816, "motivation_app": "Gmail", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 817, "motivation_app": "Blogger", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_opt-7b", "gpt35": 1, "idx": 818, "motivation_app": "Blogger", "pandalm7b": 1}
+{"annotators": [1, 1, 2], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 2, "idx": 819, "motivation_app": "Blogger", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 820, "motivation_app": "Blogger", "pandalm7b": 2}
+{"annotators": [1, 2, 1], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 1, "idx": 821, "motivation_app": "Blogger", "pandalm7b": 1}
+{"annotators": [1, 2, 2], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 2, "idx": 822, "motivation_app": "Blogger", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 823, "motivation_app": "Blogger", "pandalm7b": 2}
+{"annotators": [1, 1, 2], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 2, "idx": 824, "motivation_app": "Blogger", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 2, "idx": 825, "motivation_app": "Blogger", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 2, "idx": 826, "motivation_app": "Blogger", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 827, "motivation_app": "Blogger", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_opt-7b", "gpt35": 2, "idx": 828, "motivation_app": "Blogger", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 2, "idx": 829, "motivation_app": "Blogger", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 830, "motivation_app": "Blogger", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 2, "idx": 831, "motivation_app": "Blogger", "pandalm7b": 0}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 2, "idx": 832, "motivation_app": "Blogger", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 1, "idx": 833, "motivation_app": "Blogger", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 2, "idx": 834, "motivation_app": "Blogger", "pandalm7b": 0}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_opt-7b", "gpt35": 1, "idx": 835, "motivation_app": "Blogger", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 1, "idx": 836, "motivation_app": "Blogger", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 837, "motivation_app": "Blogger", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 1, "idx": 838, "motivation_app": "Blogger", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 839, "motivation_app": "Blogger", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 1, "idx": 840, "motivation_app": "Blogger", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 1, "idx": 841, "motivation_app": "Blogger", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 2, "idx": 842, "motivation_app": "Instagram", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 843, "motivation_app": "Instagram", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 2, "idx": 844, "motivation_app": "Instagram", "pandalm7b": 0}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 845, "motivation_app": "Instagram", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 2, "idx": 846, "motivation_app": "Instagram", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 847, "motivation_app": "Instagram", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 1, "idx": 848, "motivation_app": "Instagram", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 1, "idx": 849, "motivation_app": "Instagram", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 0, "idx": 850, "motivation_app": "Instagram", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 0, "idx": 851, "motivation_app": "Instagram", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": "invalid", "idx": 852, "motivation_app": "Instagram", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 0, "idx": 853, "motivation_app": "Instagram", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 2, "idx": 854, "motivation_app": "Instagram", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_llama-7b", "gpt35": 1, "idx": 855, "motivation_app": "Instagram", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_opt-7b", "gpt35": 2, "idx": 856, "motivation_app": "Instagram", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 1, "idx": 857, "motivation_app": "Instagram", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 1, "idx": 858, "motivation_app": "Instagram", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "llama-7b_opt-7b", "gpt35": 2, "idx": 859, "motivation_app": "Instagram", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 860, "motivation_app": "YouTube", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": "invalid", "idx": 861, "motivation_app": "YouTube", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 1, "idx": 862, "motivation_app": "YouTube", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 1, "idx": 863, "motivation_app": "YouTube", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 2, "idx": 864, "motivation_app": "YouTube", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 1, "idx": 865, "motivation_app": "YouTube", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 1, "idx": 866, "motivation_app": "YouTube", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 867, "motivation_app": "YouTube", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 868, "motivation_app": "YouTube", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 869, "motivation_app": "YouTube", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 1, "idx": 870, "motivation_app": "YouTube", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 2, "idx": 871, "motivation_app": "YouTube", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 872, "motivation_app": "YouTube", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 1, "idx": 873, "motivation_app": "YouTube", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 1, "idx": 874, "motivation_app": "YouTube", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_opt-7b", "gpt35": 1, "idx": 875, "motivation_app": "YouTube", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 2, "idx": 876, "motivation_app": "YouTube", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 2, "idx": 877, "motivation_app": "YouTube", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 2, "idx": 878, "motivation_app": "YouTube", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 1, "idx": 879, "motivation_app": "YouTube", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 1, "idx": 880, "motivation_app": "YouTube", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_opt-7b", "gpt35": 1, "idx": 881, "motivation_app": "merriam-webster.com", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 1, "idx": 882, "motivation_app": "merriam-webster.com", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 883, "motivation_app": "merriam-webster.com", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 2, "idx": 884, "motivation_app": "merriam-webster.com", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 885, "motivation_app": "Twitter", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 2, "idx": 886, "motivation_app": "Twitter", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 1, "idx": 887, "motivation_app": "Twitter", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 2, "idx": 888, "motivation_app": "Twitter", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 2, "idx": 889, "motivation_app": "Twitter", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 2, "idx": 890, "motivation_app": "merriam-webster.com", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_opt-7b", "gpt35": 1, "idx": 891, "motivation_app": "merriam-webster.com", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 892, "motivation_app": "merriam-webster.com", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 1, "idx": 893, "motivation_app": "merriam-webster.com", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 1, "idx": 894, "motivation_app": "merriam-webster.com", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 895, "motivation_app": "merriam-webster.com", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 1, "idx": 896, "motivation_app": "merriam-webster.com", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 897, "motivation_app": "merriam-webster.com", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 898, "motivation_app": "merriam-webster.com", "pandalm7b": 0}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 1, "idx": 899, "motivation_app": "merriam-webster.com", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 900, "motivation_app": "merriam-webster.com", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 2, "idx": 901, "motivation_app": "merriam-webster.com", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 2, "idx": 902, "motivation_app": "merriam-webster.com", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 903, "motivation_app": "merriam-webster.com", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 1, "idx": 904, "motivation_app": "merriam-webster.com", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 1, "idx": 905, "motivation_app": "merriam-webster.com", "pandalm7b": 0}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 906, "motivation_app": "Yelp", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_llama-7b", "gpt35": 1, "idx": 907, "motivation_app": "Yelp", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_opt-7b", "gpt35": 1, "idx": 908, "motivation_app": "Yelp", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 1, "idx": 909, "motivation_app": "Yelp", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 910, "motivation_app": "Yelp", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 911, "motivation_app": "Yelp", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 1, "idx": 912, "motivation_app": "Yelp", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 913, "motivation_app": "Gmail", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 0, "idx": 914, "motivation_app": "Gmail", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_opt-7b", "gpt35": 2, "idx": 915, "motivation_app": "Gmail", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 916, "motivation_app": "Gmail", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 2, "idx": 917, "motivation_app": "Gmail", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 1, "idx": 918, "motivation_app": "Gmail", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 1, "idx": 919, "motivation_app": "Gmail", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 920, "motivation_app": "Gmail", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 921, "motivation_app": "Gmail", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_opt-7b", "gpt35": 1, "idx": 922, "motivation_app": "Gmail", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 1, "idx": 923, "motivation_app": "Gmail", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 924, "motivation_app": "Gmail", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 1, "idx": 925, "motivation_app": "Gmail", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 2, "idx": 926, "motivation_app": "Gmail", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 2, "idx": 927, "motivation_app": "Gmail", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 2, "idx": 928, "motivation_app": "Gmail", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 2, "idx": 929, "motivation_app": "Gmail", "pandalm7b": 0}
+{"annotators": [2, 2, 2], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 2, "idx": 930, "motivation_app": "Gmail", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 931, "motivation_app": "IMDB", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_opt-7b", "gpt35": 2, "idx": 932, "motivation_app": "IMDB", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 1, "idx": 933, "motivation_app": "IMDB", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 2, "idx": 934, "motivation_app": "IMDB", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 2, "idx": 935, "motivation_app": "IMDB", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 2, "idx": 936, "motivation_app": "IMDB", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 1, "idx": 937, "motivation_app": "IMDB", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 2, "idx": 938, "motivation_app": "IMDB", "pandalm7b": 0}
+{"annotators": [2, 2, 2], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 939, "motivation_app": "IMDB", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 1, "idx": 940, "motivation_app": "IMDB", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 1, "idx": 941, "motivation_app": "IMDB", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 942, "motivation_app": "IMDB", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 943, "motivation_app": "IMDB", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_opt-7b", "gpt35": 1, "idx": 944, "motivation_app": "IMDB", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 2, "idx": 945, "motivation_app": "IMDB", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 946, "motivation_app": "IMDB", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 2, "idx": 947, "motivation_app": "IMDB", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 2, "idx": 948, "motivation_app": "IMDB", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 949, "motivation_app": "IMDB", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 2, "idx": 950, "motivation_app": "IMDB", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 2, "idx": 951, "motivation_app": "IMDB", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 952, "motivation_app": "IMDB", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 2, "idx": 953, "motivation_app": "IMDB", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 954, "motivation_app": "IMDB", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 2, "idx": 955, "motivation_app": "IMDB", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 2, "idx": 956, "motivation_app": "IMDB", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 957, "motivation_app": "IMDB", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 1, "idx": 958, "motivation_app": "IMDB", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 959, "motivation_app": "IMDB", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 1, "idx": 960, "motivation_app": "IMDB", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 2, "idx": 961, "motivation_app": "IMDB", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 1, "idx": 962, "motivation_app": "IMDB", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 963, "motivation_app": "IMDB", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 0, "idx": 964, "motivation_app": "IMDB", "pandalm7b": 0}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_opt-7b", "gpt35": 0, "idx": 965, "motivation_app": "IMDB", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 966, "motivation_app": "IMDB", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 2, "idx": 967, "motivation_app": "IMDB", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "llama-7b_opt-7b", "gpt35": 2, "idx": 968, "motivation_app": "IMDB", "pandalm7b": 0}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 1, "idx": 969, "motivation_app": "IMDB", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 1, "idx": 970, "motivation_app": "IMDB", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 971, "motivation_app": "tripadvisor.com", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_opt-7b", "gpt35": 1, "idx": 972, "motivation_app": "tripadvisor.com", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 1, "idx": 973, "motivation_app": "tripadvisor.com", "pandalm7b": 0}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 974, "motivation_app": "tripadvisor.com", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 1, "idx": 975, "motivation_app": "tripadvisor.com", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 976, "motivation_app": "tripadvisor.com", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 1, "idx": 977, "motivation_app": "tripadvisor.com", "pandalm7b": 0}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 978, "motivation_app": "tripadvisor.com", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 2, "idx": 979, "motivation_app": "tripadvisor.com", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 2, "idx": 980, "motivation_app": "tripadvisor.com", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 1, "idx": 981, "motivation_app": "tripadvisor.com", "pandalm7b": 0}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 1, "idx": 982, "motivation_app": "tripadvisor.com", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 1, "idx": 983, "motivation_app": "tripadvisor.com", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 1, "idx": 984, "motivation_app": "tripadvisor.com", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_llama-7b", "gpt35": 1, "idx": 985, "motivation_app": "tripadvisor.com", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 1, "idx": 986, "motivation_app": "tripadvisor.com", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 2, "idx": 987, "motivation_app": "tripadvisor.com", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "llama-7b_opt-7b", "gpt35": 2, "idx": 988, "motivation_app": "tripadvisor.com", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_cerebras-gpt-6.7B", "gpt35": 2, "idx": 989, "motivation_app": "Wikipedia", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_llama-7b", "gpt35": 2, "idx": 990, "motivation_app": "Wikipedia", "pandalm7b": 2}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_opt-7b", "gpt35": 2, "idx": 991, "motivation_app": "Wikipedia", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "bloom-7b_pythia-6.9b", "gpt35": 2, "idx": 992, "motivation_app": "Wikipedia", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_llama-7b", "gpt35": 2, "idx": 993, "motivation_app": "Wikipedia", "pandalm7b": 2}
+{"annotators": [1, 1, 1], "cmp_key": "cerebras-gpt-6.7B_opt-7b", "gpt35": 1, "idx": 994, "motivation_app": "Wikipedia", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "cerebras-gpt-6.7B_pythia-6.9b", "gpt35": 2, "idx": 995, "motivation_app": "Wikipedia", "pandalm7b": 1}
+{"annotators": [1, 1, 1], "cmp_key": "llama-7b_opt-7b", "gpt35": 1, "idx": 996, "motivation_app": "Wikipedia", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "llama-7b_pythia-6.9b", "gpt35": 2, "idx": 997, "motivation_app": "Wikipedia", "pandalm7b": 1}
+{"annotators": [2, 2, 2], "cmp_key": "opt-7b_pythia-6.9b", "gpt35": 2, "idx": 998, "motivation_app": "Wikipedia", "pandalm7b": 1}

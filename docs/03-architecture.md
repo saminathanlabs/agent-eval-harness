@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | v2, approved for build after review |
+| Status | v3, as built (v2 was approved for build after review; v3 records where the build differs, see section 11) |
 | Date | 2026-12-07 |
 | Inputs | [PRD](01-prd.md), [Epics and stories](epics-and-stories.md), [Design](02-design.md) |
 | Reviews | [Changes made after review](reviews/changes-from-review.md) |
@@ -38,7 +38,7 @@ A single Python package with a pipeline of pure stages connected by files. Every
 | `config` | YAML (`safe_load`) to typed `RunConfig`; `AEH_*` environment overrides; strict key validation | PyYAML |
 | `suites` | Registry, sha256 manifest, BFCL adapter (type map, reversible name map), ops world and generator | `types`, `schema` |
 | `toolbox` | Tools over a read-only world plus a per-episode change log; seeded transient faults keyed by `hashlib` on (seed, tool, canonical args, call index) | `suites`, `safe_math` |
-| `checkers` | Deterministic graders: exact, number, set, contains, state, abstain, injection, BFCL AST (`ast.parse` with a length cap, never `eval`) | `types` |
+| `checkers` | Deterministic graders: number, set, contains, state, abstain, injection, rubric, and BFCL (first call's name and arguments compared as data with the official possible answers, never `eval`) | `types` |
 | `agent` | Provider-agnostic loop: validate call, execute, return results; stop on answer, step limit, deadline, refusal or provider error | `providers` |
 | `providers.anthropic` | Official SDK, manual tool loop | optional extra |
 | `providers.fixture` | Planted per-task success rates; acts through the loop like a model; seeded failure modes | `toolbox` |
@@ -79,7 +79,7 @@ Notation: task i has c_i passes in k_i attempts, p_i = c_i / k_i, n tasks, N = �
 5. **Capability and reliability.** pass@k with the unbiased estimator of Chen et al. (2021); pass^k = mean over tasks of C(c_i, k) / C(k_i, k) (Yao et al. 2024). Both require k ≤ k_i and carry a clustered interval.
 6. **Gate rule (the only one).** Block, exit 1, if and only if mean(d) + t·SE_d < −τ (default τ = 0.02). Optional non-inferiority mode blocks unless mean(d) − t·SE_d > −τ. With no true change, P(block) ≈ Φ(−t − τ/SE_d). The MDE at 80% power is τ + (t + 0.84)·SE_d and is printed on every run. Cost and latency ceilings are separate, absolute checks.
 7. **Gate contract.** Exit 2 when suite hashes differ, attempts per task differ, completion is below 95%, a file is missing or a schema version is unknown. The gate never returns 0 on bad input.
-8. **Judge agreement.** Cohen's kappa; undefined when expected agreement is 1. Raw, positive and negative agreement reported beside it. 2,000-resample bootstrap over clusters (items for PandaLM, tasks for in-domain labels) with stratum reweighting for stratified samples. Calibration passes when the point estimate is ≥ 0.6 on ≥ 100 items; the CI lower bound is published next to the bar.
+8. **Judge agreement.** Cohen's kappa; undefined when expected agreement is 1. Raw, positive and negative agreement reported beside it. 2,000-resample percentile bootstrap over items, with no stratum reweighting (the in-domain labeling sample is balanced half pass, half fail, and its kappa is reported as agreement on a balanced sample). Calibration passes when the point estimate is ≥ 0.6 on ≥ 100 items; the CI lower bound is published next to the bar.
 9. **Multiplicity.** The gate uses one primary metric. Per-category intervals are descriptive and not adjusted.
 
 ## 5. Agent execution
@@ -104,14 +104,14 @@ Notation: task i has c_i passes in k_i attempts, p_i = c_i / k_i, n tasks, N = �
 | Cost runaway | Default-deny; shared ledger reserves worst-case cost before dispatch; judge calls use the same ledger | Spend tests under concurrency |
 | Untrusted data in dashboard | Data in `<script type="application/json">` with `<`, `>`, `&`, U+2028 and U+2029 escaped; DOM built with `textContent` and `createElementNS`; CSP `default-src 'none'` with script and style hashes, `connect-src 'none'` | Dashboard tests; Playwright XSS canary |
 | Untrusted text in Markdown report | Escaped Markdown and HTML | Report tests |
-| Untrusted vendored data | BFCL answers parsed with `ast.parse` and a length cap; τ-bench and PandaLM parsed as JSON only; licenses recorded | Importer tests |
+| Untrusted vendored data | BFCL, τ-bench and PandaLM files parsed as JSON only; BFCL answers compared as data, never executed; every file pinned by commit and sha256; licenses recorded | Importer and suite verify tests |
 | Supply chain | Core needs only PyYAML; CI installs tools from a hash-locked file; actions pinned by SHA; `pull_request` trigger with read-only permissions, never `pull_request_target`; pip-audit and bandit | Workflow review, scan output |
 | Tampered task data | sha256 manifest checked on every load | Suite verify tests |
 
 ## 7. Cloud readiness and scale
 
-1. **Container.** Multi-stage image, non-root user, read-only root file system except the output volume, no secrets baked in. Defined, not deployed (no spend).
-2. **Configuration.** File plus environment (`AEH_OUTPUT_DIR`, `AEH_CONCURRENCY`, `AEH_BUDGET_USD`, provider keys). Twelve-factor style.
+1. **Container.** Multi-stage image pinned by digest, non-root user (uid 10001), only the wheel and PyYAML installed, no secrets baked in. The image works with a read-only root file system when started with `docker run --read-only` and a writable volume for `runs/`; the image itself cannot enforce that. Defined, not deployed (no spend).
+2. **Configuration.** File plus environment (`AEH_OUTPUT_DIR`, `AEH_CONCURRENCY`, `AEH_ATTEMPTS`, `AEH_ALLOW_PAID`, `AEH_BUDGET_USD`, provider keys). Twelve-factor style; `.env.example` lists the names.
 3. **Throughput.** Thread pool per process for I/O-bound model calls; one writer thread owns the output file; the SDK's retries and backoff handle rate limits.
 4. **Deferred, designed.** Sharding by task (never by job, so a lost shard drops whole clusters), with `--shard i/n` and a `merge` that rejects conflicting duplicates and verifies config and suite hashes. Resume that verifies hashes and tolerates a truncated last line. Both are left out of v0.1 because they cannot be tested meaningfully here.
 
@@ -153,11 +153,23 @@ agent-eval-harness/
   src/agent_eval_harness/            package (modules above)
   src/agent_eval_harness/data/       frozen suites, world, MANIFEST.json, licenses, PandaLM labels, τ-bench traces
   tests/                             unit and integration tests
-  configs/                           fixtures.yaml, gate.yaml, live-anthropic.yaml
+  configs/                           fixtures.yaml, gate-noop.yaml, gate-regressed.yaml, live-anthropic.yaml
   baselines/                         committed baseline for the gate
+  evidence/demo/                     the demo run the docs cite
   docs/                              PRD, design, architecture, reviews, statistics, write-up, demo, test report
   scripts/                           data fetch and build with pinned commits and sha256 checks
   .github/workflows/ci.yml           lint, types, tests, security, gate, dashboard artifact
   Dockerfile, Makefile, pyproject.toml, requirements/ci.txt (hash-locked)
   README.md, SECURITY.md, AUDIT.md, BRANCHES.md, CHANGELOG.md, LICENSE, NOTICE
 ```
+
+## 11. Differences between the approved design and the build
+
+| Area | Approved design (v2) | As built (v3) | Why |
+|---|---|---|---|
+| BFCL checking | `ast.parse` of the answer string with a length cap | The agent's first tool call (name and JSON arguments) is compared as data with the official possible answers | The agent loop produces structured calls, so there is no string to parse; this removes the parser from the attack surface |
+| Agreement bootstrap | Cluster bootstrap with stratum reweighting | Percentile bootstrap over items, no reweighting | PandaLM items are independent; for the balanced in-domain sample the limit is stated instead (docs/STATISTICS.md, docs/LABELING.md) |
+| Spend switch | `--allow-spend` command-line flag | `allow_paid: true` in the config or `AEH_ALLOW_PAID=1`, plus a positive `budget_usd` or `AEH_BUDGET_USD` | Keeps the switch next to the budget in the reviewed config file and in the environment, where CI cannot set it by accident |
+| Configs | `gate.yaml` | `gate-noop.yaml` and `gate-regressed.yaml` | One file per gate demo makes each demo's seed and profile explicit |
+| Container | Read-only root file system | Read-only when started with `--read-only` | A Dockerfile cannot force it; the run command in the docs sets it |
+| Labeling sheet | Prompt and final answer | Prompt, final answer and `actions` (tool calls and state changes) | Function-calling and write tasks are graded on what the agent did, so a person cannot judge them from the final text alone |

@@ -1,0 +1,16 @@
+$ env PYTHONPATH=src /home/user/.venvs/aeh/bin/python -m agent_eval_harness.cli gate --baseline baselines/baseline.json --run-dir /tmp/tmp.AOg2xAgLHn/regressed --config candidate
+# commit d7d15a7303ef4863c8428b7a3f880cd47d12399a (uncommitted changes in src, tests, pyproject: 0 files)
+# date 2026-12-07T09:08:21Z
+
+## Gate blocked this change
+
+| Suite | Baseline | Candidate | Change | 95% CI | MDE (80%) | Blocked |
+|---|---|---|---|---|---|---|
+| bfcl | 0.780 | 0.700 | -0.080 | -0.115 to -0.045 | 0.069 | yes |
+| ops | 0.828 | 0.722 | -0.106 | -0.147 to -0.064 | 0.078 | yes |
+
+- bfcl: pass rate changed by -0.080 (95% CI -0.115 to -0.045), beyond the tolerance of -0.02
+- ops: pass rate changed by -0.106 (95% CI -0.147 to -0.064), beyond the tolerance of -0.02
+
+
+# exit 1 (expected 1)

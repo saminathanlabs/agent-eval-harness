@@ -1,0 +1,43 @@
+Agent Eval Harness
+Copyright 2026 Saminathan Labs. Licensed under the MIT License (see LICENSE).
+
+This repository includes data from the third-party sources below. Each file is
+pinned to an upstream commit and recorded with its sha256 in
+src/agent_eval_harness/data/MANIFEST.json, which the harness checks on every load.
+Each source's license text is stored next to its data.
+
+1. Berkeley Function Calling Leaderboard (BFCL) v4, simple_python
+   Source: https://github.com/ShishirPatil/gorilla
+   Commit: 6ea57973c7a6097fd7c5915698c54c17c5b1b6c8
+   Files:  berkeley-function-call-leaderboard/bfcl_eval/data/BFCL_v4_simple_python.json
+           berkeley-function-call-leaderboard/bfcl_eval/data/possible_answer/BFCL_v4_simple_python.json
+   Used:   every 10th item, simple_python_0 to simple_python_390 (40 items),
+           converted to tasks by src/agent_eval_harness/suites/bfcl.py
+   License: Apache License 2.0 (src/agent_eval_harness/data/bfcl/LICENSE)
+
+2. τ-bench historical trajectories
+   Source: https://github.com/sierra-research/tau-bench
+   Commit: 59a200c6d575d595120f1cb70fea53cef0632f6b
+   Files:  historical_trajectories/gpt-4o-airline.json, gpt-4o-retail.json,
+           sonnet-35-new-airline.json, sonnet-35-new-retail.json
+           (claude-3.5-sonnet-20241022), reduced to the fields the analysis needs
+           by src/agent_eval_harness/taubench.py
+   License: MIT License (src/agent_eval_harness/data/taubench/LICENSE)
+
+3. PandaLM human-annotated test set and recorded judge outputs
+   Source: https://github.com/WeOpenML/PandaLM
+   Commit: 3871806e72b4832f815ecafd24d3503c73403f48
+   Files:  data/testset-v1.json, data/gpt-3.5-turbo-testset-v1.json,
+           data/pandalm-7b-testset-v1.json, reduced to item ids and labels
+   License: Apache License 2.0 (src/agent_eval_harness/data/pandalm/LICENSE)
+
+4. Anthropic API prices
+   Source: https://platform.claude.com/docs/en/about-claude/pricing
+   Retrieved: 2026-12-07
+   Used:   src/agent_eval_harness/data/pricing.json, to project cost from token counts
+
+The synthetic ops world, website and tasks (src/agent_eval_harness/data/ops/) were
+written for this repository and are covered by its MIT License.
+
+Apache License 2.0 data is redistributed in modified form (subset and reformatted);
+the changes are described above and in MANIFEST.json.

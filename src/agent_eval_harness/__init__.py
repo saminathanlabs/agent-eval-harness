@@ -1,10 +1,6 @@
-"""Agent Eval Harness: an eval harness for tool-using AI agents.
-
-It runs agents against task suites many times, grades every attempt,
-and reports pass rates with confidence intervals, failure types, cost and
-latency. A regression gate turns those numbers into a CI pass or fail.
-"""
+"""Agent Eval Harness: evaluate tool-using agents with honest statistics."""
 
 __version__ = "0.1.0"
+SCHEMA_VERSION = 1
 
-__all__ = ["__version__"]
+__all__ = ["SCHEMA_VERSION", "__version__"]

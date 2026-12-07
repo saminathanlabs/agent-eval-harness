@@ -1,0 +1,45 @@
+{
+  "exit_code": 1,
+  "reasons": [
+    "bfcl: pass rate changed by -0.080 (95% CI -0.115 to -0.045), beyond the tolerance of -0.02",
+    "ops: pass rate changed by -0.106 (95% CI -0.147 to -0.064), beyond the tolerance of -0.02"
+  ],
+  "schema_version": 1,
+  "suites": {
+    "bfcl": {
+      "baseline_rate": 0.78,
+      "blocked": true,
+      "candidate_rate": 0.7,
+      "completion": 1.0,
+      "difference": {
+        "critical": 2.0226909200368937,
+        "high": -0.04511600496561663,
+        "low": -0.11488399503438337,
+        "mean": -0.08,
+        "n_tasks": 40,
+        "se": 0.017246329970051526
+      },
+      "mde_80": 0.06939887253838366,
+      "mode": "regression",
+      "tolerance": 0.02
+    },
+    "ops": {
+      "baseline_rate": 0.8277777777777778,
+      "blocked": true,
+      "candidate_rate": 0.7222222222222222,
+      "completion": 1.0,
+      "difference": {
+        "critical": 2.030107928250345,
+        "high": -0.06435803868331755,
+        "low": -0.14675307242779356,
+        "mean": -0.10555555555555556,
+        "n_tasks": 36,
+        "se": 0.020293264362424422
+      },
+      "mde_80": 0.0782767590581629,
+      "mode": "regression",
+      "tolerance": 0.02
+    }
+  },
+  "verdict": "block"
+}

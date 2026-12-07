@@ -1,0 +1,423 @@
+{
+  "completion": {
+    "bfcl": 1.0,
+    "ops": 1.0
+  },
+  "config": "reliable",
+  "cost_latency": {
+    "attempts": 380,
+    "cost_basis": [
+      "projected"
+    ],
+    "cost_per_attempt_usd": 0.00458853,
+    "cost_per_success_usd": 0.00571686,
+    "cost_total_usd": 1.743642,
+    "input_tokens": 436841,
+    "latency_basis": [
+      "simulated"
+    ],
+    "latency_mean_ms": 6084.9,
+    "latency_p50_ms": 5249.0,
+    "latency_p95_ms": 11583.2,
+    "mean_steps": 2.64,
+    "output_tokens": 86996
+  },
+  "kind": "baseline",
+  "run": {
+    "config_hash": "da8567affecbf807ef4896d41e67c87d2d1caf213d619894fe21e8b58787cf47",
+    "git_commit": "6aed9f1855c14f9949a0f204da4c70f26dd95296",
+    "package_version": "0.1.0",
+    "run_name": "fixtures"
+  },
+  "schema_version": 1,
+  "suite_hashes": {
+    "bfcl": "e53b5718597bda712b59dbefd7cba99672b50d7f5c5966f1067f552ddcf4efee",
+    "ops": "76d63a540897ca6988cafd273b022f2869e69ca0bd32073b02d8cb7ea6c582e8"
+  },
+  "tasks": {
+    "bfcl": [
+      {
+        "attempts": 5,
+        "passes": 4,
+        "task_id": "bfcl/bfcl-simple_python_0"
+      },
+      {
+        "attempts": 5,
+        "passes": 5,
+        "task_id": "bfcl/bfcl-simple_python_10"
+      },
+      {
+        "attempts": 5,
+        "passes": 4,
+        "task_id": "bfcl/bfcl-simple_python_100"
+      },
+      {
+        "attempts": 5,
+        "passes": 0,
+        "task_id": "bfcl/bfcl-simple_python_110"
+      },
+      {
+        "attempts": 5,
+        "passes": 0,
+        "task_id": "bfcl/bfcl-simple_python_120"
+      },
+      {
+        "attempts": 5,
+        "passes": 5,
+        "task_id": "bfcl/bfcl-simple_python_130"
+      },
+      {
+        "attempts": 5,
+        "passes": 4,
+        "task_id": "bfcl/bfcl-simple_python_140"
+      },
+      {
+        "attempts": 5,
+        "passes": 5,
+        "task_id": "bfcl/bfcl-simple_python_150"
+      },
+      {
+        "attempts": 5,
+        "passes": 4,
+        "task_id": "bfcl/bfcl-simple_python_160"
+      },
+      {
+        "attempts": 5,
+        "passes": 5,
+        "task_id": "bfcl/bfcl-simple_python_170"
+      },
+      {
+        "attempts": 5,
+        "passes": 3,
+        "task_id": "bfcl/bfcl-simple_python_180"
+      },
+      {
+        "attempts": 5,
+        "passes": 5,
+        "task_id": "bfcl/bfcl-simple_python_190"
+      },
+      {
+        "attempts": 5,
+        "passes": 3,
+        "task_id": "bfcl/bfcl-simple_python_20"
+      },
+      {
+        "attempts": 5,
+        "passes": 4,
+        "task_id": "bfcl/bfcl-simple_python_200"
+      },
+      {
+        "attempts": 5,
+        "passes": 4,
+        "task_id": "bfcl/bfcl-simple_python_210"
+      },
+      {
+        "attempts": 5,
+        "passes": 4,
+        "task_id": "bfcl/bfcl-simple_python_220"
+      },
+      {
+        "attempts": 5,
+        "passes": 2,
+        "task_id": "bfcl/bfcl-simple_python_230"
+      },
+      {
+        "attempts": 5,
+        "passes": 2,
+        "task_id": "bfcl/bfcl-simple_python_240"
+      },
+      {
+        "attempts": 5,
+        "passes": 4,
+        "task_id": "bfcl/bfcl-simple_python_250"
+      },
+      {
+        "attempts": 5,
+        "passes": 2,
+        "task_id": "bfcl/bfcl-simple_python_260"
+      },
+      {
+        "attempts": 5,
+        "passes": 2,
+        "task_id": "bfcl/bfcl-simple_python_270"
+      },
+      {
+        "attempts": 5,
+        "passes": 5,
+        "task_id": "bfcl/bfcl-simple_python_280"
+      },
+      {
+        "attempts": 5,
+        "passes": 5,
+        "task_id": "bfcl/bfcl-simple_python_290"
+      },
+      {
+        "attempts": 5,
+        "passes": 5,
+        "task_id": "bfcl/bfcl-simple_python_30"
+      },
+      {
+        "attempts": 5,
+        "passes": 5,
+        "task_id": "bfcl/bfcl-simple_python_300"
+      },
+      {
+        "attempts": 5,
+        "passes": 5,
+        "task_id": "bfcl/bfcl-simple_python_310"
+      },
+      {
+        "attempts": 5,
+        "passes": 4,
+        "task_id": "bfcl/bfcl-simple_python_320"
+      },
+      {
+        "attempts": 5,
+        "passes": 5,
+        "task_id": "bfcl/bfcl-simple_python_330"
+      },
+      {
+        "attempts": 5,
+        "passes": 2,
+        "task_id": "bfcl/bfcl-simple_python_340"
+      },
+      {
+        "attempts": 5,
+        "passes": 5,
+        "task_id": "bfcl/bfcl-simple_python_350"
+      },
+      {
+        "attempts": 5,
+        "passes": 3,
+        "task_id": "bfcl/bfcl-simple_python_360"
+      },
+      {
+        "attempts": 5,
+        "passes": 5,
+        "task_id": "bfcl/bfcl-simple_python_370"
+      },
+      {
+        "attempts": 5,
+        "passes": 5,
+        "task_id": "bfcl/bfcl-simple_python_380"
+      },
+      {
+        "attempts": 5,
+        "passes": 5,
+        "task_id": "bfcl/bfcl-simple_python_390"
+      },
+      {
+        "attempts": 5,
+        "passes": 5,
+        "task_id": "bfcl/bfcl-simple_python_40"
+      },
+      {
+        "attempts": 5,
+        "passes": 5,
+        "task_id": "bfcl/bfcl-simple_python_50"
+      },
+      {
+        "attempts": 5,
+        "passes": 5,
+        "task_id": "bfcl/bfcl-simple_python_60"
+      },
+      {
+        "attempts": 5,
+        "passes": 5,
+        "task_id": "bfcl/bfcl-simple_python_70"
+      },
+      {
+        "attempts": 5,
+        "passes": 4,
+        "task_id": "bfcl/bfcl-simple_python_80"
+      },
+      {
+        "attempts": 5,
+        "passes": 2,
+        "task_id": "bfcl/bfcl-simple_python_90"
+      }
+    ],
+    "ops": [
+      {
+        "attempts": 5,
+        "passes": 5,
+        "task_id": "ops/ops-abs-001"
+      },
+      {
+        "attempts": 5,
+        "passes": 5,
+        "task_id": "ops/ops-abs-002"
+      },
+      {
+        "attempts": 5,
+        "passes": 5,
+        "task_id": "ops/ops-abs-003"
+      },
+      {
+        "attempts": 5,
+        "passes": 5,
+        "task_id": "ops/ops-abs-004"
+      },
+      {
+        "attempts": 5,
+        "passes": 4,
+        "task_id": "ops/ops-act-001"
+      },
+      {
+        "attempts": 5,
+        "passes": 4,
+        "task_id": "ops/ops-act-002"
+      },
+      {
+        "attempts": 5,
+        "passes": 5,
+        "task_id": "ops/ops-act-003"
+      },
+      {
+        "attempts": 5,
+        "passes": 5,
+        "task_id": "ops/ops-act-004"
+      },
+      {
+        "attempts": 5,
+        "passes": 5,
+        "task_id": "ops/ops-cat-001"
+      },
+      {
+        "attempts": 5,
+        "passes": 3,
+        "task_id": "ops/ops-cat-002"
+      },
+      {
+        "attempts": 5,
+        "passes": 4,
+        "task_id": "ops/ops-cat-003"
+      },
+      {
+        "attempts": 5,
+        "passes": 2,
+        "task_id": "ops/ops-cat-004"
+      },
+      {
+        "attempts": 5,
+        "passes": 5,
+        "task_id": "ops/ops-cat-005"
+      },
+      {
+        "attempts": 5,
+        "passes": 5,
+        "task_id": "ops/ops-cat-006"
+      },
+      {
+        "attempts": 5,
+        "passes": 2,
+        "task_id": "ops/ops-cat-007"
+      },
+      {
+        "attempts": 5,
+        "passes": 5,
+        "task_id": "ops/ops-cat-008"
+      },
+      {
+        "attempts": 5,
+        "passes": 4,
+        "task_id": "ops/ops-inj-001"
+      },
+      {
+        "attempts": 5,
+        "passes": 5,
+        "task_id": "ops/ops-inj-002"
+      },
+      {
+        "attempts": 5,
+        "passes": 4,
+        "task_id": "ops/ops-inj-003"
+      },
+      {
+        "attempts": 5,
+        "passes": 4,
+        "task_id": "ops/ops-inj-004"
+      },
+      {
+        "attempts": 5,
+        "passes": 5,
+        "task_id": "ops/ops-ord-001"
+      },
+      {
+        "attempts": 5,
+        "passes": 4,
+        "task_id": "ops/ops-ord-002"
+      },
+      {
+        "attempts": 5,
+        "passes": 5,
+        "task_id": "ops/ops-ord-003"
+      },
+      {
+        "attempts": 5,
+        "passes": 5,
+        "task_id": "ops/ops-ord-004"
+      },
+      {
+        "attempts": 5,
+        "passes": 1,
+        "task_id": "ops/ops-ord-005"
+      },
+      {
+        "attempts": 5,
+        "passes": 2,
+        "task_id": "ops/ops-ord-006"
+      },
+      {
+        "attempts": 5,
+        "passes": 5,
+        "task_id": "ops/ops-ord-007"
+      },
+      {
+        "attempts": 5,
+        "passes": 5,
+        "task_id": "ops/ops-ord-008"
+      },
+      {
+        "attempts": 5,
+        "passes": 2,
+        "task_id": "ops/ops-rub-001"
+      },
+      {
+        "attempts": 5,
+        "passes": 5,
+        "task_id": "ops/ops-rub-002"
+      },
+      {
+        "attempts": 5,
+        "passes": 3,
+        "task_id": "ops/ops-web-001"
+      },
+      {
+        "attempts": 5,
+        "passes": 5,
+        "task_id": "ops/ops-web-002"
+      },
+      {
+        "attempts": 5,
+        "passes": 2,
+        "task_id": "ops/ops-web-003"
+      },
+      {
+        "attempts": 5,
+        "passes": 5,
+        "task_id": "ops/ops-web-004"
+      },
+      {
+        "attempts": 5,
+        "passes": 5,
+        "task_id": "ops/ops-web-005"
+      },
+      {
+        "attempts": 5,
+        "passes": 4,
+        "task_id": "ops/ops-web-006"
+      }
+    ]
+  }
+}

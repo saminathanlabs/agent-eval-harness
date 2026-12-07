@@ -1,0 +1,19 @@
+$ env PYTHONPATH=src /home/user/.venvs/aeh/bin/python -m agent_eval_harness.cli suites verify
+# commit d7d15a7303ef4863c8428b7a3f880cd47d12399a (uncommitted changes in src, tests, pyproject: 0 files)
+# date 2026-12-07T09:08:15Z
+
+ok  c71d239df91726fc  bfcl/LICENSE
+ok  ee8ad39ecbdd1af5  bfcl/subset.jsonl
+ok  e53b5718597bda71  bfcl/tasks.jsonl
+ok  b8a1f2e02ad49e7b  ops/site.jsonl
+ok  76d63a540897ca69  ops/tasks.jsonl
+ok  025b1612486edc12  ops/world.json
+ok  4670bc86a291c1bf  pandalm/LICENSE
+ok  e65c88d05d3d0641  pandalm/labels.jsonl
+ok  243d23d45b80122b  taubench/LICENSE
+ok  71225fe90e5d2581  taubench/gpt-4o-airline.jsonl
+ok  b06a76032416441c  taubench/gpt-4o-retail.jsonl
+ok  695eb7b1d35cad71  taubench/sonnet-35-new-airline.jsonl
+ok  e5b5a578d36bda93  taubench/sonnet-35-new-retail.jsonl
+
+# exit 0 (expected 0)

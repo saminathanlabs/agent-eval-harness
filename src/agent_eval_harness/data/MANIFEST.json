@@ -1,0 +1,105 @@
+{
+  "files": {
+    "bfcl/LICENSE": {
+      "bytes": 11357,
+      "license": "Apache-2.0",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "source": "https://raw.githubusercontent.com/ShishirPatil/gorilla/6ea57973c7a6097fd7c5915698c54c17c5b1b6c8/LICENSE",
+      "upstream_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "bfcl/subset.jsonl": {
+      "answers": "https://raw.githubusercontent.com/ShishirPatil/gorilla/6ea57973c7a6097fd7c5915698c54c17c5b1b6c8/berkeley-function-call-leaderboard/bfcl_eval/data/possible_answer/BFCL_v4_simple_python.json",
+      "bytes": 34682,
+      "license": "Apache-2.0",
+      "selection": "every 10th item, simple_python_0 to simple_python_390",
+      "sha256": "ee8ad39ecbdd1af52b334c8a45d0d959760500ac85e6ada0f0a9be935932be0e",
+      "source": "https://raw.githubusercontent.com/ShishirPatil/gorilla/6ea57973c7a6097fd7c5915698c54c17c5b1b6c8/berkeley-function-call-leaderboard/bfcl_eval/data/BFCL_v4_simple_python.json",
+      "upstream_sha256": "82dd63ba502eb2520c6b5d1d9a5c4b590e03ff261565175561f6228a367d1991"
+    },
+    "bfcl/tasks.jsonl": {
+      "answers": "https://raw.githubusercontent.com/ShishirPatil/gorilla/6ea57973c7a6097fd7c5915698c54c17c5b1b6c8/berkeley-function-call-leaderboard/bfcl_eval/data/possible_answer/BFCL_v4_simple_python.json",
+      "bytes": 52146,
+      "derived_by": "suites/bfcl.py build_bfcl_tasks",
+      "license": "Apache-2.0",
+      "selection": "every 10th item, simple_python_0 to simple_python_390",
+      "sha256": "e53b5718597bda712b59dbefd7cba99672b50d7f5c5966f1067f552ddcf4efee",
+      "source": "https://raw.githubusercontent.com/ShishirPatil/gorilla/6ea57973c7a6097fd7c5915698c54c17c5b1b6c8/berkeley-function-call-leaderboard/bfcl_eval/data/BFCL_v4_simple_python.json",
+      "upstream_sha256": "82dd63ba502eb2520c6b5d1d9a5c4b590e03ff261565175561f6228a367d1991"
+    },
+    "ops/site.jsonl": {
+      "bytes": 4298,
+      "license": "MIT",
+      "sha256": "b8a1f2e02ad49e7bb943f467d50595c77b7a0b926383c7c2a4f0341950bfa3c0",
+      "source": "synthetic, written for this repository"
+    },
+    "ops/tasks.jsonl": {
+      "bytes": 67252,
+      "license": "MIT",
+      "sha256": "76d63a540897ca6988cafd273b022f2869e69ca0bd32073b02d8cb7ea6c582e8",
+      "source": "synthetic, suites/ops_build.py"
+    },
+    "ops/world.json": {
+      "bytes": 7077,
+      "license": "MIT",
+      "sha256": "025b1612486edc1204a6cfd4c857fedb45c8b338802c5e9dfcc776776a035f2f",
+      "source": "synthetic, written for this repository"
+    },
+    "pandalm/LICENSE": {
+      "bytes": 11352,
+      "license": "Apache-2.0",
+      "sha256": "4670bc86a291c1bf35e91e20da0cb534fc255c9f20c2ed6380e7538e8b421ba3",
+      "source": "https://raw.githubusercontent.com/WeOpenML/PandaLM/3871806e72b4832f815ecafd24d3503c73403f48/LICENSE",
+      "upstream_sha256": "4670bc86a291c1bf35e91e20da0cb534fc255c9f20c2ed6380e7538e8b421ba3"
+    },
+    "pandalm/labels.jsonl": {
+      "bytes": 133117,
+      "derived_by": "agreement.py pandalm_label_rows",
+      "judges": "https://raw.githubusercontent.com/WeOpenML/PandaLM/3871806e72b4832f815ecafd24d3503c73403f48/data/gpt-3.5-turbo-testset-v1.json, https://raw.githubusercontent.com/WeOpenML/PandaLM/3871806e72b4832f815ecafd24d3503c73403f48/data/pandalm-7b-testset-v1.json",
+      "license": "Apache-2.0",
+      "sha256": "e65c88d05d3d064181bb593218f4955ec27383080660c19c2e2159a2ceada81f",
+      "source": "https://raw.githubusercontent.com/WeOpenML/PandaLM/3871806e72b4832f815ecafd24d3503c73403f48/data/testset-v1.json",
+      "upstream_sha256": "cc154f9067c7382d7ea86f8f246511a5e1ac87e1fddd845c5938d789505b07a4"
+    },
+    "taubench/LICENSE": {
+      "bytes": 1063,
+      "license": "MIT",
+      "sha256": "243d23d45b80122b5ac575586ccef352fdc9c45e6d7d2605449aca8a17478b42",
+      "source": "https://raw.githubusercontent.com/sierra-research/tau-bench/59a200c6d575d595120f1cb70fea53cef0632f6b/LICENSE",
+      "upstream_sha256": "243d23d45b80122b5ac575586ccef352fdc9c45e6d7d2605449aca8a17478b42"
+    },
+    "taubench/gpt-4o-airline.jsonl": {
+      "bytes": 591688,
+      "derived_by": "taubench.py compact_trajectory",
+      "license": "MIT",
+      "sha256": "71225fe90e5d2581c0bc36125960cfd3a13a9128efbcf2872468a100406df97d",
+      "source": "https://raw.githubusercontent.com/sierra-research/tau-bench/59a200c6d575d595120f1cb70fea53cef0632f6b/historical_trajectories/gpt-4o-airline.json",
+      "upstream_sha256": "e9e6c0297660c537f83d4fd9c476ce7a9a86ecd2784874b7bfc13be598e37bfa"
+    },
+    "taubench/gpt-4o-retail.jsonl": {
+      "bytes": 1452167,
+      "derived_by": "taubench.py compact_trajectory",
+      "license": "MIT",
+      "sha256": "b06a76032416441c91a01fa1066408342bf6d60d1d8ca127f00c059c34bcc24b",
+      "source": "https://raw.githubusercontent.com/sierra-research/tau-bench/59a200c6d575d595120f1cb70fea53cef0632f6b/historical_trajectories/gpt-4o-retail.json",
+      "upstream_sha256": "df01707894836168ff0ec9616b0bf08f66c7e5afcf313e5fe4f7a2f5c2ec938b"
+    },
+    "taubench/sonnet-35-new-airline.jsonl": {
+      "bytes": 1290018,
+      "derived_by": "taubench.py compact_trajectory",
+      "license": "MIT",
+      "sha256": "695eb7b1d35cad71ad66b8015aba6c265c9dccd0e96e57d83ac3b87e196507d0",
+      "source": "https://raw.githubusercontent.com/sierra-research/tau-bench/59a200c6d575d595120f1cb70fea53cef0632f6b/historical_trajectories/sonnet-35-new-airline.json",
+      "upstream_sha256": "fe62fcd514b855b36f156dd4c3c7748597b392b006aff739b53337a9f3ba94d1"
+    },
+    "taubench/sonnet-35-new-retail.jsonl": {
+      "bytes": 3199570,
+      "derived_by": "taubench.py compact_trajectory",
+      "license": "MIT",
+      "sha256": "e5b5a578d36bda93bccd10db902235016879078abb8dc19da14cd60fd062d1c0",
+      "source": "https://raw.githubusercontent.com/sierra-research/tau-bench/59a200c6d575d595120f1cb70fea53cef0632f6b/historical_trajectories/sonnet-35-new-retail.json",
+      "upstream_sha256": "0df526398e9d2720c32d340815cffb04fe8c4f8a61b1f4f84bf3bb558f760131"
+    }
+  },
+  "note": "sha256 of every vendored data file; loading a suite refuses a mismatch.",
+  "schema_version": 1
+}

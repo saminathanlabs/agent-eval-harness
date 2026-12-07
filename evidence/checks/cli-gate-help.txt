@@ -1,0 +1,26 @@
+$ /tmp/tmp.pf4gpSbem8/venv/bin/agent-eval gate --help
+# commit d7d15a7303ef4863c8428b7a3f880cd47d12399a (uncommitted changes in src, tests, pyproject: 0 files)
+# date 2026-12-07T09:08:20Z
+
+usage: agent-eval gate [-h] --baseline BASELINE --run-dir RUN_DIR --config
+                       CONFIG [--tolerance TOLERANCE]
+                       [--mode {regression,non_inferiority}]
+                       [--max-cost-per-attempt MAX_COST_PER_ATTEMPT]
+                       [--max-latency-p95-ms MAX_LATENCY_P95_MS]
+                       [--summary SUMMARY] [--decision-out DECISION_OUT]
+
+options:
+  -h, --help            show this help message and exit
+  --baseline BASELINE
+  --run-dir RUN_DIR
+  --config CONFIG       config name of the candidate in the run
+  --tolerance TOLERANCE
+  --mode {regression,non_inferiority}
+  --max-cost-per-attempt MAX_COST_PER_ATTEMPT
+  --max-latency-p95-ms MAX_LATENCY_P95_MS
+  --summary SUMMARY     append the Markdown summary here (e.g.
+                        $GITHUB_STEP_SUMMARY)
+  --decision-out DECISION_OUT
+                        write the decision as JSON
+
+# exit 0 (expected 0)

@@ -9,7 +9,7 @@ Status: v2, 2026-12-07, revised after the [product and engineering reviews](revi
 - Given `agent-eval suites verify`, when all hashes match, then it exits 0 and prints each suite, task count and hash.
 
 **E1-S2 (M). Public benchmark slice.** As a reviewer, I want a slice of a recognized public benchmark, so that results are comparable to published work.
-- Given the BFCL v4 `simple_python` files pinned to a commit, when the adapter converts them, then every task has a fail-closed JSON-schema tool (BFCL type names mapped) and an AST checker built from the official possible answers.
+- Given the BFCL v4 `simple_python` files pinned to a commit, when the adapter converts them, then every task has a fail-closed JSON-schema tool (BFCL type names mapped) and a checker that compares the call with the official possible answers.
 - Given a dotted BFCL function name, then it is mapped to a provider-safe tool name and back without loss.
 - Given the vendored subset, then its license, attribution and source commit ship next to it.
 
@@ -53,7 +53,7 @@ Status: v2, 2026-12-07, revised after the [product and engineering reviews](revi
 - Given fault rate r and a seed, then the same (tool, canonical arguments, attempt) fail on every rerun, keyed with `hashlib`.
 
 **E3-S3 (M). Spend guard.** As the owner, I want paid providers blocked unless I allow spend with a budget, so that nothing costs money by accident.
-- Given a paid provider and no `--allow-spend`, when a run starts, then it exits with an error before any call.
+- Given a paid provider and no spend switch (`allow_paid` or `AEH_ALLOW_PAID`), when a run starts, then it exits with an error before any call.
 - Given a budget and concurrent workers, then the shared ledger reserves worst-case cost before each call, judge calls included, and total spend never exceeds the budget.
 
 **E3-S4 (M). Outcome mapping.** As a CI pipeline, I want every attempt status mapped to pass, fail or excluded, so that the gate never fails open.

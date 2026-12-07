@@ -43,7 +43,7 @@ Date: 2026-12-07. The plan went through two structured reviews: a product and sc
 | X2 | Dashboard JSON escaping, CSP with hashes, `textContent`, escape `report.md` | Accepted | Arch §6; Design §9 | `tests/test_dashboard.py`, `tests/test_report.py`, Playwright canary |
 | X3 | Redaction at a single writer; no expected answer matches a redaction pattern | Accepted | Arch §6 | `tests/test_redact.py` |
 | X4 | CI on `pull_request` with read-only permissions; hash-locked installs | Accepted | Arch §6 | `.github/workflows/ci.yml` |
-| X5 | BFCL checker uses `ast.parse` with a length cap | Accepted | Arch §2 `checkers` | `tests/test_bfcl.py` |
+| X5 | BFCL checker uses `ast.parse` with a length cap | Accepted, then superseded at build: calls are compared as data, so no parser runs (Arch §11) | Arch §2 `checkers`, §11 | `tests/test_bfcl.py` |
 | X6 | Check data licenses | Accepted. BFCL Apache 2.0, PandaLM Apache 2.0, τ-bench MIT, recorded in NOTICE and next to the data | Arch §6 | NOTICE, AUDIT.md |
 | X7 | Move injection payloads out of Python source | Accepted | Arch ADR-008; Epics E1-S3 | `src/agent_eval_harness/data/ops/site.jsonl` |
 | T1 to T10 | Insisted tests | Accepted, except T6 (kill, resume, shard union), deferred with resume and sharding | Epics; tests/ | Test files named above, `tests/test_offline.py`, `tests/test_determinism.py`, `tests/test_simulate.py`, `tests/test_anthropic_provider.py` |

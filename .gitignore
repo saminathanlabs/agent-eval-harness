@@ -9,9 +9,14 @@ dist/
 .ruff_cache/
 .pytest_cache/
 .coverage
+.coverage.*
 coverage.xml
 htmlcov/
 .hypothesis/
+*.whl
+
+# Node tooling
+node_modules/
 
 # Secrets and local config
 .env
