@@ -28,8 +28,11 @@ from __future__ import annotations
 import argparse
 import asyncio
 import copy
+import hashlib
 import json
 import sys
+from datetime import UTC, datetime
+from importlib.metadata import version
 from pathlib import Path
 from typing import Any
 
@@ -134,6 +137,14 @@ async def run(args: argparse.Namespace) -> int:
         if args.chrome:
             launch["executable_path"] = args.chrome
         browser = await p.chromium.launch(**launch)
+        environment = {
+            "date": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "browser": f"{browser.browser_type.name} {browser.version}",
+            "playwright": version("playwright"),
+            "dashboard": Path(args.dashboard).name,
+            "dashboard_sha256": hashlib.sha256(Path(args.dashboard).read_bytes()).hexdigest(),
+            "report_git_commit": report.get("run", {}).get("git_commit"),
+        }
 
         for width in WIDTHS:
             ctx, page, console, errors, requests, _ = await open_page(browser, url, width)
@@ -354,7 +365,11 @@ async def run(args: argparse.Namespace) -> int:
         await browser.close()
 
     (out / "browser-check.json").write_text(
-        json.dumps({"checks": log.checks, "failed": log.failed}, indent=2) + "\n", "utf-8"
+        json.dumps(
+            {"environment": environment, "checks": log.checks, "failed": log.failed}, indent=2
+        )
+        + "\n",
+        "utf-8",
     )
     print(f"{len(log.checks) - log.failed} of {len(log.checks)} checks passed")
     return 0 if log.failed == 0 else 1
