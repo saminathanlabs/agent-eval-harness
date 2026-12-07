@@ -24,7 +24,7 @@ First public release. Built on branch `build/v1-harness` and prepared for public
 - CI job that builds the Docker image for `linux/amd64` and `linux/arm64` and runs it on both platforms. Nothing is pushed to a registry.
 - Evidence tooling: `scripts/collect_evidence.sh` records 21 checks with the command, commit, time and exit code; `scripts/browser_check.py` runs the design's manual test plan in a real browser (39 checks with screenshots); `scripts/check_contrast.py` checks text, chart marks and button borders against WCAG contrast (also in CI and `make security`).
 - Documentation: PRD, epics and stories, design spec, architecture, design review, statistics, write-up, demo walkthrough, labeling guide, browser test report, audit.
-- Model reference labels for the 120-item labeling sample from two different models, with their agreement and the one item they disagree on (`labels/`).
+- Model reference labels for the 120-item labeling sample from two different models, with their agreement and the owner's label, from human review, for the one item they disagree on (`labels/`).
 - Pre-release secret scan of the working tree and full history (`evidence/checks/pre-release-secret-scan.md`).
 
 ### Fixed

@@ -163,6 +163,6 @@ scripts/                     pinned data fetch with sha256 checks, secret scan
 ## Limits
 
 1. No live model was run. Real model behavior comes only from recorded 2024 τ-bench trajectories.
-2. The in-domain judge is not validated against people. The agreement method is validated on PandaLM, which is a different task (three-way pairwise preference). Two different models labeled the 120-item blind sample as reference labels ([labels/](labels/)); where they agree (119 items) they match the harness verdict on every item. These are model labels, not human labels; the item the models disagree on needs a human label.
+2. The in-domain judge is not validated against people. The agreement method is validated on PandaLM, which is a different task (three-way pairwise preference). Two different models labeled the 120-item blind sample as reference labels ([labels/](labels/)); where they agree (119 items) they match the harness verdict on every item. These are model labels, not human labels. The owner reviewed the one item the models disagree on and labeled it fail, which also matches the harness.
 3. The `ops` web is synthetic and offline; it does not measure robustness on the real web.
 4. Cost is projected and fixture latency is simulated. Both are labeled everywhere they appear.

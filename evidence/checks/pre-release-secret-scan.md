@@ -29,6 +29,8 @@ The release-readiness changes (documentation, CI, Docker, labels) were scanned a
 
 The history was then rewritten to change commit authorship only. Every rewritten commit has the same tree as the scanned original ([BRANCHES.md](../../BRANCHES.md#history-rewrite)), so the full-history scan above still covers its file contents. The rewritten commit messages were scanned again with the pattern and private-data scans: no findings.
 
+The owner's label for `L0016` was then added in one more commit on `build/v2-public-readiness`. `python scripts/scan_secrets.py` was run again on the tree, and the changed lines and commit message were checked for keys, tokens and email addresses: no findings.
+
 ## Findings and disposition
 
 | Finding | Where | Disposition |
