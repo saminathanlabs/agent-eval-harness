@@ -36,3 +36,6 @@ out/
 .DS_Store
 .idea/
 .vscode/
+
+# Label keys hold the harness verdicts; keep them out of the repository (docs/LABELING.md)
+labels/label-key.json

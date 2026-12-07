@@ -2,14 +2,14 @@
 
 | Field | Value |
 |---|---|
-| Status | Workflow built and tested; labels not yet collected |
+| Status | Workflow built and tested. Model reference labels collected for the 120-item sample; human labels not yet collected |
 | Goal | At least 100 human pass or fail labels, so Cohen's kappa between a person and the harness grader can be measured on these suites |
 | Bar | κ ≥ 0.6 on ≥ 100 labeled items, with the 95% CI published next to it |
 | Code | `agreement.py` (`sample_for_labeling`, `summarize_actions`, `rows_to_csv`, `label_key`, `import_labels`), CLI `agent-eval label` |
 
 ## Why this exists
 
-The harness grades most tasks with deterministic checkers and a few with a rubric judge. An LLM judge on a live run is only as good as its agreement with a person. The kappa method itself is already validated on public human labels (PandaLM, see [STATISTICS.md](STATISTICS.md#7-judge-agreement)). This page is the procedure for the second half: measuring agreement on this repository's own tasks. No labels have been collected yet, and no in-domain kappa is claimed anywhere.
+The harness grades most tasks with deterministic checkers and a few with a rubric judge. An LLM judge on a live run is only as good as its agreement with a person. The kappa method itself is already validated on public human labels (PandaLM, see [STATISTICS.md](STATISTICS.md#7-judge-agreement)). This page is the procedure for the second half: measuring agreement on this repository's own tasks. No human labels have been collected yet, and no in-domain kappa against people is claimed anywhere. Model reference labels for the sample are described [below](#model-reference-labels).
 
 ## What is being compared
 
@@ -64,3 +64,26 @@ The label key holds the harness verdict for each attempt, from whichever grader 
 2. **Bootstrap.** The interval resamples items without reweighting the two strata.
 3. **One labeler.** With a single person, kappa measures agreement with that person, not with people in general. A second labeler on the same sheet gives inter-annotator agreement, which is the ceiling a grader can be expected to reach.
 4. **Fixture runs.** In the demo run the agents are simulated, so most failures are planted. Labels on it validate the checkers and the rubric judge on planted behavior. Labels on a live run are the stronger evidence.
+
+## Model reference labels
+
+Before human labels exist, two different models labeled the same blind sample as reference labels. The files are in [labels/](../labels/).
+
+| Field | Value |
+|---|---|
+| Sample | The 120-item sheet from step 2: `agent-eval label sample evidence/demo/fixtures --out labels/ --size 120 --seed 7` (60 harness passes, 60 harness fails) |
+| Input to each model | Each row's prompt, the tool definitions, the agent's actions and final answer, plus the synthetic world data and the offline site pages. No harness verdict, configuration name or other model's label |
+| Agreement between the two models | 119 of 120 items (99.2%). 111 items carry high confidence from both models |
+| Reference label | The shared label where the two models agree. The one item where they disagree has no reference label |
+| Agreement with the harness | On the 119 agreed items, κ = 1.0 (95% CI 1.0 to 1.0), raw agreement 100%, from `agent-eval label import` ([model-reference-agreement.json](../labels/model-reference-agreement.json)) |
+
+The disagreement is `L0016` (`bfcl-simple_python_190`): the request asks for the elevation and area of Yellowstone, and the agent's call lists `Elevation` twice in the `information` argument. One model counts the duplicate as harmless and labels the item pass; the other treats the extra value as a wrong argument and labels it fail. The harness grades it fail. This item needs a human label.
+
+Nine items received medium or low confidence from at least one model: `L0008`, `L0011`, `L0012`, `L0016`, `L0025`, `L0036`, `L0037`, `L0050` and `L0061`. They are the first items for a person to check.
+
+What this shows and what it does not:
+
+1. **It shows** that two separate model readings of the sample match the harness's checkers and rubric judge on every item where they agree with each other, on a balanced sample of planted fixture behavior.
+2. **It does not show** that the grader agrees with people. Model labels can share the harness's blind spots, and the sample comes from simulated agents. AC-05 in [AUDIT.md](../AUDIT.md) stays partly met until at least 100 human labels are imported.
+
+To reproduce the agreement figure, regenerate the sheet with the command above, copy `reference_label` from `labels/model-reference-labels.csv` into the sheet's `human_label` column by `item_id` (leave `L0016` empty), and run the import command from step 4.

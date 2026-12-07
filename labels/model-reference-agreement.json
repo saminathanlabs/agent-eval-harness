@@ -1,0 +1,16 @@
+{
+  "expected": 0.5000353082409434,
+  "high": 1.0,
+  "kappa": 1.0,
+  "label": "almost perfect",
+  "low": 1.0,
+  "min_items": 100,
+  "n": 119,
+  "negative_agreement": 1.0,
+  "observed": 1.0,
+  "passes_bar": true,
+  "positive_agreement": 1.0,
+  "skipped": 1,
+  "threshold": 0.6,
+  "unknown_items": 0
+}
