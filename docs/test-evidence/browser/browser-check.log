@@ -1,0 +1,40 @@
+PASS  1440px: no horizontal overflow  0px
+PASS  1440px: no console errors or warnings  []
+PASS  1440px: no page errors  []
+PASS  1440px: no network requests  []
+PASS  768px: no horizontal overflow  0px
+PASS  768px: no console errors or warnings  []
+PASS  768px: no page errors  []
+PASS  768px: no network requests  []
+PASS  390px: no horizontal overflow  0px
+PASS  390px: no console errors or warnings  []
+PASS  390px: no page errors  []
+PASS  390px: no network requests  []
+PASS  360px: no horizontal overflow  0px
+PASS  360px: no console errors or warnings  []
+PASS  360px: no page errors  []
+PASS  360px: no network requests  []
+PASS  1440px: every Tab stop shows a focus ring  98 stops (82 chart marks, 16 controls), 0 without a ring []
+PASS  1440px: a table view opens and closes  15 table buttons
+PASS  1440px: Show all tables opens every table and Hide closes them  opened 15 of 15, then 0 left open
+PASS  1440px: tooltip shows on hover and on keyboard focus, hides on blur  gpt-4o, retailModel id gpt-4oPass rate 60.4%95% CI 53.0% to 67.4%115 tasks × 4 t
+PASS  1440px: tooltip value matches report.json and the table view  report.json 60.4%; table row 'gpt-4o, retail115460.4%53.0% to 67.4%2'
+PASS  1440px: every chart mark shows its tooltip on focus, matching its label  82 marks, 0 mismatched []
+PASS  1440px: every button is at least 44 px tall  0
+PASS  390px: every Tab stop shows a focus ring  100 stops (82 chart marks, 18 controls), 0 without a ring []
+PASS  390px: a table view opens and closes  15 table buttons
+PASS  390px: Show all tables opens every table and Hide closes them  opened 15 of 15, then 0 left open
+PASS  390px: tooltip shows on hover and on keyboard focus, hides on blur  gpt-4o, retailModel id gpt-4oPass rate 60.4%95% CI 53.0% to 67.4%115 tasks × 4 t
+PASS  390px: tooltip value matches report.json and the table view  report.json 60.4%; table row 'gpt-4o, retail115460.4%53.0% to 67.4%2'
+PASS  390px: every chart mark shows its tooltip on focus, matching its label  82 marks, 0 mismatched []
+PASS  390px: every button is at least 44 px tall  0
+PASS  reduced motion stops the hero animation  92 frames in 1.5 s normally, 0 with reduced motion
+PASS  page shows report.json gpt-4o retail pass rate  60.4%
+PASS  page shows report.json retail paired difference  +8.8 points
+PASS  page shows report.json GPT-3.5 (gpt-3.5-turbo) kappa  0.48
+PASS  a missing section shows a one-line note instead of an empty chart  τ-bench removed from the report
+PASS  unreadable report data shows a banner and no charts  0 charts drawn
+PASS  unreadable report data says so in the header and hides the table button  header 'Report data unreadable', table button shown False
+PASS  with JavaScript off the page points to report.md  noscript note
+PASS  hostile strings render as text and never run  pwned=None injected=0 dialogs=[] not shown as text=[]
+39 of 39 checks passed

@@ -29,6 +29,8 @@ node_modules/
 runs/
 out/
 *.log
+# The browser test log is evidence and is committed
+!docs/test-evidence/browser/browser-check.log
 
 # OS and editors
 .DS_Store
