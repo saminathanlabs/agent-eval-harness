@@ -1,6 +1,6 @@
 $ env PYTHONPATH=src /home/user/.venvs/aeh/bin/python -m agent_eval_harness.cli suites verify
-# commit cf3aa88a76340ec602d48b2e40accf21435b5e13 (uncommitted changes in src, tests, pyproject: 0 files)
-# date 2026-12-07T08:31:43Z
+# commit d7d15a7303ef4863c8428b7a3f880cd47d12399a (uncommitted changes in src, tests, pyproject: 0 files)
+# date 2026-12-07T09:08:15Z
 
 ok  c71d239df91726fc  bfcl/LICENSE
 ok  ee8ad39ecbdd1af5  bfcl/subset.jsonl

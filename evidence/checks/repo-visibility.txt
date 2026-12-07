@@ -1,0 +1,7 @@
+$ gh api repos/saminathanlabs/agent-eval-harness --jq '{full_name, private, visibility}'
+# commit d7d15a7303ef4863c8428b7a3f880cd47d12399a
+# date 2026-12-07T09:08:32Z
+
+{"full_name":"saminathanlabs/agent-eval-harness","private":true,"visibility":"private"}
+
+# checked before pushing build/v1-harness and main (BRANCHES.md rule 4)

@@ -1,0 +1,23 @@
+$ /home/user/.venvs/aeh/bin/python scripts/check_contrast.py
+# commit d7d15a7303ef4863c8428b7a3f880cd47d12399a (uncommitted changes in src, tests, pyproject: 0 files)
+# date 2026-12-07T09:08:14Z
+
+PASS  body text              --ink      #e9efe9 on --ground #0b0f0d  16.53:1 (needs 4.5:1)
+PASS  body text              --ink      #e9efe9 on --panel  #121815  15.41:1 (needs 4.5:1)
+PASS  secondary text         --muted    #7f948a on --ground #0b0f0d   5.98:1 (needs 4.5:1)
+PASS  secondary text         --muted    #7f948a on --panel  #121815   5.57:1 (needs 4.5:1)
+PASS  italic headline text   --accent   #e24b4a on --ground #0b0f0d   4.91:1 (needs 4.5:1)
+PASS  italic headline text   --accent   #e24b4a on --panel  #121815   4.57:1 (needs 4.5:1)
+PASS  chart series 1         --s1       #3fae8c on --ground #0b0f0d   7.02:1 (needs 3.0:1)
+PASS  chart series 1         --s1       #3fae8c on --panel  #121815   6.55:1 (needs 3.0:1)
+PASS  chart series 2         --s2       #e76624 on --ground #0b0f0d   5.81:1 (needs 3.0:1)
+PASS  chart series 2         --s2       #e76624 on --panel  #121815   5.42:1 (needs 3.0:1)
+PASS  pass status mark       --good     #0aac23 on --ground #0b0f0d   6.37:1 (needs 3.0:1)
+PASS  pass status mark       --good     #0aac23 on --panel  #121815   5.94:1 (needs 3.0:1)
+PASS  block status mark      --critical #dc3c3d on --ground #0b0f0d   4.37:1 (needs 3.0:1)
+PASS  block status mark      --critical #dc3c3d on --panel  #121815   4.08:1 (needs 3.0:1)
+PASS  button border          --muted    #7f948a on --ground #0b0f0d   5.98:1 (needs 3.0:1)
+PASS  button border          --muted    #7f948a on --panel  #121815   5.57:1 (needs 3.0:1)
+16 of 16 pairs pass
+
+# exit 0 (expected 0)
