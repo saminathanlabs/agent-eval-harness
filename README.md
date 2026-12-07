@@ -118,7 +118,7 @@ See [SECURITY.md](SECURITY.md) and the threat model in [docs/03-architecture.md]
 
 ## Quality
 
-818 tests, 99% line coverage, ruff, mypy strict, bandit, pip-audit and a secret scan, on Python 3.11 and 3.12. `make lint type test security` runs the same checks as CI.
+821 tests, 99% line coverage, ruff, mypy strict, bandit, pip-audit, a secret scan and a colour contrast check, on Python 3.11 and 3.12. `make lint type test security` runs the same checks as CI. The dashboard passes 39 of 39 hands-on browser checks at four screen widths ([test report](docs/05-test-report.md)). Every acceptance criterion is mapped to its evidence in [AUDIT.md](AUDIT.md).
 
 ## Repository layout
 

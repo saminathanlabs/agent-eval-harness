@@ -48,7 +48,7 @@ The simulated agents are calibration instruments, not models, and are never rank
 
 ## How it is built
 
-1. **Engineering.** Typed package (mypy strict), 818 tests at 99% line coverage on Python 3.11 and 3.12, ruff, a network-blocking test fixture, property tests for the calculator and schema validator, and determinism tests (concurrency 1 and 8 give identical results).
+1. **Engineering.** Typed package (mypy strict), 821 tests at 99% line coverage on Python 3.11 and 3.12, ruff, a network-blocking test fixture, property tests for the calculator and schema validator, and determinism tests (concurrency 1 and 8 give identical results).
 2. **Security.** Keys only from the environment; one trace writer redacts key-like strings; tools run on a read-only in-memory world with a bounded AST calculator and a fail-closed schema validator; the dashboard escapes all data and runs under a hash-based CSP with no network access; CI pins actions by commit SHA, installs tools from a hash-locked file and runs bandit, pip-audit and a secret scan.
 3. **Cost safety.** Paid runs are off by default and need an explicit flag, a positive budget and a key. A shared ledger reserves the worst-case cost of each call before it is made, so concurrent workers cannot overshoot.
 4. **Provenance.** Every vendored file is pinned to an upstream commit with its sha256 and license in a manifest that is checked on every load.

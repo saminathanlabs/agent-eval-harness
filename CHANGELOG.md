@@ -19,6 +19,16 @@ First release, built on branch `build/v1-harness`.
 - Cost and latency per task with basis labels; Anthropic price table with source and date.
 - JSON and Markdown reports and a self-contained HTML dashboard (Race Telemetry style) under a strict Content Security Policy.
 - CLI `agent-eval` with `suites`, `run`, `report`, `simulate`, `baseline`, `gate`, `dashboard`, `taubench`, `agreement`, `label` and `demo`.
-- CI on Python 3.11 and 3.12: ruff, mypy strict, pytest with coverage, bandit, pip-audit, secret scan, package build and the gate demo; actions pinned by commit SHA and tools installed from a hash-locked file.
+- CI on Python 3.11 and 3.12: ruff lint and format, mypy strict, pytest with coverage, bandit, pip-audit, secret scan, a colour contrast check, package build and the gate demo; actions pinned by commit SHA and tools installed from a hash-locked file.
 - Dockerfile (non-root, pinned base image), Makefile, `.env.example`.
+- Evidence tooling: `scripts/collect_evidence.sh` records 21 checks with the command, commit, time and exit code; `scripts/browser_check.py` runs the design's manual test plan in a real browser (39 checks with screenshots); `scripts/check_contrast.py` checks text, chart marks and button borders against WCAG contrast (also in CI and `make security`).
 - Documentation: PRD, epics and stories, design spec, architecture with two reviews, statistics, write-up, demo script, labeling guide, browser test report, audit.
+
+### Fixed
+
+Found by the hands-on browser test and the contrast check, before release:
+
+- Bar chart labels on screens under 420 px wide were squeezed or overlapped the bars; labels now sit on their own line above each bar.
+- Interval plot labels on phones could sit on an interval line; they now have a halo in the card colour.
+- With unreadable report data the header still said it was loading and the "Show all tables" button did nothing; the header now says the data is unreadable and the button is hidden.
+- Button borders had 1.9:1 contrast against the card; they now use the muted text colour at 5.6:1.

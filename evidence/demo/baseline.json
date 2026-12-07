@@ -25,7 +25,7 @@
   "kind": "baseline",
   "run": {
     "config_hash": "da8567affecbf807ef4896d41e67c87d2d1caf213d619894fe21e8b58787cf47",
-    "git_commit": "cf3aa88a76340ec602d48b2e40accf21435b5e13",
+    "git_commit": "6aed9f1855c14f9949a0f204da4c70f26dd95296",
     "package_version": "0.1.0",
     "run_name": "fixtures"
   },

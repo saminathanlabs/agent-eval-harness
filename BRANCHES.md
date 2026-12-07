@@ -14,4 +14,4 @@
 | Branch | Created | Purpose | Status |
 |---|---|---|---|
 | `main` | 2026-12-07 | Default branch | Holds the planning docs; receives v1 on merge |
-| `build/v1-harness` | 2026-12-07 | v0.1.0: planning docs, harness, tests, CI, evidence, browser test, audit | Open; merges into `main` after the audit |
+| `build/v1-harness` | 2026-12-07 | v0.1.0: planning docs, harness, tests, CI, evidence, browser test, audit | Merged into `main` on 2026-12-07 after the audit; tagged `v0.1.0` |

@@ -44,8 +44,8 @@
     ]
   },
   "config_hash": "9862676211e3e8fe8fb01cdc3912829ede48649e5267642ce25f259bf2e19f4d",
-  "finished_at": "2026-12-07T08:27:55+00:00",
-  "git_commit": "cf3aa88a76340ec602d48b2e40accf21435b5e13",
+  "finished_at": "2026-12-07T08:56:11+00:00",
+  "git_commit": "6aed9f1855c14f9949a0f204da4c70f26dd95296",
   "jobs": 380,
   "judge_spend_usd": 0.0,
   "package_version": "0.1.0",
@@ -137,7 +137,7 @@
   "run_name": "gate-regressed",
   "schema_version": 1,
   "spend_usd": 0.0,
-  "started_at": "2026-12-07T08:27:55+00:00",
+  "started_at": "2026-12-07T08:56:11+00:00",
   "suites": {
     "bfcl": {
       "sha256": "e53b5718597bda712b59dbefd7cba99672b50d7f5c5966f1067f552ddcf4efee",
@@ -148,5 +148,5 @@
       "tasks": 36
     }
   },
-  "wall_seconds": 0.333
+  "wall_seconds": 0.327
 }
