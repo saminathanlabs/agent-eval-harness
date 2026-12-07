@@ -127,7 +127,8 @@
         var cy = top + i * rowH + (narrow ? 34 : rowH / 2);
         var g = sv("g", {});
         if (narrow) {
-          add(g, sv("text", { x: 0, y: cy - 16, fill: C.ink, "font-size": 12.5, "font-family": "system-ui, sans-serif" }, row.label));
+          // A halo in the card colour keeps the label readable where grid lines cross it.
+          add(g, sv("text", { x: 0, y: cy - 16, fill: C.ink, stroke: C.panel, "stroke-width": 4, "stroke-linejoin": "round", "paint-order": "stroke", "font-size": 12.5, "font-family": "system-ui, sans-serif" }, row.label));
         } else {
           add(g, sv("text", { x: labelW, y: cy + 4, fill: C.ink, "font-size": 13, "text-anchor": "end", "font-family": "system-ui, sans-serif" }, row.label));
         }
@@ -189,14 +190,19 @@
   // Horizontal bars, one color per chart, value at the tip.
   function hbars(container, spec) {
     chart(container, function (w) {
-      var labelW = Math.min(200, w * 0.45), rowH = 30, h = spec.rows.length * rowH + 6, valueW = 44;
+      // On narrow screens each label sits on its own line above its bar, so long
+      // labels never run past the card edge.
+      var stacked = w < 420;
+      var labelW = stacked ? 0 : Math.min(200, w * 0.45), rowH = stacked ? 48 : 30, valueW = 44;
+      var h = spec.rows.length * rowH + 6;
       var max = Math.max.apply(null, spec.rows.map(function (r) { return r.value; }).concat([0])) || 1;
       var x = scale(0, max, 0, w - labelW - valueW - 12);
       var s = svgRoot(w, h, spec.aria);
       spec.rows.forEach(function (row, i) {
-        var cy = i * rowH + rowH / 2 + 2, g = sv("g", {});
-        add(g, sv("rect", { class: "hit", x: 0, y: cy - rowH / 2 + 2, width: w, height: rowH - 4, fill: "transparent", rx: 6 }));
-        add(g, sv("text", { x: labelW - 8, y: cy + 4, fill: C.ink, "font-size": 12.5, "text-anchor": "end", "font-family": "system-ui, sans-serif" }, row.label));
+        var top = i * rowH, cy = stacked ? top + 34 : top + rowH / 2 + 2, g = sv("g", {});
+        add(g, sv("rect", { class: "hit", x: 0, y: stacked ? top + 2 : cy - rowH / 2 + 2, width: w, height: rowH - 4, fill: "transparent", rx: 6 }));
+        add(g, sv("text", stacked ? { x: 0, y: top + 16, fill: C.ink, "font-size": 12.5, "font-family": "system-ui, sans-serif" }
+          : { x: labelW - 8, y: cy + 4, fill: C.ink, "font-size": 12.5, "text-anchor": "end", "font-family": "system-ui, sans-serif" }, row.label));
         var bw = Math.max(2, x(row.value));
         add(g, sv("path", { d: "M" + labelW + " " + (cy - 9) + " h" + Math.max(0, bw - 4) + " a4 4 0 0 1 4 4 v10 a4 4 0 0 1 -4 4 h" + (-Math.max(0, bw - 4)) + " z", fill: spec.color }));
         add(g, sv("text", { x: labelW + bw + 6, y: cy + 4, fill: C.ink, "font-size": 12.5, "font-family": "system-ui, sans-serif", "font-variant-numeric": "tabular-nums" }, row.valueText));
