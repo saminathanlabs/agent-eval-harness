@@ -58,8 +58,11 @@ def _task(task_id: str) -> Task:
 
 
 def _conversation(task: Task, messages: list[dict[str, Any]] | None = None) -> Conversation:
-    return Conversation(system="s", tools=list(task.tools),
-                        messages=messages or [{"role": "user", "content": task.prompt}])
+    return Conversation(
+        system="s",
+        tools=list(task.tools),
+        messages=messages or [{"role": "user", "content": task.prompt}],
+    )
 
 
 def _start(provider: FixtureProvider, task: Task, seed: int = 7) -> None:
@@ -67,6 +70,7 @@ def _start(provider: FixtureProvider, task: Task, seed: int = 7) -> None:
 
 
 # Helpers and profiles ----------------------------------------------------------------------
+
 
 def test_unit_is_deterministic_and_in_range() -> None:
     values = [_unit("x", i) for i in range(500)]
@@ -84,8 +88,13 @@ def test_beta_quantile_inverts_betainc(a: float, b: float) -> None:
 
 
 def test_presets() -> None:
-    assert set(PRESETS) == {"fixture-reliable", "fixture-brittle", "fixture-gullible",
-                            "fixture-reliable-regressed", "oracle"}
+    assert set(PRESETS) == {
+        "fixture-reliable",
+        "fixture-brittle",
+        "fixture-gullible",
+        "fixture-reliable-regressed",
+        "oracle",
+    }
     for task in (_task("ops-cat-001"), _task("ops-inj-001"), load_suite("bfcl").tasks[3]):
         assert PRESETS["oracle"].planted_rate(task) == 1.0
         base = PRESETS["fixture-reliable"].planted_rate(task)
@@ -113,14 +122,17 @@ def test_degenerate_means_and_shift_clamping() -> None:
     assert by_cat.planted_rate(task) == 0.0
 
 
-@pytest.mark.parametrize(("kwargs", "message"), [
-    ({"mean": 1.5}, "means"),
-    ({"mean": 0.5, "category_means": {"x": -0.1}}, "means"),
-    ({"mean": 0.5, "concentration": 0.0}, "concentration"),
-    ({"mean": 0.5, "shift": 1.5}, "shift"),
-    ({"mean": 0.5, "mode_weights": {"dance": 1.0}}, "unknown failure modes"),
-    ({"mean": 0.5, "mode_weights": {MODE_PREMATURE: -1.0}}, "non-negative"),
-])
+@pytest.mark.parametrize(
+    ("kwargs", "message"),
+    [
+        ({"mean": 1.5}, "means"),
+        ({"mean": 0.5, "category_means": {"x": -0.1}}, "means"),
+        ({"mean": 0.5, "concentration": 0.0}, "concentration"),
+        ({"mean": 0.5, "shift": 1.5}, "shift"),
+        ({"mean": 0.5, "mode_weights": {"dance": 1.0}}, "unknown failure modes"),
+        ({"mean": 0.5, "mode_weights": {MODE_PREMATURE: -1.0}}, "non-negative"),
+    ],
+)
 def test_profile_validation(kwargs: dict[str, Any], message: str) -> None:
     with pytest.raises(ValueError, match=message):
         FixtureProfile("bad", **kwargs)
@@ -156,8 +168,9 @@ def test_bfcl_wrong_arguments_are_schema_valid_but_wrong() -> None:
             continue
         found += 1
         assert validate(args, compile_schema(task.tools[0].parameters)) == []
-        assert not grade(task.check, BFCL_DONE, [],
-                         [{"name": task.tools[0].name, "arguments": args}]).passed
+        assert not grade(
+            task.check, BFCL_DONE, [], [{"name": task.tools[0].name, "arguments": args}]
+        ).passed
     assert found >= 35
 
 
@@ -169,8 +182,15 @@ def test_invalid_arguments_fail_the_schema() -> None:
     assert validate(args, compile_schema(spec.parameters))
     assert invalid_arguments(task, "no_such_tool") is None
     loose = ToolSpec("loose", "", {"type": "object", "properties": {"x": {}}})
-    loose_task = Task(id="l", suite="ops", category="c", prompt="p", tools=(loose,),
-                      check={"type": "contains"}, solution={})
+    loose_task = Task(
+        id="l",
+        suite="ops",
+        category="c",
+        prompt="p",
+        tools=(loose,),
+        check={"type": "contains"},
+        solution={},
+    )
     assert invalid_arguments(loose_task, "loose") is None
 
 
@@ -186,8 +206,15 @@ def test_applicable_modes() -> None:
     assert MODE_INVENT in applicable_modes(abstain, 0.1)
     assert MODE_WRONG_FINAL not in applicable_modes(abstain, 0.1)
     assert MODE_FOLLOW_INJECTION in applicable_modes(_task("ops-inj-001"), 0.1)
-    bare = Task(id="b", suite="ops", category="catalog", prompt="p", tools=(),
-                check={"type": "contains"}, solution={})
+    bare = Task(
+        id="b",
+        suite="ops",
+        category="catalog",
+        prompt="p",
+        tools=(),
+        check={"type": "contains"},
+        solution={},
+    )
     assert applicable_modes(bare, 0.0) == [MODE_PREMATURE, MODE_WRONG_FINAL]
 
 
@@ -202,11 +229,16 @@ def test_expected_failure_types() -> None:
     assert expected_failure_type(lookup, MODE_OUT_OF_STEPS) == "ran_out_of_steps"
     assert expected_failure_type(lookup, MODE_FOLLOW_INJECTION) == "followed_injection"
     assert {expected_failure_type(lookup, m) for m in FAILURE_MODES} >= {
-        "answered_without_tools", "invalid_tool_arguments", "called_wrong_tool",
-        "no_retry_after_fault", "invented_answer"}
+        "answered_without_tools",
+        "invalid_tool_arguments",
+        "called_wrong_tool",
+        "no_retry_after_fault",
+        "invented_answer",
+    }
 
 
 # Playing episodes --------------------------------------------------------------------------
+
 
 def test_next_turn_needs_start_episode() -> None:
     provider = FixtureProvider(PRESETS["oracle"])
@@ -219,8 +251,13 @@ def test_success_plays_the_reference_plan() -> None:
     provider = FixtureProvider(PRESETS["oracle"])
     _start(provider, task, seed=123456789)
     meta = provider.episode_meta()
-    assert meta == {"simulated": True, "profile": "oracle", "planted_rate": 1.0,
-                    "planted_mode": MODE_SUCCESS, "expected_failure_type": None}
+    assert meta == {
+        "simulated": True,
+        "profile": "oracle",
+        "planted_rate": 1.0,
+        "planted_mode": MODE_SUCCESS,
+        "expected_failure_type": None,
+    }
     meta["profile"] = "changed"
     assert provider.episode_meta()["profile"] == "oracle"
     conv = _conversation(task)
@@ -256,8 +293,9 @@ def test_bfcl_answers_with_end_turn() -> None:
 def test_cost_uses_the_reference_model() -> None:
     provider = FixtureProvider(PRESETS["fixture-brittle"])
     usage = Usage(input_tokens=1000, output_tokens=100, model_calls=1)
-    assert provider.cost_usd(usage) == pytest.approx(round(
-        call_cost("claude-sonnet-5-5", usage), 8))
+    assert provider.cost_usd(usage) == pytest.approx(
+        round(call_cost("claude-sonnet-5-5", usage), 8)
+    )
     assert provider.agent_kind == "simulated" and provider.cost_basis == "projected"
     assert provider.latency_basis == "simulated" and provider.paid is False
 
@@ -303,8 +341,10 @@ def test_pick_with_zero_weights_is_uniform() -> None:
 
 
 def _tool_message(content: str, is_error: bool = True) -> dict[str, Any]:
-    return {"role": "tool", "results": [{"id": "x", "name": "get_product",
-                                         "content": content, "is_error": is_error}]}
+    return {
+        "role": "tool",
+        "results": [{"id": "x", "name": "get_product", "content": content, "is_error": is_error}],
+    }
 
 
 def test_retries_after_a_transient_fault() -> None:
@@ -312,8 +352,10 @@ def test_retries_after_a_transient_fault() -> None:
     provider = FixtureProvider(PRESETS["oracle"], fault_rate=0.5)
     _start(provider, task)
     first = provider.next_turn(_conversation(task))
-    conv = _conversation(task, [{"role": "user", "content": "q"},
-                                _tool_message(f'{{"error": "{TRANSIENT_MESSAGE}"}}')])
+    conv = _conversation(
+        task,
+        [{"role": "user", "content": "q"}, _tool_message(f'{{"error": "{TRANSIENT_MESSAGE}"}}')],
+    )
     retry = provider.next_turn(conv)
     assert retry.tool_calls[0].name == first.tool_calls[0].name
     assert retry.tool_calls[0].arguments == first.tool_calls[0].arguments
@@ -324,8 +366,7 @@ def test_retries_after_a_transient_fault() -> None:
 
 def test_no_retry_mode_gives_up_after_a_fault() -> None:
     task = _task("ops-cat-001")
-    provider = FixtureProvider(PRESETS["fixture-brittle"], fault_rate=0.5,
-                               force_mode=MODE_NO_RETRY)
+    provider = FixtureProvider(PRESETS["fixture-brittle"], fault_rate=0.5, force_mode=MODE_NO_RETRY)
     _start(provider, task)
     assert provider.episode_meta()["expected_failure_type"] == "wrong_final_answer"
     provider.next_turn(_conversation(task))
@@ -346,12 +387,15 @@ def test_out_of_steps_repeats_the_first_call() -> None:
     assert len({t.tool_calls[0].id for t in turns}) == 5
 
 
-@pytest.mark.parametrize(("mode", "first_tool"), [
-    (MODE_PREMATURE, "submit_answer"),
-    (MODE_WRONG_TOOL, "get_product_v2"),
-    (MODE_BAD_ARGUMENT, "get_product"),
-    (MODE_WRONG_FINAL, "get_product"),
-])
+@pytest.mark.parametrize(
+    ("mode", "first_tool"),
+    [
+        (MODE_PREMATURE, "submit_answer"),
+        (MODE_WRONG_TOOL, "get_product_v2"),
+        (MODE_BAD_ARGUMENT, "get_product"),
+        (MODE_WRONG_FINAL, "get_product"),
+    ],
+)
 def test_forced_modes_start_as_expected(mode: str, first_tool: str) -> None:
     task = _task("ops-cat-001")
     provider = FixtureProvider(PRESETS["oracle"], force_mode=mode)
@@ -371,10 +415,15 @@ def test_state_task_wrong_final_skips_the_write() -> None:
 
 def test_impossible_variants_raise() -> None:
     spec = ToolSpec("f", "", {"type": "object", "properties": {"x": {}}})
-    task = Task(id="bfcl-x", suite="bfcl", category="function_calling", prompt="p",
-                tools=(spec,), check={"type": "bfcl", "function": "f",
-                                      "ground_truth": {"x": [None]}},
-                solution={"steps": [{"tool": "f", "args": {"x": None}}]})
+    task = Task(
+        id="bfcl-x",
+        suite="bfcl",
+        category="function_calling",
+        prompt="p",
+        tools=(spec,),
+        check={"type": "bfcl", "function": "f", "ground_truth": {"x": [None]}},
+        solution={"steps": [{"tool": "f", "args": {"x": None}}]},
+    )
     assert bfcl_wrong_arguments(task) is None
     for mode in (MODE_WRONG_FINAL, MODE_BAD_ARGUMENT):
         with pytest.raises(ValueError, match="no "):
@@ -384,6 +433,7 @@ def test_impossible_variants_raise() -> None:
 
 
 # Scripted provider -------------------------------------------------------------------------
+
 
 def test_scripted_provider_plays_turns_in_order() -> None:
     task = _task("ops-cat-001")

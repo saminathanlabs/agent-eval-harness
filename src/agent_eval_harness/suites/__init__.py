@@ -95,5 +95,6 @@ def load_suite(name: str, verify: bool = True) -> Suite:
 
 
 def tasks_to_jsonl(tasks: list[Task] | tuple[Task, ...]) -> str:
-    return "".join(json.dumps(t.to_dict(), sort_keys=True, ensure_ascii=False) + "\n"
-                   for t in tasks)
+    return "".join(
+        json.dumps(t.to_dict(), sort_keys=True, ensure_ascii=False) + "\n" for t in tasks
+    )

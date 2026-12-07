@@ -18,28 +18,57 @@ from agent_eval_harness.types import (
 )
 
 
-def _r(task_id: str, attempt: int, outcome: str, *, config: str = "a", suite: str = "ops",
-       category: str = "lookup", cost: float = 0.0, latency: float = 0.0,
-       failure_type: str | None = None, **kw: Any) -> Result:
+def _r(
+    task_id: str,
+    attempt: int,
+    outcome: str,
+    *,
+    config: str = "a",
+    suite: str = "ops",
+    category: str = "lookup",
+    cost: float = 0.0,
+    latency: float = 0.0,
+    failure_type: str | None = None,
+    **kw: Any,
+) -> Result:
     status = STATUS_HARNESS_ERROR if outcome == OUTCOME_EXCLUDED else STATUS_COMPLETED
-    return Result(suite=suite, task_id=task_id, category=category, config=config,
-                  attempt=attempt, agent_kind="simulated", status=status, outcome=outcome,
-                  grader="checker", code="x", reason="", failure_type=failure_type,
-                  cost_usd=cost, latency_ms=latency, **kw)
+    return Result(
+        suite=suite,
+        task_id=task_id,
+        category=category,
+        config=config,
+        attempt=attempt,
+        agent_kind="simulated",
+        status=status,
+        outcome=outcome,
+        grader="checker",
+        code="x",
+        reason="",
+        failure_type=failure_type,
+        cost_usd=cost,
+        latency_ms=latency,
+        **kw,
+    )
 
 
 def _mixed() -> list[Result]:
     return [
-        _r("t1", 1, OUTCOME_PASS), _r("t1", 2, OUTCOME_FAIL), _r("t1", 3, OUTCOME_EXCLUDED),
-        _r("t2", 1, OUTCOME_PASS), _r("t2", 2, OUTCOME_PASS, category="write"),
+        _r("t1", 1, OUTCOME_PASS),
+        _r("t1", 2, OUTCOME_FAIL),
+        _r("t1", 3, OUTCOME_EXCLUDED),
+        _r("t2", 1, OUTCOME_PASS),
+        _r("t2", 2, OUTCOME_PASS, category="write"),
         _r("t3", 1, OUTCOME_FAIL, suite="bfcl"),
         _r("t1", 1, OUTCOME_PASS, config="b"),
     ]
 
 
 def test_task_counts_leave_out_excluded_attempts() -> None:
-    assert task_counts(_mixed(), "a") == [TaskCount("bfcl/t3", 0, 1), TaskCount("ops/t1", 1, 2),
-                                          TaskCount("ops/t2", 2, 2)]
+    assert task_counts(_mixed(), "a") == [
+        TaskCount("bfcl/t3", 0, 1),
+        TaskCount("ops/t1", 1, 2),
+        TaskCount("ops/t2", 2, 2),
+    ]
 
 
 def test_task_counts_filters() -> None:
@@ -69,12 +98,42 @@ def test_completion_rate() -> None:
 
 def test_cost_latency_summary() -> None:
     rows = [
-        _r("t1", 1, OUTCOME_PASS, cost=0.01, latency=100.0, input_tokens=10, output_tokens=2,
-           steps=2, cost_basis="projected", latency_basis="simulated"),
-        _r("t1", 2, OUTCOME_FAIL, cost=0.03, latency=300.0, input_tokens=30, output_tokens=4,
-           steps=4, cost_basis="billed", latency_basis="measured"),
-        _r("t2", 1, OUTCOME_PASS, cost=0.02, latency=200.0, input_tokens=20, output_tokens=3,
-           steps=3, cost_basis="projected", latency_basis="simulated"),
+        _r(
+            "t1",
+            1,
+            OUTCOME_PASS,
+            cost=0.01,
+            latency=100.0,
+            input_tokens=10,
+            output_tokens=2,
+            steps=2,
+            cost_basis="projected",
+            latency_basis="simulated",
+        ),
+        _r(
+            "t1",
+            2,
+            OUTCOME_FAIL,
+            cost=0.03,
+            latency=300.0,
+            input_tokens=30,
+            output_tokens=4,
+            steps=4,
+            cost_basis="billed",
+            latency_basis="measured",
+        ),
+        _r(
+            "t2",
+            1,
+            OUTCOME_PASS,
+            cost=0.02,
+            latency=200.0,
+            input_tokens=20,
+            output_tokens=3,
+            steps=3,
+            cost_basis="projected",
+            latency_basis="simulated",
+        ),
         _r("t2", 2, OUTCOME_EXCLUDED, cost=9.0, latency=9e6, input_tokens=999),
     ]
     summary = cost_latency(rows)
@@ -122,12 +181,25 @@ def test_per_task_table() -> None:
     ]
     table = per_task_table(rows)
     assert [(r["suite"], r["task_id"], r["config"]) for r in table] == [
-        ("bfcl", "t0", "a"), ("ops", "t1", "a"), ("ops", "t1", "b"), ("ops", "t2", "a")]
+        ("bfcl", "t0", "a"),
+        ("ops", "t1", "a"),
+        ("ops", "t1", "b"),
+        ("ops", "t2", "a"),
+    ]
     t1 = table[1]
-    assert t1 == {"suite": "ops", "task_id": "t1", "category": "lookup", "config": "a",
-                  "passes": 1, "attempts": 2, "excluded": 1, "cost_mean_usd": 0.03,
-                  "latency_p50_ms": 200.0, "latency_p95_ms": 290.0,
-                  "failure_types": {"wrong_answer": 1, "harness_error": 1}}
+    assert t1 == {
+        "suite": "ops",
+        "task_id": "t1",
+        "category": "lookup",
+        "config": "a",
+        "passes": 1,
+        "attempts": 2,
+        "excluded": 1,
+        "cost_mean_usd": 0.03,
+        "latency_p50_ms": 200.0,
+        "latency_p95_ms": 290.0,
+        "failure_types": {"wrong_answer": 1, "harness_error": 1},
+    }
     t2 = table[3]
     assert t2["category"] == "write" and t2["attempts"] == 0 and t2["excluded"] == 1
     assert t2["cost_mean_usd"] is None and t2["latency_p50_ms"] is None

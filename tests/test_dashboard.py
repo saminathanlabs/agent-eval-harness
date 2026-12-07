@@ -38,11 +38,17 @@ HOSTILE = [
     "]]>",
     "\\u003c already escaped",
 ]
-GATE = {"schema_version": 1, "exit_code": 1, "verdict": "block", "reasons": ["r"],
-        "suites": {"ops": {"blocked": True}}}
+GATE = {
+    "schema_version": 1,
+    "exit_code": 1,
+    "verdict": "block",
+    "reasons": ["r"],
+    "suites": {"ops": {"blocked": True}},
+}
 
-JSON_BLOCK = re.compile(r'<script type="application/json" id="report-data">(.*?)</script>',
-                        re.DOTALL)
+JSON_BLOCK = re.compile(
+    r'<script type="application/json" id="report-data">(.*?)</script>', re.DOTALL
+)
 
 
 def _report(**extra: Any) -> dict[str, Any]:
@@ -92,8 +98,10 @@ def test_csp_denies_everything_else() -> None:
 
 
 def test_hostile_strings_never_appear_raw_in_the_data_block() -> None:
-    report = _report(configs={h: {"label": h, "notes": HOSTILE} for h in HOSTILE},
-                     tasks=[{"task_id": h, "reason": h} for h in HOSTILE])
+    report = _report(
+        configs={h: {"label": h, "notes": HOSTILE} for h in HOSTILE},
+        tasks=[{"task_id": h, "reason": h} for h in HOSTILE],
+    )
     gates = {h: {**GATE, "reasons": HOSTILE} for h in HOSTILE[:3]}
     html = build_dashboard(report, gates)
     blob = _blob(html)
@@ -107,28 +115,51 @@ def test_hostile_strings_never_appear_raw_in_the_data_block() -> None:
 
 
 def test_real_report_round_trips(tmp_path: Path) -> None:
-    config = parse_config({"schema_version": 1, "name": "dash", "attempts": 2,
-                           "output_dir": str(tmp_path),
-                           "agents": [{"name": "o", "provider": "oracle"},
-                                      {"name": "b", "provider": "fixture",
-                                       "profile": "fixture-brittle"}]}, env={})
+    config = parse_config(
+        {
+            "schema_version": 1,
+            "name": "dash",
+            "attempts": 2,
+            "output_dir": str(tmp_path),
+            "agents": [
+                {"name": "o", "provider": "oracle"},
+                {"name": "b", "provider": "fixture", "profile": "fixture-brittle"},
+            ],
+        },
+        env={},
+    )
     run(config)
     report = build_report(tmp_path, resamples=50, reference=False)
     html = build_dashboard(report, {"demo gate": GATE})
     assert json.loads(_blob(html)) == {"report": report, "gates": {"demo gate": GATE}}
 
 
-@pytest.mark.parametrize("report", [
-    {"schema_version": 2}, {}, {"schema_version": "1"}, [1], "report", None,
-])
+@pytest.mark.parametrize(
+    "report",
+    [
+        {"schema_version": 2},
+        {},
+        {"schema_version": "1"},
+        [1],
+        "report",
+        None,
+    ],
+)
 def test_non_v1_report_is_refused(report: Any) -> None:
     with pytest.raises(DashboardError, match="schema_version 1"):
         build_dashboard(report)
 
 
-@pytest.mark.parametrize("decision", [
-    {"exit_code": 0}, {"suites": {}}, [], "pass", None,
-])
+@pytest.mark.parametrize(
+    "decision",
+    [
+        {"exit_code": 0},
+        {"suites": {}},
+        [],
+        "pass",
+        None,
+    ],
+)
 def test_malformed_gate_decision_is_refused(decision: Any) -> None:
     with pytest.raises(DashboardError, match="not a gate decision"):
         build_dashboard(_report(), {"g": decision})
@@ -148,15 +179,17 @@ def test_page_loads_nothing_from_the_network() -> None:
     markup = JSON_BLOCK.sub("", html).replace(css, "").replace(js, "")
     # Markup: no attribute or element that fetches anything.
     assert not re.search(r"\b(src|href|srcset|action|poster|data|formaction)\s*=", markup, re.I)
-    assert not re.search(r"<\s*(link|iframe|img|object|embed|base|audio|video|source|frame)\b",
-                         markup, re.I)
+    assert not re.search(
+        r"<\s*(link|iframe|img|object|embed|base|audio|video|source|frame)\b", markup, re.I
+    )
     # Stylesheet: no imports and no url() other than inline data.
     assert "@import" not in css
     assert all(u.strip("'\" ").startswith("data:") for u in re.findall(r"url\(([^)]*)\)", css))
     # Script: no network API, no markup parsing and no URL-bearing attribute.
     assert not re.search(r"\b(fetch|XMLHttpRequest|WebSocket|EventSource|sendBeacon|Worker)\b", js)
-    assert not re.search(r"\bimport\s*\(|innerHTML|outerHTML|insertAdjacentHTML|document\.write",
-                         js)
+    assert not re.search(
+        r"\bimport\s*\(|innerHTML|outerHTML|insertAdjacentHTML|document\.write", js
+    )
     assert not re.search(r"\.(src|href|action)\s*=[^=]", js)
     assert not re.search(r"setAttribute(NS)?\([^)]*[\"'](src|href|xlink:href)[\"']", js)
     assert not re.search(r"[\"'](src|href|xlink:href)[\"']\s*:", js)
@@ -195,11 +228,15 @@ def test_embed_json_escapes() -> None:
     assert embed_json({"b": 1, "a": "é"}) == '{"a":"é","b":1}'
 
 
-@given(st.recursive(
-    st.none() | st.booleans() | st.integers() | st.text(),
-    lambda inner: st.lists(inner, max_size=4) | st.dictionaries(st.text(max_size=6), inner,
-                                                                max_size=4),
-    max_leaves=12))
+@given(
+    st.recursive(
+        st.none() | st.booleans() | st.integers() | st.text(),
+        lambda inner: (
+            st.lists(inner, max_size=4) | st.dictionaries(st.text(max_size=6), inner, max_size=4)
+        ),
+        max_leaves=12,
+    )
+)
 def test_embed_json_round_trips_and_never_leaks_markup(value: Any) -> None:
     text = embed_json(value)
     assert json.loads(text) == value

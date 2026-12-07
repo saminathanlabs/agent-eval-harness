@@ -7,7 +7,7 @@
 | Owner | saminathanlabs |
 | Phase | 1 of 6 (product, design, architecture, build, test, audit) |
 | Related | [Epics and stories](epics-and-stories.md), [Design](02-design.md), [Architecture](03-architecture.md), [Review changes](reviews/changes-from-review.md) |
-| Change log | v1 drafted; v2 applies the [review changes](reviews/changes-from-review.md) |
+| Change log | v1 drafted; v2 applies the [review changes](reviews/changes-from-review.md); v2.1 names the spend switch as built (NFR-02, E3 story) |
 
 ## 1. Problem
 
@@ -109,7 +109,7 @@ The harness is evaluated as carefully as the agents it measures. Fixtures with p
 | ID | Requirement |
 |---|---|
 | NFR-01 Security | No secrets in code, config or history; keys only from environment variables; redaction at the single trace writer; tools sandboxed (bounded AST calculator, read-only in-memory world, no network, no host files); tool schemas validated fail-closed; dashboard data escaped and served under a strict Content Security Policy |
-| NFR-02 Cost | Paid providers refuse to run without `--allow-spend` and a positive budget; one shared ledger reserves worst-case cost before every call, judge calls included |
+| NFR-02 Cost | Paid providers refuse to run without an explicit spend switch (`allow_paid: true` in the config or `AEH_ALLOW_PAID=1`) and a positive budget (`budget_usd` or `AEH_BUDGET_USD`); one shared ledger reserves worst-case cost before every call, judge calls included |
 | NFR-03 Reproducibility | Same config and seed give identical results at any concurrency; every run writes a manifest with config hash, suite hashes, package version and git commit |
 | NFR-04 Quality | Ruff, mypy strict on the package, pytest with ≥ 85% line coverage, CI on Python 3.11 and 3.12 |
 | NFR-05 Supply chain | GitHub Actions pinned by commit SHA; CI installs dev tools from a hash-locked file; pip-audit, bandit and a secret scan in CI; data licenses recorded next to vendored data |

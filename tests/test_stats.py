@@ -40,6 +40,7 @@ def _counts(*pairs: tuple[int, int]) -> list[TaskCount]:
 
 # TaskCount ---------------------------------------------------------------------------------
 
+
 def test_task_count_rate() -> None:
     assert TaskCount("a", 3, 4).rate == 0.75
     assert TaskCount("a", 0, 1).rate == 0.0
@@ -53,15 +54,19 @@ def test_task_count_rejects_impossible_counts(passes: int, attempts: int) -> Non
 
 # Incomplete beta, t distribution -----------------------------------------------------------
 
-@pytest.mark.parametrize(("a", "b", "x", "expected"), [
-    (1.0, 1.0, 0.3, 0.3),                           # uniform: I_x(1,1) = x
-    (3.0, 1.0, 0.5, 0.125),                         # I_x(a,1) = x^a
-    (1.0, 4.0, 0.3, 1 - 0.7**4),                    # I_x(1,b) = 1 - (1-x)^b
-    (2.0, 3.0, 0.4, 0.5248),                        # P(Bin(4, 0.4) >= 2)
-    (0.5, 0.5, 0.25, 1 / 3),                        # (2/pi) asin(sqrt x)
-    (5.0, 5.0, 0.5, 0.5),                           # symmetric at the midpoint
-    (10.0, 2.0, 0.9, 0.9**11 + 11 * 0.9**10 * 0.1),  # P(Bin(11, 0.9) >= 10)
-])
+
+@pytest.mark.parametrize(
+    ("a", "b", "x", "expected"),
+    [
+        (1.0, 1.0, 0.3, 0.3),  # uniform: I_x(1,1) = x
+        (3.0, 1.0, 0.5, 0.125),  # I_x(a,1) = x^a
+        (1.0, 4.0, 0.3, 1 - 0.7**4),  # I_x(1,b) = 1 - (1-x)^b
+        (2.0, 3.0, 0.4, 0.5248),  # P(Bin(4, 0.4) >= 2)
+        (0.5, 0.5, 0.25, 1 / 3),  # (2/pi) asin(sqrt x)
+        (5.0, 5.0, 0.5, 0.5),  # symmetric at the midpoint
+        (10.0, 2.0, 0.9, 0.9**11 + 11 * 0.9**10 * 0.1),  # P(Bin(11, 0.9) >= 10)
+    ],
+)
 def test_betainc_known_values(a: float, b: float, x: float, expected: float) -> None:
     assert betainc(a, b, x) == pytest.approx(expected, abs=1e-10)
 
@@ -85,14 +90,17 @@ def test_t_cdf_known_values() -> None:
         t_cdf(1.0, 0)
 
 
-@pytest.mark.parametrize(("p", "df", "expected", "places"), [
-    (0.975, 10, 2.2281, 4),
-    (0.975, 1, 12.706, 3),
-    (0.975, 2, 4.3027, 4),
-    (0.95, 5, 2.0150, 4),
-    (0.995, 30, 2.7500, 4),
-    (0.975, 3, 3.1824, 4),
-])
+@pytest.mark.parametrize(
+    ("p", "df", "expected", "places"),
+    [
+        (0.975, 10, 2.2281, 4),
+        (0.975, 1, 12.706, 3),
+        (0.975, 2, 4.3027, 4),
+        (0.95, 5, 2.0150, 4),
+        (0.995, 30, 2.7500, 4),
+        (0.975, 3, 3.1824, 4),
+    ],
+)
 def test_t_ppf_table_values(p: float, df: float, expected: float, places: int) -> None:
     assert round(t_ppf(p, df), places) == expected
 
@@ -119,6 +127,7 @@ def test_critical_value() -> None:
 
 
 # Wilson, clustered SE, estimate ------------------------------------------------------------
+
 
 def test_wilson_hand_computed() -> None:
     low, high = wilson(0.8, 10, 1.96)
@@ -184,8 +193,17 @@ def test_estimate_single_task_and_errors() -> None:
 def test_estimate_to_dict() -> None:
     est = estimate(_counts((1, 2), (2, 2)))
     data = est.to_dict()
-    assert set(data) == {"rate", "se", "low", "high", "n_tasks", "n_attempts", "n_eff",
-                         "critical", "method"}
+    assert set(data) == {
+        "rate",
+        "se",
+        "low",
+        "high",
+        "n_tasks",
+        "n_attempts",
+        "n_eff",
+        "critical",
+        "method",
+    }
     assert data["rate"] == 0.75 and data["n_tasks"] == 2 and data["method"] == "cluster-wilson-t"
     assert isinstance(est, Estimate)
 
@@ -197,6 +215,7 @@ def test_estimate_confidence_level_changes_width() -> None:
 
 
 # Bootstrap ---------------------------------------------------------------------------------
+
 
 def test_bootstrap_is_deterministic_with_a_seed() -> None:
     counts = _counts((2, 2), (1, 2), (0, 2), (1, 2), (2, 2))
@@ -216,6 +235,7 @@ def test_bootstrap_hand_cases() -> None:
 
 
 # mean_interval and paired_difference -------------------------------------------------------
+
 
 def test_mean_interval_hand_computed() -> None:
     diff = mean_interval([0.2, 0.4, 0.6], clamp=None)
@@ -241,10 +261,18 @@ def test_mean_interval_single_value_and_errors() -> None:
 
 
 def test_paired_difference_uses_shared_tasks_only() -> None:
-    base = [TaskCount("a", 4, 4), TaskCount("b", 2, 4), TaskCount("c", 0, 4),
-            TaskCount("only-base", 4, 4)]
-    cand = [TaskCount("a", 3, 4), TaskCount("b", 2, 4), TaskCount("c", 1, 4),
-            TaskCount("only-cand", 0, 4)]
+    base = [
+        TaskCount("a", 4, 4),
+        TaskCount("b", 2, 4),
+        TaskCount("c", 0, 4),
+        TaskCount("only-base", 4, 4),
+    ]
+    cand = [
+        TaskCount("a", 3, 4),
+        TaskCount("b", 2, 4),
+        TaskCount("c", 1, 4),
+        TaskCount("only-cand", 0, 4),
+    ]
     diff = paired_difference(cand, base)
     assert isinstance(diff, Difference)
     assert diff.n_tasks == 3
@@ -266,12 +294,15 @@ def test_minimum_detectable_effect() -> None:
 
 # pass@k and pass^k -------------------------------------------------------------------------
 
+
 def _chen(n: int, c: int, k: int) -> float:
     return 1.0 - math.comb(n - c, k) / math.comb(n, k)
 
 
-@pytest.mark.parametrize(("c", "n", "k"), [(3, 10, 1), (3, 10, 2), (3, 10, 5), (0, 5, 3),
-                                           (5, 5, 1), (1, 10, 10), (7, 10, 4), (2, 3, 2)])
+@pytest.mark.parametrize(
+    ("c", "n", "k"),
+    [(3, 10, 1), (3, 10, 2), (3, 10, 5), (0, 5, 3), (5, 5, 1), (1, 10, 10), (7, 10, 4), (2, 3, 2)],
+)
 def test_pass_at_k_matches_chen_et_al(c: int, n: int, k: int) -> None:
     value = pass_at_k_task(c, n, k)
     if n - c < k:
@@ -307,8 +338,9 @@ def test_pass_at_k_and_hat_k_over_tasks() -> None:
 
 
 @settings(max_examples=60, deadline=None)
-@given(st.integers(1, 7).flatmap(lambda n: st.tuples(st.just(n), st.integers(0, n),
-                                                     st.integers(1, n))))
+@given(
+    st.integers(1, 7).flatmap(lambda n: st.tuples(st.just(n), st.integers(0, n), st.integers(1, n)))
+)
 def test_pass_at_k_and_hat_k_by_enumeration(case: tuple[int, int, int]) -> None:
     """pass@k: some draw of k without replacement passes; pass^k: every draw passes."""
     n, c, k = case
@@ -321,6 +353,7 @@ def test_pass_at_k_and_hat_k_by_enumeration(case: tuple[int, int, int]) -> None:
 
 
 # percentile --------------------------------------------------------------------------------
+
 
 def test_percentile_on_a_0_to_100_scale() -> None:
     data = [4.0, 1.0, 3.0, 2.0]

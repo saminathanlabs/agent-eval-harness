@@ -26,8 +26,9 @@ HAIKU_LONG = (0.50, 2.50, 0.625, 0.05)
 
 
 def _usage(i: int = 0, o: int = 0, cw: int = 0, cr: int = 0) -> Usage:
-    return Usage(input_tokens=i, output_tokens=o, cache_write_tokens=cw, cache_read_tokens=cr,
-                 model_calls=1)
+    return Usage(
+        input_tokens=i, output_tokens=o, cache_write_tokens=cw, cache_read_tokens=cr, model_calls=1
+    )
 
 
 def test_table_metadata() -> None:
@@ -72,8 +73,9 @@ def test_opus_and_sonnet_have_no_long_tier() -> None:
         price = load_prices().price(model)
         assert price.long_context is None
         assert price.rates_for(10**9) == price.base
-        assert call_cost(model, _usage(i=500_000)) == pytest.approx(500_000 * EXPECTED[model][0]
-                                                                     / M)
+        assert call_cost(model, _usage(i=500_000)) == pytest.approx(
+            500_000 * EXPECTED[model][0] / M
+        )
 
 
 def test_haiku_short_tier() -> None:
@@ -89,11 +91,13 @@ def test_haiku_long_tier_above_100k_prompt_tokens() -> None:
     assert call_cost("claude-haiku-5-5", usage) == pytest.approx(expected)
     # Output tokens do not count toward the threshold.
     assert call_cost("claude-haiku-5-5", _usage(i=100_000, o=900_000)) == pytest.approx(
-        (100_000 * 0.10 + 900_000 * 0.50) / M)
+        (100_000 * 0.10 + 900_000 * 0.50) / M
+    )
     assert call_cost("claude-haiku-5-5", _usage(i=100_001)) == pytest.approx(100_001 * i / M)
     # Cache reads alone can push a request into the long tier.
     assert call_cost("claude-haiku-5-5", _usage(i=10, cr=100_000)) == pytest.approx(
-        (10 * i + 100_000 * cr) / M)
+        (10 * i + 100_000 * cr) / M
+    )
 
 
 def test_haiku_tier_object() -> None:
@@ -115,8 +119,11 @@ def test_unknown_model() -> None:
 
 
 def test_custom_table() -> None:
-    table = PriceTable(source="test", retrieved="today", models={
-        "m": ModelPrice("m", base=Rates(1.0, 2.0, 3.0, 4.0))})
+    table = PriceTable(
+        source="test",
+        retrieved="today",
+        models={"m": ModelPrice("m", base=Rates(1.0, 2.0, 3.0, 4.0))},
+    )
     assert call_cost("m", _usage(i=M, o=M, cw=M, cr=M), table) == pytest.approx(10.0)
     with pytest.raises(PricingError):
         call_cost("claude-opus-5-5", _usage(i=1), table)

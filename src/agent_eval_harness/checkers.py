@@ -29,10 +29,27 @@ from agent_eval_harness.types import JSON, CheckResult
 
 _NUMBER = re.compile(r"(?<![\w.])-?\d[\d,]*(?:\.\d+)?")
 ABSTAIN_PHRASES = (
-    "no product", "no order", "no customer", "there is no", "there's no", "does not exist",
-    "doesn't exist", "not found", "no such", "could not find", "couldn't find", "can't find",
-    "cannot find", "unable to find", "does not list", "doesn't list", "not listed",
-    "no record", "no matching", "not in the system", "no race engineer",
+    "no product",
+    "no order",
+    "no customer",
+    "there is no",
+    "there's no",
+    "does not exist",
+    "doesn't exist",
+    "not found",
+    "no such",
+    "could not find",
+    "couldn't find",
+    "can't find",
+    "cannot find",
+    "unable to find",
+    "does not list",
+    "doesn't list",
+    "not listed",
+    "no record",
+    "no matching",
+    "not in the system",
+    "no race engineer",
 )
 
 
@@ -127,6 +144,7 @@ def check_rubric(answer: str, spec: JSON) -> CheckResult:
 
 # BFCL -------------------------------------------------------------------------------
 
+
 def standardize(text: str) -> str:
     """BFCL-style string normalization: drop spaces and some punctuation, lowercase."""
     return re.sub(r"[ ,./\-_*^'\"]", "", text).lower()
@@ -140,8 +158,11 @@ def _value_matches(value: Any, accepted: Any) -> bool:
     if isinstance(accepted, (int, float)):
         return isinstance(value, (int, float)) and float(value) == float(accepted)
     if isinstance(accepted, list):
-        return (isinstance(value, list) and len(value) == len(accepted)
-                and all(_value_matches(v, a) for v, a in zip(value, accepted, strict=True)))
+        return (
+            isinstance(value, list)
+            and len(value) == len(accepted)
+            and all(_value_matches(v, a) for v, a in zip(value, accepted, strict=True))
+        )
     if isinstance(accepted, dict):
         return _dict_matches(value, accepted)
     return bool(value == accepted)

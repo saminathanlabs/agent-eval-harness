@@ -66,8 +66,14 @@ def describe(criterion: JSON) -> str:
 
 
 def build_prompt(task_prompt: str, criteria: list[JSON], answer: str) -> str:
-    lines = [INSTRUCTIONS, "", "Task given to the agent:", neutralise(task_prompt), "",
-             "Criteria (id: what must be true):"]
+    lines = [
+        INSTRUCTIONS,
+        "",
+        "Task given to the agent:",
+        neutralise(task_prompt),
+        "",
+        "Criteria (id: what must be true):",
+    ]
     lines += [f"- {c['id']}: {describe(c)}" for c in criteria]
     lines += ["", OPEN, neutralise(answer), CLOSE]
     return "\n".join(lines)
@@ -83,13 +89,15 @@ def parse_verdict(text: str, criteria_ids: list[str]) -> CheckResult:
         return CheckResult(False, "judge_error", "judge reply had no criteria", grader="llm_judge")
     marks = data["criteria"]
     if set(marks) != set(criteria_ids) or not all(isinstance(v, bool) for v in marks.values()):
-        return CheckResult(False, "judge_error", "judge criteria did not match the rubric",
-                           grader="llm_judge")
+        return CheckResult(
+            False, "judge_error", "judge criteria did not match the rubric", grader="llm_judge"
+        )
     missed = [cid for cid in criteria_ids if not marks[cid]]
     reason = str(data.get("reason", ""))[:200]
     if missed:
-        return CheckResult(False, "rubric_miss", f"judge: missed {missed}; {reason}",
-                           grader="llm_judge")
+        return CheckResult(
+            False, "rubric_miss", f"judge: missed {missed}; {reason}", grader="llm_judge"
+        )
     return CheckResult(True, "ok", f"judge: all criteria met; {reason}", grader="llm_judge")
 
 
@@ -111,18 +119,22 @@ class LLMJudge:
             return CheckResult(False, "no_answer", "empty answer", grader="llm_judge")
         try:
             response = self._client.messages.create(
-                model=self.model, max_tokens=1024,
-                messages=[{"role": "user", "content": build_prompt(task_prompt, criteria,
-                                                                    answer)}],
-                output_config={"effort": self.effort,
-                               "format": {"type": "json_schema", "schema": verdict_schema(ids)}},
+                model=self.model,
+                max_tokens=1024,
+                messages=[{"role": "user", "content": build_prompt(task_prompt, criteria, answer)}],
+                output_config={
+                    "effort": self.effort,
+                    "format": {"type": "json_schema", "schema": verdict_schema(ids)},
+                },
             )
         except Exception as exc:  # noqa: BLE001 - any API failure fails closed
-            return CheckResult(False, "judge_error", f"{type(exc).__name__}"[:100],
-                               grader="llm_judge")
+            return CheckResult(
+                False, "judge_error", f"{type(exc).__name__}"[:100], grader="llm_judge"
+            )
         self.cost_usd += call_cost(self.model, _usage(getattr(response, "usage", None)))
         if getattr(response, "stop_reason", "") != "end_turn":
-            return CheckResult(False, "judge_error", "judge did not finish its reply",
-                               grader="llm_judge")
+            return CheckResult(
+                False, "judge_error", "judge did not finish its reply", grader="llm_judge"
+            )
         text = next((b.text for b in response.content if getattr(b, "type", "") == "text"), "")
         return parse_verdict(text, ids)

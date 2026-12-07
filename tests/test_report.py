@@ -40,12 +40,23 @@ from agent_eval_harness.types import (
 def run_dir(tmp_path_factory: pytest.TempPathFactory) -> Iterator[Path]:
     """A small offline run: two simulated agents, both suites, two attempts."""
     out = tmp_path_factory.mktemp("report-run")
-    config = parse_config({
-        "schema_version": 1, "name": "report-test", "suites": ["ops", "bfcl"], "attempts": 2,
-        "seed": 11, "fault_rate": 0.1, "concurrency": 8, "output_dir": str(out),
-        "agents": [{"name": "steady", "provider": "fixture", "profile": "fixture-reliable"},
-                   {"name": "shaky", "provider": "fixture", "profile": "fixture-brittle"}],
-    }, env={})
+    config = parse_config(
+        {
+            "schema_version": 1,
+            "name": "report-test",
+            "suites": ["ops", "bfcl"],
+            "attempts": 2,
+            "seed": 11,
+            "fault_rate": 0.1,
+            "concurrency": 8,
+            "output_dir": str(out),
+            "agents": [
+                {"name": "steady", "provider": "fixture", "profile": "fixture-reliable"},
+                {"name": "shaky", "provider": "fixture", "profile": "fixture-brittle"},
+            ],
+        },
+        env={},
+    )
     run(config)
     yield out
 
@@ -57,8 +68,10 @@ def report(run_dir: Path) -> dict[str, Any]:
 
 @pytest.fixture(scope="module")
 def full_report(run_dir: Path) -> dict[str, Any]:
-    simulation = {"coverage_grid": coverage_grid(tasks=(5,), means=(0.5,), reps=20),
-                  "gate_power": gate_power(deltas=(0.0, 0.1), tasks=10, reps=20)}
+    simulation = {
+        "coverage_grid": coverage_grid(tasks=(5,), means=(0.5,), reps=20),
+        "gate_power": gate_power(deltas=(0.0, 0.1), tasks=10, reps=20),
+    }
     return build_report(run_dir, resamples=100, reference=True, simulation=simulation)
 
 
@@ -67,6 +80,7 @@ def _strict_json(data: Any) -> Any:
 
 
 # The report from a real run ----------------------------------------------------------------
+
 
 def test_report_structure(report: dict[str, Any]) -> None:
     assert report["schema_version"] == SCHEMA_VERSION
@@ -107,7 +121,9 @@ def test_report_comparisons(report: dict[str, Any]) -> None:
     comps = report["comparisons"]
     # Suites in manifest order (the manifest is written with sorted keys).
     assert [(c["candidate"], c["baseline"], c["suite"]) for c in comps] == [
-        ("shaky", "steady", "bfcl"), ("shaky", "steady", "ops")]
+        ("shaky", "steady", "bfcl"),
+        ("shaky", "steady", "ops"),
+    ]
     for c in comps:
         d = c["difference"]
         assert d["low"] <= d["mean"] <= d["high"] and d["n_tasks"] in (36, 40)
@@ -141,10 +157,12 @@ def test_report_markdown(report: dict[str, Any]) -> None:
     assert text.startswith("# Agent eval report\n")
     assert f"Run report-test, config hash `{report['run']['config_hash'][:12]}`" in text
     assert "2 attempts per task" in text
-    for heading in ("## What is real and what is simulated",
-                    "## Pass rate by configuration (95% clustered interval)",
-                    "## Interval check against planted truth (simulated agents)",
-                    "## Failure taxonomy (counts of failed attempts)"):
+    for heading in (
+        "## What is real and what is simulated",
+        "## Pass rate by configuration (95% clustered interval)",
+        "## Interval check against planted truth (simulated agents)",
+        "## Failure taxonomy (counts of failed attempts)",
+    ):
         assert heading in text
     assert "| Harness run | simulated agents |" in text
     assert "| steady | ops | 36 |" in text and "| shaky | bfcl | 40 |" in text
@@ -156,6 +174,7 @@ def test_report_markdown(report: dict[str, Any]) -> None:
 
 
 # Reference analyses and simulation sections ------------------------------------------------
+
 
 def test_full_report_includes_reference_and_simulation(full_report: dict[str, Any]) -> None:
     assert _strict_json(full_report) == full_report
@@ -174,8 +193,9 @@ def test_full_report_markdown(full_report: dict[str, Any]) -> None:
     assert "## τ-bench: real models, recorded trajectories" in text
     assert "| gpt-4o | retail | 115 × 4 | 60.4% (" in text
     assert "| claude-3.5-sonnet-20241022 | airline | 50 × 8 | 46.0% (" in text
-    assert ("Paired difference on retail (claude-3.5-sonnet-20241022 minus gpt-4o, "
-            "115 shared tasks)") in text
+    assert (
+        "Paired difference on retail (claude-3.5-sonnet-20241022 minus gpt-4o, 115 shared tasks)"
+    ) in text
     assert "## Judge agreement on human labels (PandaLM)" in text
     assert "| annotator1\\_vs\\_annotator2 | 0.852 (" in text
     assert "| GPT-3.5 (gpt-3.5-turbo) vs human majority | 0.476 (" in text
@@ -188,31 +208,57 @@ def test_full_report_markdown(full_report: dict[str, Any]) -> None:
 
 # A hand-built run with edge cases ----------------------------------------------------------
 
-def _result(config: str, suite: str, task_id: str, attempt: int, outcome: str, *,
-            failure_type: str | None = None, category: str = "lookup") -> dict[str, Any]:
+
+def _result(
+    config: str,
+    suite: str,
+    task_id: str,
+    attempt: int,
+    outcome: str,
+    *,
+    failure_type: str | None = None,
+    category: str = "lookup",
+) -> dict[str, Any]:
     status = STATUS_PROVIDER_ERROR if outcome == OUTCOME_EXCLUDED else STATUS_COMPLETED
-    return Result(suite=suite, task_id=task_id, category=category, config=config,
-                  attempt=attempt, agent_kind="simulated", status=status, outcome=outcome,
-                  grader="checker", code="x", reason="", failure_type=failure_type,
-                  cost_usd=0.01, cost_basis="projected", latency_ms=10.0 * attempt,
-                  latency_basis="simulated").to_dict()
+    return Result(
+        suite=suite,
+        task_id=task_id,
+        category=category,
+        config=config,
+        attempt=attempt,
+        agent_kind="simulated",
+        status=status,
+        outcome=outcome,
+        grader="checker",
+        code="x",
+        reason="",
+        failure_type=failure_type,
+        cost_usd=0.01,
+        cost_basis="projected",
+        latency_ms=10.0 * attempt,
+        latency_basis="simulated",
+    ).to_dict()
 
 
 def _hand_run(tmp_path: Path, **manifest_extra: Any) -> Path:
     manifest = {
-        "schema_version": 1, "run_name": "evil|name <b>*x*", "config": {"attempts": 2},
-        "config_hash": "abcdef0123456789", "suites": {"s1": {"sha256": "1", "tasks": 1},
-                                                      "s2": {"sha256": "2", "tasks": 1}},
-        "agents": {"b": {"provider": "fixture", "label": "B | <i>", "agent_kind": "simulated"},
-                   "a": {"provider": "fixture", "label": "A", "agent_kind": "simulated"}},
-        "planted_rates": {}, "git_commit": None,
+        "schema_version": 1,
+        "run_name": "evil|name <b>*x*",
+        "config": {"attempts": 2},
+        "config_hash": "abcdef0123456789",
+        "suites": {"s1": {"sha256": "1", "tasks": 1}, "s2": {"sha256": "2", "tasks": 1}},
+        "agents": {
+            "b": {"provider": "fixture", "label": "B | <i>", "agent_kind": "simulated"},
+            "a": {"provider": "fixture", "label": "A", "agent_kind": "simulated"},
+        },
+        "planted_rates": {},
+        "git_commit": None,
         **manifest_extra,
     }
     results = [
         _result("a", "s1", "t1", 1, OUTCOME_PASS),
         _result("a", "s1", "t1", 2, OUTCOME_FAIL, failure_type="wrong_final_answer"),
-        _result("a", "s1", "t9", 1, OUTCOME_EXCLUDED, failure_type="other",
-                category="write"),
+        _result("a", "s1", "t9", 1, OUTCOME_EXCLUDED, failure_type="other", category="write"),
         _result("a", "s2", "t2", 1, OUTCOME_EXCLUDED, failure_type="other"),
         _result("a", "s2", "t2", 2, OUTCOME_EXCLUDED, failure_type="other"),
         _result("b", "s1", "t1", 1, OUTCOME_EXCLUDED),
@@ -220,7 +266,8 @@ def _hand_run(tmp_path: Path, **manifest_extra: Any) -> Path:
     tmp_path.mkdir(parents=True, exist_ok=True)
     (tmp_path / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
     (tmp_path / "results.jsonl").write_text(
-        "\n".join(json.dumps(r) for r in results) + "\n\n", encoding="utf-8")
+        "\n".join(json.dumps(r) for r in results) + "\n\n", encoding="utf-8"
+    )
     (tmp_path / "traces.jsonl").write_text("", encoding="utf-8")
     return tmp_path
 
@@ -272,46 +319,101 @@ def test_suite_stats_with_no_counts() -> None:
 
 # Helpers -----------------------------------------------------------------------------------
 
+
 def test_finite_replaces_nan_and_infinity_everywhere() -> None:
-    data = {"a": math.nan, "b": [math.inf, (1.0, -math.inf)], "c": {"d": 1, "e": "x"},
-            "f": None, "g": 2.5}
-    assert _finite(data) == {"a": None, "b": [None, [1.0, None]], "c": {"d": 1, "e": "x"},
-                             "f": None, "g": 2.5}
+    data = {
+        "a": math.nan,
+        "b": [math.inf, (1.0, -math.inf)],
+        "c": {"d": 1, "e": "x"},
+        "f": None,
+        "g": 2.5,
+    }
+    assert _finite(data) == {
+        "a": None,
+        "b": [None, [1.0, None]],
+        "c": {"d": 1, "e": "x"},
+        "f": None,
+        "g": 2.5,
+    }
 
 
-@pytest.mark.parametrize(("text", "escaped"), [
-    ("a|b", "a\\|b"), ("*bold*", "\\*bold\\*"), ("_x_", "\\_x\\_"), ("`code`", "\\`code\\`"),
-    ("[link](u)", "\\[link\\](u)"), ("<script>", "&lt;script&gt;"), ("a & b", "a &amp; b"),
-    ("# title", "\\# title"), ("two\nlines", "two lines"), ("back\\slash", "back\\\\slash"),
-    (42, "42"), ("plain", "plain"),
-])
+@pytest.mark.parametrize(
+    ("text", "escaped"),
+    [
+        ("a|b", "a\\|b"),
+        ("*bold*", "\\*bold\\*"),
+        ("_x_", "\\_x\\_"),
+        ("`code`", "\\`code\\`"),
+        ("[link](u)", "\\[link\\](u)"),
+        ("<script>", "&lt;script&gt;"),
+        ("a & b", "a &amp; b"),
+        ("# title", "\\# title"),
+        ("two\nlines", "two lines"),
+        ("back\\slash", "back\\\\slash"),
+        (42, "42"),
+        ("plain", "plain"),
+    ],
+)
 def test_md_escapes_markdown(text: Any, escaped: str) -> None:
     assert md(text) == escaped
 
 
 def test_fixture_validation_skips_missing_suites() -> None:
-    configs = {"a": {"suites": {
-        "s1": {"tasks": 2, "estimate": {"rate": 0.5, "low": 0.3, "high": 0.7}},
-        "s2": {"tasks": 0}}}}
-    planted = {"a": {"s1": {"t1": 0.2, "t2": 0.4}, "s2": {"t3": 0.9}, "s3": {"t4": 0.1}},
-               "ghost": {"s1": {"t1": 0.5}}}
+    configs = {
+        "a": {
+            "suites": {
+                "s1": {"tasks": 2, "estimate": {"rate": 0.5, "low": 0.3, "high": 0.7}},
+                "s2": {"tasks": 0},
+            }
+        }
+    }
+    planted = {
+        "a": {"s1": {"t1": 0.2, "t2": 0.4}, "s2": {"t3": 0.9}, "s3": {"t4": 0.1}},
+        "ghost": {"s1": {"t1": 0.5}},
+    }
     out = fixture_validation(configs, planted)
-    assert out == {"a": {"s1": {"planted": pytest.approx(0.3), "measured": 0.5, "low": 0.3,
-                                "high": 0.7, "covered": True}},
-                   "ghost": {}}
+    assert out == {
+        "a": {
+            "s1": {
+                "planted": pytest.approx(0.3),
+                "measured": 0.5,
+                "low": 0.3,
+                "high": 0.7,
+                "covered": True,
+            }
+        },
+        "ghost": {},
+    }
 
 
 def test_taxonomy_self_consistency() -> None:
-    results = [Result.from_dict(_result("a", "s", f"t{i}", 1, OUTCOME_FAIL, failure_type=ft))
-               for i, ft in enumerate(["wrong_answer", "wrong_answer", "timeout", None])]
+    results = [
+        Result.from_dict(_result("a", "s", f"t{i}", 1, OUTCOME_FAIL, failure_type=ft))
+        for i, ft in enumerate(["wrong_answer", "wrong_answer", "timeout", None])
+    ]
     traces = [
-        {"suite": "s", "task_id": "t0", "config": "a", "attempt": 1,
-         "meta": {"expected_failure_type": "wrong_answer"}},
-        {"suite": "s", "task_id": "t1", "config": "a", "attempt": 1,
-         "meta": {"expected_failure_type": "ran_out_of_steps"}},
+        {
+            "suite": "s",
+            "task_id": "t0",
+            "config": "a",
+            "attempt": 1,
+            "meta": {"expected_failure_type": "wrong_answer"},
+        },
+        {
+            "suite": "s",
+            "task_id": "t1",
+            "config": "a",
+            "attempt": 1,
+            "meta": {"expected_failure_type": "ran_out_of_steps"},
+        },
         {"suite": "s", "task_id": "t2", "config": "a", "attempt": 1, "meta": {}},
-        {"suite": "s", "task_id": "t3", "config": "a", "attempt": 1,
-         "meta": {"expected_failure_type": None}},
+        {
+            "suite": "s",
+            "task_id": "t3",
+            "config": "a",
+            "attempt": 1,
+            "meta": {"expected_failure_type": None},
+        },
     ]
     out = taxonomy_self_consistency(traces, results)
     assert out["agree"] == 2 and out["total"] == 3
@@ -320,5 +422,6 @@ def test_taxonomy_self_consistency() -> None:
 
 def test_build_report_reads_results_from_disk(run_dir: Path, report: dict[str, Any]) -> None:
     results = load_results(run_dir / "results.jsonl")
-    assert sum(r["passes"] for r in report["tasks"]) == \
-        sum(r.outcome == OUTCOME_PASS for r in results)
+    assert sum(r["passes"] for r in report["tasks"]) == sum(
+        r.outcome == OUTCOME_PASS for r in results
+    )

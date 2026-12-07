@@ -46,8 +46,9 @@ def _sha256(text: str) -> str:
 
 def embed_json(payload: Any) -> str:
     """Serialise ``payload`` so it can sit inside a script element safely."""
-    text = json.dumps(payload, ensure_ascii=False, allow_nan=False, sort_keys=True,
-                      separators=(",", ":"))
+    text = json.dumps(
+        payload, ensure_ascii=False, allow_nan=False, sort_keys=True, separators=(",", ":")
+    )
     for raw, escaped in _JSON_ESCAPES.items():
         text = text.replace(raw, escaped)
     return text
@@ -73,8 +74,9 @@ def _check_inline(name: str, text: str, closing: str) -> None:
         raise DashboardError(f"{name} contains text that would end its inline element")
 
 
-def build_dashboard(report: Mapping[str, Any],
-                    gates: Mapping[str, Mapping[str, Any]] | None = None) -> str:
+def build_dashboard(
+    report: Mapping[str, Any], gates: Mapping[str, Mapping[str, Any]] | None = None
+) -> str:
     """Return the dashboard HTML for ``report`` and optional gate decisions."""
     if not isinstance(report, Mapping) or report.get("schema_version") != SCHEMA_VERSION:
         raise DashboardError("report is not a schema_version 1 report")
@@ -143,8 +145,9 @@ report.md and report.json.</div></footer>
 """
 
 
-def write_dashboard(path: Path, report: Mapping[str, Any],
-                    gates: Mapping[str, Mapping[str, Any]] | None = None) -> Path:
+def write_dashboard(
+    path: Path, report: Mapping[str, Any], gates: Mapping[str, Mapping[str, Any]] | None = None
+) -> Path:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(build_dashboard(report, gates), encoding="utf-8")

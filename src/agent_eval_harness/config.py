@@ -102,8 +102,12 @@ def _name(value: Any, where: str) -> str:
 
 def _agent(data: Mapping[str, Any], index: int) -> AgentConfig:
     where = f"agents[{index}]"
-    _keys(data, {"name", "provider", "profile", "model", "effort", "max_tokens", "label"},
-          {"name", "provider"}, where)
+    _keys(
+        data,
+        {"name", "provider", "profile", "model", "effort", "max_tokens", "label"},
+        {"name", "provider"},
+        where,
+    )
     provider = str(data["provider"])
     if provider not in PROVIDERS:
         raise ConfigError(f"{where}: provider must be one of {sorted(PROVIDERS)}")
@@ -112,9 +116,14 @@ def _agent(data: Mapping[str, Any], index: int) -> AgentConfig:
     except (TypeError, ValueError):
         raise ConfigError(f"{where}: max_tokens must be an integer") from None
     agent = AgentConfig(
-        name=_name(data["name"], where), provider=provider,
-        profile=data.get("profile"), model=data.get("model"), effort=data.get("effort"),
-        max_tokens=max_tokens, label=str(data.get("label", "")))
+        name=_name(data["name"], where),
+        provider=provider,
+        profile=data.get("profile"),
+        model=data.get("model"),
+        effort=data.get("effort"),
+        max_tokens=max_tokens,
+        label=str(data.get("label", "")),
+    )
     if provider == "fixture" and not agent.profile:
         raise ConfigError(f"{where}: a fixture agent needs a profile")
     if provider == "anthropic":
@@ -129,10 +138,27 @@ def _agent(data: Mapping[str, Any], index: int) -> AgentConfig:
 
 def parse_config(data: Any, env: Mapping[str, str] | None = None) -> RunConfig:
     env = os.environ if env is None else env
-    _keys(data, {"schema_version", "name", "agents", "suites", "attempts", "seed",
-                 "fault_rate", "deadline_s", "concurrency", "budget_usd", "allow_paid",
-                 "output_dir", "max_input_tokens_per_call", "judge"},
-          {"schema_version", "name", "agents"}, "config")
+    _keys(
+        data,
+        {
+            "schema_version",
+            "name",
+            "agents",
+            "suites",
+            "attempts",
+            "seed",
+            "fault_rate",
+            "deadline_s",
+            "concurrency",
+            "budget_usd",
+            "allow_paid",
+            "output_dir",
+            "max_input_tokens_per_call",
+            "judge",
+        },
+        {"schema_version", "name", "agents"},
+        "config",
+    )
     if data["schema_version"] != 1:
         raise ConfigError("config: unsupported schema_version")
     agents_raw = data["agents"]
@@ -150,8 +176,11 @@ def parse_config(data: Any, env: Mapping[str, str] | None = None) -> RunConfig:
         raise ConfigError(f"config: unknown suites {sorted(unknown)}")
     judge_raw = data.get("judge", {"kind": "none"})
     _keys(judge_raw, {"kind", "model", "effort"}, {"kind"}, "judge")
-    judge = JudgeConfig(kind=str(judge_raw["kind"]), model=judge_raw.get("model"),
-                        effort=str(judge_raw.get("effort", "low")))
+    judge = JudgeConfig(
+        kind=str(judge_raw["kind"]),
+        model=judge_raw.get("model"),
+        effort=str(judge_raw.get("effort", "low")),
+    )
     if judge.kind not in JUDGES:
         raise ConfigError(f"judge: kind must be one of {sorted(JUDGES)}")
     if judge.kind == "anthropic" and not judge.model:
@@ -174,8 +203,12 @@ def parse_config(data: Any, env: Mapping[str, str] | None = None) -> RunConfig:
         }
     except (TypeError, ValueError) as exc:
         raise ConfigError(f"config: a setting has the wrong type ({exc})") from None
-    overrides = {"AEH_OUTPUT_DIR": ("output_dir", str), "AEH_CONCURRENCY": ("concurrency", int),
-                 "AEH_BUDGET_USD": ("budget_usd", float), "AEH_ATTEMPTS": ("attempts", int)}
+    overrides = {
+        "AEH_OUTPUT_DIR": ("output_dir", str),
+        "AEH_CONCURRENCY": ("concurrency", int),
+        "AEH_BUDGET_USD": ("budget_usd", float),
+        "AEH_ATTEMPTS": ("attempts", int),
+    }
     for var, (key, cast) in overrides.items():
         if env.get(var):
             try:
@@ -185,8 +218,9 @@ def parse_config(data: Any, env: Mapping[str, str] | None = None) -> RunConfig:
     if env.get("AEH_ALLOW_PAID"):
         values["allow_paid"] = env["AEH_ALLOW_PAID"].strip().lower() in {"1", "true", "yes"}
 
-    config = RunConfig(name=_name(data["name"], "config"), agents=agents, suites=suites,
-                       judge=judge, **values)
+    config = RunConfig(
+        name=_name(data["name"], "config"), agents=agents, suites=suites, judge=judge, **values
+    )
     if not 1 <= config.attempts <= 50:
         raise ConfigError("attempts must be between 1 and 50")
     if not 0.0 <= config.fault_rate < 1.0:
@@ -194,8 +228,7 @@ def parse_config(data: Any, env: Mapping[str, str] | None = None) -> RunConfig:
     if not 1 <= config.concurrency <= 64:
         raise ConfigError("concurrency must be between 1 and 64")
     # NaN compares false with everything, so a NaN budget would never run out.
-    if not math.isfinite(config.budget_usd) or config.budget_usd < 0 \
-            or not config.deadline_s > 0:
+    if not math.isfinite(config.budget_usd) or config.budget_usd < 0 or not config.deadline_s > 0:
         raise ConfigError("budget_usd must be a finite number >= 0 and deadline_s > 0")
     return config
 

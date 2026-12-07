@@ -23,8 +23,9 @@ EXIT_OK, EXIT_BLOCK, EXIT_INVALID = 0, 1, 2
 def _write_json(path: str | Path, data: Any) -> Path:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, indent=2, sort_keys=True, allow_nan=False) + "\n",
-                    encoding="utf-8")
+    path.write_text(
+        json.dumps(data, indent=2, sort_keys=True, allow_nan=False) + "\n", encoding="utf-8"
+    )
     return path
 
 
@@ -42,6 +43,7 @@ def _suite_hashes(run_dir: Path) -> dict[str, str]:
 
 
 # Commands ----------------------------------------------------------------------------------
+
 
 def cmd_suites(args: argparse.Namespace) -> int:
     from agent_eval_harness.suites import SUITES, load_suite, verify_all  # noqa: PLC0415
@@ -74,8 +76,10 @@ def cmd_run(args: argparse.Namespace) -> int:
             _say(f"  {done}/{total} attempts")
 
     manifest = run(config, env_has_key=_has_key(env), progress=None if args.quiet else progress)
-    _say(f"wrote {config.output_dir} ({manifest['jobs']} attempts, "
-         f"{manifest['wall_seconds']} s, spend {manifest['spend_usd']} USD)")
+    _say(
+        f"wrote {config.output_dir} ({manifest['jobs']} attempts, "
+        f"{manifest['wall_seconds']} s, spend {manifest['spend_usd']} USD)"
+    )
     return EXIT_OK
 
 
@@ -85,8 +89,12 @@ def cmd_report(args: argparse.Namespace) -> int:
     simulation = None
     if args.simulation:
         simulation = json.loads(Path(args.simulation).read_text("utf-8"))
-    report = build_report(args.run_dir, resamples=args.resamples,
-                          reference=not args.no_reference, simulation=simulation)
+    report = build_report(
+        args.run_dir,
+        resamples=args.resamples,
+        reference=not args.no_reference,
+        simulation=simulation,
+    )
     json_path, md_path = write_report(report, args.out or args.run_dir)
     _say(f"wrote {json_path} and {md_path}")
     return EXIT_OK
@@ -106,8 +114,9 @@ def cmd_baseline(args: argparse.Namespace) -> int:
 
     run_dir = Path(args.run_dir)
     manifest = json.loads((run_dir / "manifest.json").read_text("utf-8"))
-    baseline = make_baseline(load_results(run_dir / "results.jsonl"), args.config,
-                             _suite_hashes(run_dir), manifest)
+    baseline = make_baseline(
+        load_results(run_dir / "results.jsonl"), args.config, _suite_hashes(run_dir), manifest
+    )
     _say(f"wrote {_write_json(args.out, baseline)}")
     return EXIT_OK
 
@@ -127,11 +136,19 @@ def cmd_gate(args: argparse.Namespace) -> int:
         baseline = load_json(args.baseline)
         if not (run_dir / "results.jsonl").is_file():
             raise GateInputError(f"missing file {run_dir / 'results.jsonl'}")
-        options = GateOptions(tolerance=args.tolerance, mode=args.mode,
-                              max_cost_per_attempt_usd=args.max_cost_per_attempt,
-                              max_latency_p95_ms=args.max_latency_p95_ms)
-        decision = evaluate(baseline, load_results(run_dir / "results.jsonl"), args.config,
-                            _suite_hashes(run_dir), options)
+        options = GateOptions(
+            tolerance=args.tolerance,
+            mode=args.mode,
+            max_cost_per_attempt_usd=args.max_cost_per_attempt,
+            max_latency_p95_ms=args.max_latency_p95_ms,
+        )
+        decision = evaluate(
+            baseline,
+            load_results(run_dir / "results.jsonl"),
+            args.config,
+            _suite_hashes(run_dir),
+            options,
+        )
     except GateInputError as exc:
         _say(f"gate input error: {exc}")
         return EXIT_INVALID
@@ -194,17 +211,21 @@ def cmd_label(args: argparse.Namespace) -> int:
         return EXIT_OK
     run_dir = Path(args.run_dir)
     results = load_jsonl(run_dir / "results.jsonl")
-    traces = {(t["suite"], t["task_id"], t["config"], t["attempt"]): t
-              for t in load_jsonl(run_dir / "traces.jsonl")}
+    traces = {
+        (t["suite"], t["task_id"], t["config"], t["attempt"]): t
+        for t in load_jsonl(run_dir / "traces.jsonl")
+    }
     tasks = {t.id: {"prompt": t.prompt} for name in SUITES for t in load_suite(name).tasks}
     rows = sample_for_labeling(results, traces, tasks, size=args.size, seed=args.seed)
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     (out / "label-sheet.csv").write_text(rows_to_csv(rows), encoding="utf-8")
     _write_json(out / "label-key.json", label_key(rows))
-    _say(f"wrote {out / 'label-sheet.csv'} ({len(rows)} items, blind) and "
-         f"{out / 'label-key.json'}; label each row pass or fail, then run "
-         "'agent-eval label import'")
+    _say(
+        f"wrote {out / 'label-sheet.csv'} ({len(rows)} items, blind) and "
+        f"{out / 'label-key.json'}; label each row pass or fail, then run "
+        "'agent-eval label import'"
+    )
     return EXIT_OK
 
 
@@ -213,18 +234,37 @@ def cmd_demo(args: argparse.Namespace) -> int:
     root = Path(args.out)
     configs = Path(args.configs)
     steps: list[tuple[str, list[str]]] = [
-        ("run fixtures", ["run", str(configs / "fixtures.yaml"), "--output",
-                          str(root / "fixtures"), "--quiet"]),
-        ("simulate", ["simulate", "--out", str(root / "simulation.json"),
-                      "--reps", str(args.reps)]),
-        ("report", ["report", str(root / "fixtures"), "--simulation",
-                    str(root / "simulation.json")]),
-        ("baseline", ["baseline", str(root / "fixtures"), "--config", "reliable",
-                      "--out", str(root / "baseline.json")]),
+        (
+            "run fixtures",
+            ["run", str(configs / "fixtures.yaml"), "--output", str(root / "fixtures"), "--quiet"],
+        ),
+        (
+            "simulate",
+            ["simulate", "--out", str(root / "simulation.json"), "--reps", str(args.reps)],
+        ),
+        (
+            "report",
+            ["report", str(root / "fixtures"), "--simulation", str(root / "simulation.json")],
+        ),
+        (
+            "baseline",
+            [
+                "baseline",
+                str(root / "fixtures"),
+                "--config",
+                "reliable",
+                "--out",
+                str(root / "baseline.json"),
+            ],
+        ),
     ]
     for name in ("gate-noop", "gate-regressed"):
-        steps.append((f"run {name}", ["run", str(configs / f"{name}.yaml"), "--output",
-                                      str(root / name), "--quiet"]))
+        steps.append(
+            (
+                f"run {name}",
+                ["run", str(configs / f"{name}.yaml"), "--output", str(root / name), "--quiet"],
+            )
+        )
     for step_name, argv in steps:
         _say(f"[demo] {step_name}")
         code = main(argv)
@@ -233,24 +273,48 @@ def cmd_demo(args: argparse.Namespace) -> int:
     expected = {"gate-noop": EXIT_OK, "gate-regressed": EXIT_BLOCK}
     for name, want in expected.items():
         _say(f"[demo] gate {name}")
-        code = main(["gate", "--baseline", str(root / "baseline.json"), "--run-dir",
-                     str(root / name), "--config", "candidate", "--decision-out",
-                     str(root / f"{name}.decision.json")])
+        code = main(
+            [
+                "gate",
+                "--baseline",
+                str(root / "baseline.json"),
+                "--run-dir",
+                str(root / name),
+                "--config",
+                "candidate",
+                "--decision-out",
+                str(root / f"{name}.decision.json"),
+            ]
+        )
         if code != want:
             _say(f"[demo] gate {name} returned {code}, expected {want}")
             return EXIT_INVALID
-    return main(["dashboard", "--report", str(root / "fixtures" / "report.json"),
-                 "--gate", f"no-op change, new seed={root / 'gate-noop.decision.json'}",
-                 "--gate", f"planted 10-point regression={root / 'gate-regressed.decision.json'}",
-                 "--out", str(root / "dashboard.html")])
+    return main(
+        [
+            "dashboard",
+            "--report",
+            str(root / "fixtures" / "report.json"),
+            "--gate",
+            f"no-op change, new seed={root / 'gate-noop.decision.json'}",
+            "--gate",
+            f"planted 10-point regression={root / 'gate-regressed.decision.json'}",
+            "--out",
+            str(root / "dashboard.html"),
+        ]
+    )
 
 
 # Parser ------------------------------------------------------------------------------------
 
+
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="agent-eval", description=(
-        "Evaluate tool-using agents with confidence intervals, a regression gate, "
-        "judge agreement checks and a failure taxonomy."))
+    parser = argparse.ArgumentParser(
+        prog="agent-eval",
+        description=(
+            "Evaluate tool-using agents with confidence intervals, a regression gate, "
+            "judge agreement checks and a failure taxonomy."
+        ),
+    )
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     sub = parser.add_subparsers(dest="command", required=True)
 
@@ -268,8 +332,11 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("run_dir")
     p.add_argument("--out", help="output directory (default: the run directory)")
     p.add_argument("--resamples", type=int, default=2000)
-    p.add_argument("--no-reference", action="store_true",
-                   help="skip the τ-bench and PandaLM reference analyses")
+    p.add_argument(
+        "--no-reference",
+        action="store_true",
+        help="skip the τ-bench and PandaLM reference analyses",
+    )
     p.add_argument("--simulation", help="simulation.json to include")
     p.set_defaults(func=cmd_report)
 
@@ -285,8 +352,9 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--out", required=True)
     p.set_defaults(func=cmd_baseline)
 
-    p = sub.add_parser("gate", help="compare a run with a baseline (exit 0 pass, 1 block, 2 "
-                                    "invalid)")
+    p = sub.add_parser(
+        "gate", help="compare a run with a baseline (exit 0 pass, 1 block, 2 invalid)"
+    )
     p.add_argument("--baseline", required=True)
     p.add_argument("--run-dir", required=True)
     p.add_argument("--config", required=True, help="config name of the candidate in the run")
@@ -294,20 +362,22 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--mode", choices=["regression", "non_inferiority"], default="regression")
     p.add_argument("--max-cost-per-attempt", type=float)
     p.add_argument("--max-latency-p95-ms", type=float)
-    p.add_argument("--summary", help="append the Markdown summary here (e.g. "
-                                     "$GITHUB_STEP_SUMMARY)")
+    p.add_argument("--summary", help="append the Markdown summary here (e.g. $GITHUB_STEP_SUMMARY)")
     p.add_argument("--decision-out", help="write the decision as JSON")
     p.set_defaults(func=cmd_gate)
 
     p = sub.add_parser("dashboard", help="build the self-contained HTML dashboard")
     p.add_argument("--report", required=True)
-    p.add_argument("--gate", action="append", metavar="NAME=FILE",
-                   help="a gate decision to show (repeatable)")
+    p.add_argument(
+        "--gate", action="append", metavar="NAME=FILE", help="a gate decision to show (repeatable)"
+    )
     p.add_argument("--out", required=True)
     p.set_defaults(func=cmd_dashboard)
 
-    for name, text in (("taubench", "analyse the vendored τ-bench trajectories"),
-                       ("agreement", "judge agreement on the PandaLM human labels")):
+    for name, text in (
+        ("taubench", "analyse the vendored τ-bench trajectories"),
+        ("agreement", "judge agreement on the PandaLM human labels"),
+    ):
         p = sub.add_parser(name, help=text)
         p.add_argument("--resamples", type=int, default=2000)
         p.add_argument("--out")

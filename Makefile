@@ -26,8 +26,8 @@ install: ## Create the venv (VENV) with PYTHON, install the hash-locked dev set 
 lint: ## Ruff lint (whole repository)
 	$(PY) -m ruff check .
 
-format-check: ## Ruff format check of src/ (not in CI until src/ is formatted)
-	$(PY) -m ruff format --check src
+format-check: ## Ruff format check (whole repository, also run in CI)
+	$(PY) -m ruff format --check .
 
 type: ## Mypy, strict, settings from pyproject.toml
 	$(PY) -m mypy

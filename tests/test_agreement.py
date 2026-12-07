@@ -27,6 +27,7 @@ from agent_eval_harness.agreement import (
     pandalm_label_rows,
     rows_to_csv,
     sample_for_labeling,
+    summarize_actions,
 )
 from agent_eval_harness.suites import read_data_bytes
 
@@ -99,21 +100,42 @@ def test_kappa_needs_equal_non_empty_sequences(a: list[int], b: list[int]) -> No
 
 def test_kappa_result_to_dict() -> None:
     result = KappaResult(kappa=0.5, observed=0.75, expected=0.5, n=8)
-    assert result.to_dict() == {"kappa": 0.5, "observed": 0.75, "expected": 0.5, "n": 8,
-                                "low": None, "high": None, "positive_agreement": None,
-                                "negative_agreement": None, "label": "moderate"}
+    assert result.to_dict() == {
+        "kappa": 0.5,
+        "observed": 0.75,
+        "expected": 0.5,
+        "n": 8,
+        "low": None,
+        "high": None,
+        "positive_agreement": None,
+        "negative_agreement": None,
+        "label": "moderate",
+    }
 
 
-@pytest.mark.parametrize(("kappa", "label"), [
-    (None, "undefined"), (-0.01, "poor"), (0.0, "slight"), (0.2, "slight"), (0.21, "fair"),
-    (0.4, "fair"), (0.41, "moderate"), (0.6, "moderate"), (0.61, "substantial"),
-    (0.8, "substantial"), (0.81, "almost perfect"), (1.0, "almost perfect"),
-])
+@pytest.mark.parametrize(
+    ("kappa", "label"),
+    [
+        (None, "undefined"),
+        (-0.01, "poor"),
+        (0.0, "slight"),
+        (0.2, "slight"),
+        (0.21, "fair"),
+        (0.4, "fair"),
+        (0.41, "moderate"),
+        (0.6, "moderate"),
+        (0.61, "substantial"),
+        (0.8, "substantial"),
+        (0.81, "almost perfect"),
+        (1.0, "almost perfect"),
+    ],
+)
 def test_landis_koch(kappa: float | None, label: str) -> None:
     assert landis_koch(kappa) == label
 
 
 # PandaLM -----------------------------------------------------------------------------------
+
 
 def test_majority() -> None:
     assert majority([1, 1, 2]) == 1
@@ -129,30 +151,49 @@ def test_hash_seed_is_stable_and_32_bit() -> None:
 
 
 def test_pandalm_label_rows_join_the_three_files() -> None:
-    testset = [{"idx": i, "cmp_key": "a_b", "motivation_app": "App", "annotator1": 1,
-                "annotator2": 1, "annotator3": 2, "instruction": "never copied"}
-               for i in range(5)]
+    testset = [
+        {
+            "idx": i,
+            "cmp_key": "a_b",
+            "motivation_app": "App",
+            "annotator1": 1,
+            "annotator2": 1,
+            "annotator3": 2,
+            "instruction": "never copied",
+        }
+        for i in range(5)
+    ]
     gpt = [{"idx": i, "gpt_result": v} for i, v in enumerate(["0", "1", "2", "Tie", "garbage"])]
     pandalm = [{"idx": i, "pandalm_result": i % 3} for i in reversed(range(5))]
     rows = pandalm_label_rows(testset, gpt, pandalm)
     assert [r["gpt35"] for r in rows] == [0, 1, 2, 0, "invalid"]
     assert [r["pandalm7b"] for r in rows] == [0, 1, 2, 0, 1]
-    assert rows[0] == {"idx": 0, "cmp_key": "a_b", "motivation_app": "App",
-                       "annotators": [1, 1, 2], "gpt35": 0, "pandalm7b": 0}
+    assert rows[0] == {
+        "idx": 0,
+        "cmp_key": "a_b",
+        "motivation_app": "App",
+        "annotators": [1, 1, 2],
+        "gpt35": 0,
+        "pandalm7b": 0,
+    }
     assert all("instruction" not in r for r in rows)
 
 
 def test_pandalm_agreement_on_a_small_table() -> None:
-    rows = [{"annotators": [1, 1, 1], "gpt35": 1, "pandalm7b": 1},
-            {"annotators": [2, 2, 1], "gpt35": 2, "pandalm7b": 1},
-            {"annotators": [0, 1, 2], "gpt35": 0, "pandalm7b": 0},
-            {"annotators": [0, 0, 0], "gpt35": "invalid", "pandalm7b": 0}]
+    rows = [
+        {"annotators": [1, 1, 1], "gpt35": 1, "pandalm7b": 1},
+        {"annotators": [2, 2, 1], "gpt35": 2, "pandalm7b": 1},
+        {"annotators": [0, 1, 2], "gpt35": 0, "pandalm7b": 0},
+        {"annotators": [0, 0, 0], "gpt35": "invalid", "pandalm7b": 0},
+    ]
     out = pandalm_agreement(rows, resamples=50)
     assert out["items"] == 4 and out["items_with_majority"] == 3
     assert out["items_without_majority"] == 1
-    assert set(out["inter_annotator"]) == {"annotator1_vs_annotator2",
-                                           "annotator1_vs_annotator3",
-                                           "annotator2_vs_annotator3"}
+    assert set(out["inter_annotator"]) == {
+        "annotator1_vs_annotator2",
+        "annotator1_vs_annotator3",
+        "annotator2_vs_annotator3",
+    }
     # Annotators 1 and 2: labels (1, 2, 0, 0) and (1, 2, 1, 0); p_o = 3/4, p_e = 5/16.
     assert out["inter_annotator"]["annotator1_vs_annotator2"]["kappa"] == pytest.approx(7 / 11)
     gpt = out["judges"]["gpt35"]
@@ -163,8 +204,11 @@ def test_pandalm_agreement_on_a_small_table() -> None:
 
 
 def test_pandalm_reference_numbers_from_the_bundled_labels() -> None:
-    labels = [json.loads(line) for line in
-              read_data_bytes("pandalm/labels.jsonl").decode("utf-8").splitlines() if line]
+    labels = [
+        json.loads(line)
+        for line in read_data_bytes("pandalm/labels.jsonl").decode("utf-8").splitlines()
+        if line
+    ]
     out = pandalm_agreement(labels, resamples=100)
     assert out["source"] == PANDALM_SOURCE
     assert out["items"] == 999
@@ -187,21 +231,34 @@ SECRET_CONFIGS = ("zebra-config-alpha", "zebra-config-beta")
 
 def _graded(n_pass: int, n_fail: int, n_excluded: int = 0) -> list[dict[str, Any]]:
     outcomes = ["pass"] * n_pass + ["fail"] * n_fail + ["excluded"] * n_excluded
-    return [{"suite": "ops", "task_id": f"task-{i // 4:03d}", "config": SECRET_CONFIGS[i % 2],
-             "attempt": i % 4 + 1, "outcome": o} for i, o in enumerate(outcomes)]
+    return [
+        {
+            "suite": "ops",
+            "task_id": f"task-{i // 4:03d}",
+            "config": SECRET_CONFIGS[i % 2],
+            "attempt": i % 4 + 1,
+            "outcome": o,
+        }
+        for i, o in enumerate(outcomes)
+    ]
 
 
 def _traces(results: list[dict[str, Any]]) -> dict[tuple[str, str, str, int], dict[str, Any]]:
-    return {(r["suite"], r["task_id"], r["config"], r["attempt"]):
-            {"final_answer": f"answer {r['task_id']}"} for r in results}
+    return {
+        (r["suite"], r["task_id"], r["config"], r["attempt"]): {
+            "final_answer": f"answer {r['task_id']}"
+        }
+        for r in results
+    }
 
 
 def _tasks(results: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
     return {r["task_id"]: {"prompt": f"prompt for {r['task_id']}"} for r in results}
 
 
-def _sample(n_pass: int, n_fail: int, size: int, n_excluded: int = 0,
-            seed: int = 7) -> list[dict[str, Any]]:
+def _sample(
+    n_pass: int, n_fail: int, size: int, n_excluded: int = 0, seed: int = 7
+) -> list[dict[str, Any]]:
     results = _graded(n_pass, n_fail, n_excluded)
     return sample_for_labeling(results, _traces(results), _tasks(results), size=size, seed=seed)
 
@@ -221,16 +278,20 @@ def test_sample_is_stratified_by_machine_verdict() -> None:
     assert rows != _sample(40, 40, size=20, n_excluded=10, seed=8)
 
 
-@pytest.mark.parametrize(("n_pass", "n_fail", "size", "want_pass", "want_fail"), [
-    (40, 40, 21, 10, 11),
-    (5, 100, 20, 5, 15),     # few passes: fails fill the sheet
-    (100, 5, 20, 15, 5),     # few fails: passes fill the sheet
-    (200, 10, 120, 110, 10),
-    (6, 4, 20, 6, 4),        # fewer graded attempts than the size: take them all
-    (0, 30, 10, 0, 10),
-])
-def test_sample_fills_a_short_stratum_from_the_other(n_pass: int, n_fail: int, size: int,
-                                                     want_pass: int, want_fail: int) -> None:
+@pytest.mark.parametrize(
+    ("n_pass", "n_fail", "size", "want_pass", "want_fail"),
+    [
+        (40, 40, 21, 10, 11),
+        (5, 100, 20, 5, 15),  # few passes: fails fill the sheet
+        (100, 5, 20, 15, 5),  # few fails: passes fill the sheet
+        (200, 10, 120, 110, 10),
+        (6, 4, 20, 6, 4),  # fewer graded attempts than the size: take them all
+        (0, 30, 10, 0, 10),
+    ],
+)
+def test_sample_fills_a_short_stratum_from_the_other(
+    n_pass: int, n_fail: int, size: int, want_pass: int, want_fail: int
+) -> None:
     verdicts = [r["machine_verdict"] for r in _sample(n_pass, n_fail, size)]
     assert (verdicts.count("pass"), verdicts.count("fail")) == (want_pass, want_fail)
 
@@ -238,7 +299,57 @@ def test_sample_fills_a_short_stratum_from_the_other(n_pass: int, n_fail: int, s
 def test_sample_tolerates_missing_traces_and_tasks() -> None:
     rows = sample_for_labeling(_graded(2, 2), {}, {}, size=4)
     assert len(rows) == 4
-    assert all(r["prompt"] == "" and r["final_answer"] == "" for r in rows)
+    assert all(r["prompt"] == "" and r["final_answer"] == "" and r["actions"] == "" for r in rows)
+
+
+def test_actions_show_calls_and_changes_but_no_ids_or_results() -> None:
+    trace = {
+        "events": [
+            {"type": "model", "text": None},
+            {
+                "type": "tool_call",
+                "id": "fx_secret_1",
+                "name": "get_order",
+                "arguments": {"order_id": "O-1008"},
+            },
+            {"type": "tool_result", "id": "fx_secret_1", "content": {"status": "shipped"}},
+            {
+                "type": "tool_call",
+                "id": "fx_secret_2",
+                "name": "cancel_order",
+                "arguments": {"reason": "café", "order_id": "O-1008"},
+            },
+        ],
+        "changes": [{"op": "cancel_order", "order_id": "O-1008"}],
+    }
+    text = summarize_actions(trace)
+    assert text == (
+        'get_order({"order_id": "O-1008"}); '
+        'cancel_order({"order_id": "O-1008", "reason": "café"}); '
+        'changed {"op": "cancel_order", "order_id": "O-1008"}'
+    )
+    assert "fx_secret" not in text and "shipped" not in text
+    assert summarize_actions({}) == ""
+
+
+def test_long_actions_are_cut_and_marked() -> None:
+    trace = {"events": [{"type": "tool_call", "name": "browse", "arguments": {"url": "x" * 5000}}]}
+    text = summarize_actions(trace)
+    assert len(text) == 2000 + len(" [cut]") and text.endswith(" [cut]")
+
+
+def test_the_actions_cell_is_csv_safe() -> None:
+    row = {
+        "item_id": "L0001",
+        "task_id": "t",
+        "prompt": "p",
+        "final_answer": "a",
+        "actions": "=HYPERLINK(1)",
+        "human_label": "",
+        "notes": "",
+    }
+    parsed = next(csv.DictReader(io.StringIO(rows_to_csv([row]))))
+    assert parsed["actions"] == "'=HYPERLINK(1)"
 
 
 def test_the_sheet_is_blind_and_the_key_holds_the_verdicts() -> None:
@@ -258,8 +369,9 @@ def test_the_sheet_is_blind_and_the_key_holds_the_verdicts() -> None:
     assert item["machine_verdict"] in {"pass", "fail"}
 
 
-@pytest.mark.parametrize("text", ["=1+1", "+1", "-1", "@SUM(A1)", "\tcmd", "\rcmd",
-                                  "=HYPERLINK(\"http://x\")"])
+@pytest.mark.parametrize(
+    "text", ["=1+1", "+1", "-1", "@SUM(A1)", "\tcmd", "\rcmd", '=HYPERLINK("http://x")']
+)
 def test_formula_cells_get_a_leading_quote(text: str) -> None:
     assert _csv_safe(text) == "'" + text
 
@@ -274,21 +386,36 @@ def test_numbers_that_start_with_a_sign_are_escaped() -> None:
 
 
 def test_formula_escaping_in_the_sheet() -> None:
-    row = {"item_id": "L0001", "task_id": "t", "prompt": "@cmd|' /C calc'!A0",
-           "final_answer": "=HYPERLINK(\"http://evil\",\"x\")", "human_label": "",
-           "notes": "-2+3"}
+    row = {
+        "item_id": "L0001",
+        "task_id": "t",
+        "prompt": "@cmd|' /C calc'!A0",
+        "final_answer": '=HYPERLINK("http://evil","x")',
+        "human_label": "",
+        "notes": "-2+3",
+    }
     parsed = next(csv.DictReader(io.StringIO(rows_to_csv([row]))))
     assert parsed["prompt"] == "'@cmd|' /C calc'!A0"
-    assert parsed["final_answer"] == "'=HYPERLINK(\"http://evil\",\"x\")"
+    assert parsed["final_answer"] == '\'=HYPERLINK("http://evil","x")'
     assert parsed["notes"] == "'-2+3"
     assert parsed["item_id"] == "L0001"
 
 
 # import_labels -----------------------------------------------------------------------------
 
+
 def _key(verdicts: list[str]) -> dict[str, Any]:
-    rows = [{"item_id": f"L{i:04d}", "suite": "ops", "task_id": f"t{i}", "config": "c",
-             "attempt": 1, "machine_verdict": v} for i, v in enumerate(verdicts, start=1)]
+    rows = [
+        {
+            "item_id": f"L{i:04d}",
+            "suite": "ops",
+            "task_id": f"t{i}",
+            "config": "c",
+            "attempt": 1,
+            "machine_verdict": v,
+        }
+        for i, v in enumerate(verdicts, start=1)
+    ]
     return label_key(rows)
 
 
@@ -298,15 +425,22 @@ def _sheet(labels: dict[str, str], fields: list[str] | None = None) -> str:
     writer = csv.DictWriter(out, fieldnames=fields, extrasaction="ignore")
     writer.writeheader()
     for item_id, label in labels.items():
-        writer.writerow({"item_id": item_id, "task_id": "t", "prompt": "p",
-                         "final_answer": "a", "human_label": label, "notes": ""})
+        writer.writerow(
+            {
+                "item_id": item_id,
+                "task_id": "t",
+                "prompt": "p",
+                "final_answer": "a",
+                "human_label": label,
+                "notes": "",
+            }
+        )
     return out.getvalue()
 
 
 def _agreeing(machine: list[str], disagree: Collection[int] = ()) -> dict[str, str]:
     flip = {"pass": "fail", "fail": "pass"}
-    return {f"L{i:04d}": (flip[v] if i in disagree else v)
-            for i, v in enumerate(machine, start=1)}
+    return {f"L{i:04d}": (flip[v] if i in disagree else v) for i, v in enumerate(machine, start=1)}
 
 
 def test_import_labels_rejects_a_wrong_key() -> None:
@@ -317,7 +451,8 @@ def test_import_labels_rejects_a_wrong_key() -> None:
 
 def test_import_labels_rejects_missing_columns() -> None:
     sheet = _sheet({"L0001": "pass"}, fields=["item_id", "task_id", "human_label"])
-    with pytest.raises(ValueError, match=r"missing columns \['final_answer', 'notes', 'prompt'\]"):
+    want = r"missing columns \['actions', 'final_answer', 'notes', 'prompt'\]"
+    with pytest.raises(ValueError, match=want):
         import_labels(sheet, _key(["pass"]))
     with pytest.raises(ValueError, match="missing columns"):
         import_labels("", _key(["pass"]))
@@ -325,8 +460,16 @@ def test_import_labels_rejects_missing_columns() -> None:
 
 def test_import_labels_counts_skipped_and_unknown_items() -> None:
     machine = ["pass", "fail", "pass", "fail", "pass", "fail"]
-    labels = {"L0001": "pass", "L0002": " FAIL ", "L0003": "Pass", "L0004": "fail",
-              "L0005": "", "L0006": "unsure", "L9999": "pass", " L0001 ": "pass"}
+    labels = {
+        "L0001": "pass",
+        "L0002": " FAIL ",
+        "L0003": "Pass",
+        "L0004": "fail",
+        "L0005": "",
+        "L0006": "unsure",
+        "L9999": "pass",
+        " L0001 ": "pass",
+    }
     result = import_labels(_sheet(labels), _key(machine))
     assert result["skipped"] == 2
     assert result["unknown_items"] == 1
@@ -344,11 +487,17 @@ def test_import_labels_reads_a_short_row_as_unlabelled() -> None:
 
 
 def test_import_labels_with_no_usable_labels() -> None:
-    result = import_labels(_sheet({"L0001": "", "L0002": "?", "X": "pass"}),
-                           _key(["pass", "fail"]))
-    assert result == {"n": 0, "kappa": None, "label": "undefined", "passes_bar": False,
-                      "skipped": 2, "unknown_items": 1, "threshold": PASS_THRESHOLD,
-                      "min_items": MIN_ITEMS}
+    result = import_labels(_sheet({"L0001": "", "L0002": "?", "X": "pass"}), _key(["pass", "fail"]))
+    assert result == {
+        "n": 0,
+        "kappa": None,
+        "label": "undefined",
+        "passes_bar": False,
+        "skipped": 2,
+        "unknown_items": 1,
+        "threshold": PASS_THRESHOLD,
+        "min_items": MIN_ITEMS,
+    }
 
 
 def test_the_bar_needs_kappa_0_6_on_100_items() -> None:

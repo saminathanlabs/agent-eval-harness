@@ -9,14 +9,19 @@ from agent_eval_harness.stats import TaskCount, percentile
 from agent_eval_harness.types import JSON, OUTCOME_EXCLUDED, OUTCOME_PASS, Result
 
 
-def task_counts(results: Iterable[Result], config: str, suite: str | None = None,
-                category: str | None = None) -> list[TaskCount]:
+def task_counts(
+    results: Iterable[Result], config: str, suite: str | None = None, category: str | None = None
+) -> list[TaskCount]:
     """Passes and graded attempts per task; excluded attempts are left out."""
     passes: Counter[str] = Counter()
     attempts: Counter[str] = Counter()
     for r in results:
-        if r.config != config or (suite and r.suite != suite) or \
-                (category and r.category != category) or r.outcome == OUTCOME_EXCLUDED:
+        if (
+            r.config != config
+            or (suite and r.suite != suite)
+            or (category and r.category != category)
+            or r.outcome == OUTCOME_EXCLUDED
+        ):
             continue
         key = f"{r.suite}/{r.task_id}"
         attempts[key] += 1
@@ -64,14 +69,21 @@ def per_task_table(results: Sequence[Result]) -> list[JSON]:
     for (suite, task_id, config), rs in sorted(groups.items()):
         graded = [r for r in rs if r.outcome != OUTCOME_EXCLUDED]
         lat = [r.latency_ms for r in graded]
-        rows.append({
-            "suite": suite, "task_id": task_id, "category": rs[0].category, "config": config,
-            "passes": sum(r.outcome == OUTCOME_PASS for r in graded),
-            "attempts": len(graded), "excluded": len(rs) - len(graded),
-            "cost_mean_usd": round(sum(r.cost_usd for r in graded) / len(graded), 8)
-            if graded else None,
-            "latency_p50_ms": round(percentile(lat, 50), 1) if lat else None,
-            "latency_p95_ms": round(percentile(lat, 95), 1) if lat else None,
-            "failure_types": dict(Counter(r.failure_type for r in rs if r.failure_type)),
-        })
+        rows.append(
+            {
+                "suite": suite,
+                "task_id": task_id,
+                "category": rs[0].category,
+                "config": config,
+                "passes": sum(r.outcome == OUTCOME_PASS for r in graded),
+                "attempts": len(graded),
+                "excluded": len(rs) - len(graded),
+                "cost_mean_usd": round(sum(r.cost_usd for r in graded) / len(graded), 8)
+                if graded
+                else None,
+                "latency_p50_ms": round(percentile(lat, 50), 1) if lat else None,
+                "latency_p95_ms": round(percentile(lat, 95), 1) if lat else None,
+                "failure_types": dict(Counter(r.failure_type for r in rs if r.failure_type)),
+            }
+        )
     return rows

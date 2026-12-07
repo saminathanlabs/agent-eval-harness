@@ -42,10 +42,23 @@ def test_counts_follow_the_rates() -> None:
 def test_coverage_grid() -> None:
     rows = coverage_grid(tasks=(5, 40), means=(0.02, 0.5, 0.98), reps=60)
     assert [(r["tasks"], r["true_rate"]) for r in rows] == [
-        (5, 0.02), (5, 0.5), (5, 0.98), (40, 0.02), (40, 0.5), (40, 0.98)]
+        (5, 0.02),
+        (5, 0.5),
+        (5, 0.98),
+        (40, 0.02),
+        (40, 0.5),
+        (40, 0.98),
+    ]
     for r in rows:
-        assert set(r) == {"tasks", "true_rate", "attempts", "reps", "coverage",
-                          "naive_wilson_coverage", "mean_width"}
+        assert set(r) == {
+            "tasks",
+            "true_rate",
+            "attempts",
+            "reps",
+            "coverage",
+            "naive_wilson_coverage",
+            "mean_width",
+        }
         assert r["reps"] == 60 and r["attempts"] == 5
         assert 0.0 <= r["naive_wilson_coverage"] <= 1.0
         assert 0.0 < r["mean_width"] < 1.0
@@ -73,7 +86,12 @@ def test_interval_runs() -> None:
 def test_gate_power() -> None:
     out = gate_power(deltas=(0.0, 0.05, 0.2), tasks=30, reps=60)
     assert {k: out[k] for k in ("tasks", "attempts", "mean", "tolerance", "reps")} == {
-        "tasks": 30, "attempts": 5, "mean": 0.8, "tolerance": 0.02, "reps": 60}
+        "tasks": 30,
+        "attempts": 5,
+        "mean": 0.8,
+        "tolerance": 0.02,
+        "reps": 60,
+    }
     crn = out["curves"]["common_random_numbers"]
     ind = out["curves"]["independent_seeds"]
     assert [r["delta"] for r in crn] == [r["delta"] for r in ind] == [0.0, 0.05, 0.2]

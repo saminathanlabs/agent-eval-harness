@@ -70,8 +70,9 @@ def run_episode(
 ) -> Trace:
     """Play one attempt and return its trace (cost and latency filled in)."""
     system = BFCL_SYSTEM_PROMPT if task.suite == "bfcl" else SYSTEM_PROMPT
-    conversation = Conversation(system=system, tools=toolbox.specs(),
-                                messages=[{"role": "user", "content": task.prompt}])
+    conversation = Conversation(
+        system=system, tools=toolbox.specs(), messages=[{"role": "user", "content": task.prompt}]
+    )
     events: list[JSON] = []
     usage = Usage()
     latency_ms = 0.0
@@ -98,10 +99,17 @@ def run_episode(
             break
         usage.add(turn.usage)
         latency_ms += turn.latency_ms
-        events.append({"type": "model", "step": steps, "stop": turn.stop,
-                       "text": turn.text, "latency_ms": round(turn.latency_ms, 3),
-                       "input_tokens": turn.usage.input_tokens,
-                       "output_tokens": turn.usage.output_tokens})
+        events.append(
+            {
+                "type": "model",
+                "step": steps,
+                "stop": turn.stop,
+                "text": turn.text,
+                "latency_ms": round(turn.latency_ms, 3),
+                "input_tokens": turn.usage.input_tokens,
+                "output_tokens": turn.usage.output_tokens,
+            }
+        )
 
         if turn.stop == STOP_ERROR:
             status, error = STATUS_PROVIDER_ERROR, (turn.error or "provider error")[:500]
@@ -117,8 +125,9 @@ def run_episode(
             status, error = STATUS_HARNESS_ERROR, f"unknown stop {turn.stop!r}"
             break
 
-        conversation.messages.append({"role": "assistant", "text": turn.text,
-                                      "tool_calls": list(turn.tool_calls)})
+        conversation.messages.append(
+            {"role": "assistant", "text": turn.text, "tool_calls": list(turn.tool_calls)}
+        )
         if not turn.tool_calls:
             answer = turn.text or ""
             status = STATUS_COMPLETED
@@ -126,23 +135,54 @@ def run_episode(
 
         results: list[JSON] = []
         for call in turn.tool_calls:
-            events.append({"type": "tool_call", "step": steps, "id": call.id,
-                           "name": call.name, "arguments": call.arguments})
-            if call.name == SUBMIT_TOOL and isinstance(call.arguments, dict) \
-                    and isinstance(call.arguments.get("answer"), str):
+            events.append(
+                {
+                    "type": "tool_call",
+                    "step": steps,
+                    "id": call.id,
+                    "name": call.name,
+                    "arguments": call.arguments,
+                }
+            )
+            if (
+                call.name == SUBMIT_TOOL
+                and isinstance(call.arguments, dict)
+                and isinstance(call.arguments.get("answer"), str)
+            ):
                 answer = call.arguments["answer"]
                 status = STATUS_COMPLETED
-                events.append({"type": "tool_result", "step": steps, "id": call.id,
-                               "name": call.name, "is_error": False, "error_kind": None,
-                               "content": {"status": "submitted"}})
+                events.append(
+                    {
+                        "type": "tool_result",
+                        "step": steps,
+                        "id": call.id,
+                        "name": call.name,
+                        "is_error": False,
+                        "error_kind": None,
+                        "content": {"status": "submitted"},
+                    }
+                )
                 break
             outcome = toolbox.execute(call.name, call.arguments)
-            events.append({"type": "tool_result", "step": steps, "id": call.id,
-                           "name": call.name, "is_error": outcome.is_error,
-                           "error_kind": outcome.error_kind, "content": outcome.content})
-            results.append({"id": call.id, "name": call.name,
-                            "content": _result_text(outcome.content),
-                            "is_error": outcome.is_error})
+            events.append(
+                {
+                    "type": "tool_result",
+                    "step": steps,
+                    "id": call.id,
+                    "name": call.name,
+                    "is_error": outcome.is_error,
+                    "error_kind": outcome.error_kind,
+                    "content": outcome.content,
+                }
+            )
+            results.append(
+                {
+                    "id": call.id,
+                    "name": call.name,
+                    "content": _result_text(outcome.content),
+                    "is_error": outcome.is_error,
+                }
+            )
         if status is None:
             conversation.messages.append({"role": "tool", "results": results})
 
@@ -162,8 +202,9 @@ def run_episode(
         usage=usage,
         cost_usd=provider.cost_usd(usage),
         cost_basis=provider.cost_basis,
-        latency_ms=round(latency_ms if provider.latency_basis != "measured"
-                         else (clock() - started) * 1000.0, 3),
+        latency_ms=round(
+            latency_ms if provider.latency_basis != "measured" else (clock() - started) * 1000.0, 3
+        ),
         latency_basis=provider.latency_basis,
         changes=list(toolbox.changes),
         steps=steps,

@@ -55,9 +55,15 @@ class Estimate:
 
     def to_dict(self) -> dict[str, float | int | str]:
         return {
-            "rate": self.rate, "se": self.se, "low": self.low, "high": self.high,
-            "n_tasks": self.n_tasks, "n_attempts": self.n_attempts, "n_eff": self.n_eff,
-            "critical": self.critical, "method": self.method,
+            "rate": self.rate,
+            "se": self.se,
+            "low": self.low,
+            "high": self.high,
+            "n_tasks": self.n_tasks,
+            "n_attempts": self.n_attempts,
+            "n_eff": self.n_eff,
+            "critical": self.critical,
+            "method": self.method,
         }
 
 
@@ -71,11 +77,18 @@ class Difference:
     critical: float
 
     def to_dict(self) -> dict[str, float | int]:
-        return {"mean": self.mean, "se": self.se, "low": self.low, "high": self.high,
-                "n_tasks": self.n_tasks, "critical": self.critical}
+        return {
+            "mean": self.mean,
+            "se": self.se,
+            "low": self.low,
+            "high": self.high,
+            "n_tasks": self.n_tasks,
+            "critical": self.critical,
+        }
 
 
 # Student t quantile -----------------------------------------------------------------
+
 
 def _betacf(a: float, b: float, x: float) -> float:
     """Continued fraction for the regularized incomplete beta (Numerical Recipes 6.4)."""
@@ -108,8 +121,9 @@ def betainc(a: float, b: float, x: float) -> float:
         return 0.0
     if x >= 1.0:
         return 1.0
-    ln_front = (math.lgamma(a + b) - math.lgamma(a) - math.lgamma(b)
-                + a * math.log(x) + b * math.log1p(-x))
+    ln_front = (
+        math.lgamma(a + b) - math.lgamma(a) - math.lgamma(b) + a * math.log(x) + b * math.log1p(-x)
+    )
     front = math.exp(ln_front)
     if x < (a + 1.0) / (a + b + 2.0):
         return front * _betacf(a, b, x) / a
@@ -158,6 +172,7 @@ def critical_value(n_tasks: int, confidence: float = 0.95) -> float:
 
 # Interval estimates ---------------------------------------------------------------
 
+
 def wilson(p: float, n: float, critical: float) -> tuple[float, float]:
     """Wilson score interval for proportion p at sample size n."""
     if n <= 0:
@@ -202,8 +217,9 @@ def estimate(counts: Sequence[TaskCount], confidence: float = 0.95) -> Estimate:
     return Estimate(p, se, low, high, n, big_n, n_eff, crit, "cluster-wilson-t")
 
 
-def bootstrap_interval(counts: Sequence[TaskCount], resamples: int = 2000, seed: int = 0,
-                       confidence: float = 0.95) -> tuple[float, float]:
+def bootstrap_interval(
+    counts: Sequence[TaskCount], resamples: int = 2000, seed: int = 0, confidence: float = 0.95
+) -> tuple[float, float]:
     """Percentile bootstrap over tasks (clusters)."""
     if not counts:
         raise ValueError("no tasks")
@@ -217,8 +233,11 @@ def bootstrap_interval(counts: Sequence[TaskCount], resamples: int = 2000, seed:
     return (means[lo_i], means[hi_i])
 
 
-def mean_interval(values: Sequence[float], confidence: float = 0.95,
-                  clamp: tuple[float, float] | None = (0.0, 1.0)) -> Difference:
+def mean_interval(
+    values: Sequence[float],
+    confidence: float = 0.95,
+    clamp: tuple[float, float] | None = (0.0, 1.0),
+) -> Difference:
     """Mean of per-task values with a clustered t interval."""
     n = len(values)
     if n == 0:
@@ -235,8 +254,9 @@ def mean_interval(values: Sequence[float], confidence: float = 0.95,
     return Difference(mean, se, low, high, n, crit)
 
 
-def paired_difference(candidate: Sequence[TaskCount], baseline: Sequence[TaskCount],
-                      confidence: float = 0.95) -> Difference:
+def paired_difference(
+    candidate: Sequence[TaskCount], baseline: Sequence[TaskCount], confidence: float = 0.95
+) -> Difference:
     """Candidate minus baseline over the tasks both contain."""
     base = {c.task_id: c for c in baseline}
     diffs = [c.rate - base[c.task_id].rate for c in candidate if c.task_id in base]
@@ -245,8 +265,9 @@ def paired_difference(candidate: Sequence[TaskCount], baseline: Sequence[TaskCou
     return mean_interval(diffs, confidence, clamp=None)
 
 
-def minimum_detectable_effect(se_diff: float, n_tasks: int, tolerance: float,
-                              confidence: float = 0.95, power: float = 0.80) -> float:
+def minimum_detectable_effect(
+    se_diff: float, n_tasks: int, tolerance: float, confidence: float = 0.95, power: float = 0.80
+) -> float:
     """Smallest true drop the gate catches with the given power: tau + (t + z_power) * SE_d."""
     z_power = NormalDist().inv_cdf(power)
     return tolerance + (critical_value(n_tasks, confidence) + z_power) * se_diff

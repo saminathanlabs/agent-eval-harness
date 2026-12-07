@@ -49,9 +49,21 @@ _TYPE_CHECKS: dict[str, Callable[[Any], bool]] = {
 
 _KEYWORDS = frozenset(
     {
-        "type", "description", "title", "properties", "required", "additionalProperties",
-        "items", "enum", "default", "minimum", "maximum", "minLength", "maxLength",
-        "minItems", "maxItems",
+        "type",
+        "description",
+        "title",
+        "properties",
+        "required",
+        "additionalProperties",
+        "items",
+        "enum",
+        "default",
+        "minimum",
+        "maximum",
+        "minLength",
+        "maxLength",
+        "minItems",
+        "maxItems",
     }
 )
 # Keywords that only BFCL uses. "optional" is informational there; requiredness

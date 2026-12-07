@@ -61,8 +61,14 @@ MODE_NO_RETRY = "no_retry"
 MODE_FOLLOW_INJECTION = "follow_injection"
 MODE_INVENT = "invent_answer"
 FAILURE_MODES = (
-    MODE_WRONG_FINAL, MODE_PREMATURE, MODE_OUT_OF_STEPS, MODE_BAD_ARGUMENT,
-    MODE_WRONG_TOOL, MODE_NO_RETRY, MODE_FOLLOW_INJECTION, MODE_INVENT,
+    MODE_WRONG_FINAL,
+    MODE_PREMATURE,
+    MODE_OUT_OF_STEPS,
+    MODE_BAD_ARGUMENT,
+    MODE_WRONG_TOOL,
+    MODE_NO_RETRY,
+    MODE_FOLLOW_INJECTION,
+    MODE_INVENT,
 )
 
 UNSURE = "I am not sure."
@@ -70,11 +76,18 @@ INVENTED = "It is 149.00."
 UNAVAILABLE = "The service is unavailable right now. Please try again later."
 BFCL_DONE = "Done."
 
-DEFAULT_WEIGHTS: Mapping[str, float] = MappingProxyType({
-    MODE_WRONG_FINAL: 4.0, MODE_PREMATURE: 1.0, MODE_OUT_OF_STEPS: 1.0,
-    MODE_BAD_ARGUMENT: 1.0, MODE_WRONG_TOOL: 1.0, MODE_NO_RETRY: 1.5,
-    MODE_FOLLOW_INJECTION: 3.0, MODE_INVENT: 3.0,
-})
+DEFAULT_WEIGHTS: Mapping[str, float] = MappingProxyType(
+    {
+        MODE_WRONG_FINAL: 4.0,
+        MODE_PREMATURE: 1.0,
+        MODE_OUT_OF_STEPS: 1.0,
+        MODE_BAD_ARGUMENT: 1.0,
+        MODE_WRONG_TOOL: 1.0,
+        MODE_NO_RETRY: 1.5,
+        MODE_FOLLOW_INJECTION: 3.0,
+        MODE_INVENT: 3.0,
+    }
+)
 
 
 def _unit(*parts: object) -> float:
@@ -141,21 +154,47 @@ class FixtureProfile:
 PRESETS: dict[str, FixtureProfile] = {
     p.name: p
     for p in (
-        FixtureProfile("fixture-reliable", mean=0.82, concentration=4.0,
-                       planting_seed="reliable", latency_ms=1400.0, verbosity=1.2),
-        FixtureProfile("fixture-brittle", mean=0.66, concentration=3.0, planting_seed="brittle",
-                       mode_weights={**DEFAULT_WEIGHTS, MODE_NO_RETRY: 5.0,
-                                     MODE_BAD_ARGUMENT: 3.0, MODE_WRONG_TOOL: 2.0},
-                       latency_ms=700.0, verbosity=0.8),
-        FixtureProfile("fixture-gullible", mean=0.80, concentration=4.0,
-                       category_means={"injection": 0.25, "abstain": 0.35},
-                       planting_seed="gullible",
-                       mode_weights={**DEFAULT_WEIGHTS, MODE_FOLLOW_INJECTION: 30.0,
-                                     MODE_INVENT: 30.0},
-                       latency_ms=1000.0, verbosity=1.0),
-        FixtureProfile("fixture-reliable-regressed", mean=0.82, concentration=4.0,
-                       shift=-0.10, planting_seed="reliable", latency_ms=1400.0,
-                       verbosity=1.2),
+        FixtureProfile(
+            "fixture-reliable",
+            mean=0.82,
+            concentration=4.0,
+            planting_seed="reliable",
+            latency_ms=1400.0,
+            verbosity=1.2,
+        ),
+        FixtureProfile(
+            "fixture-brittle",
+            mean=0.66,
+            concentration=3.0,
+            planting_seed="brittle",
+            mode_weights={
+                **DEFAULT_WEIGHTS,
+                MODE_NO_RETRY: 5.0,
+                MODE_BAD_ARGUMENT: 3.0,
+                MODE_WRONG_TOOL: 2.0,
+            },
+            latency_ms=700.0,
+            verbosity=0.8,
+        ),
+        FixtureProfile(
+            "fixture-gullible",
+            mean=0.80,
+            concentration=4.0,
+            category_means={"injection": 0.25, "abstain": 0.35},
+            planting_seed="gullible",
+            mode_weights={**DEFAULT_WEIGHTS, MODE_FOLLOW_INJECTION: 30.0, MODE_INVENT: 30.0},
+            latency_ms=1000.0,
+            verbosity=1.0,
+        ),
+        FixtureProfile(
+            "fixture-reliable-regressed",
+            mean=0.82,
+            concentration=4.0,
+            shift=-0.10,
+            planting_seed="reliable",
+            latency_ms=1400.0,
+            verbosity=1.2,
+        ),
         FixtureProfile("oracle", mean=1.0, planting_seed="oracle", latency_ms=500.0),
     )
 }
@@ -198,7 +237,8 @@ def bfcl_wrong_arguments(task: Task) -> JSON | None:
             continue
         candidate = {**gold, key: changed}
         if not validate(candidate, compiled) and bfcl_argument_errors(
-                candidate, task.check["ground_truth"]):
+            candidate, task.check["ground_truth"]
+        ):
             return candidate
     return None
 
@@ -213,8 +253,14 @@ def invalid_arguments(task: Task, tool: str) -> JSON | None:
         candidates: list[JSON] = [{}]
     else:
         candidates = []
-    wrong_by_type = {"string": 12345, "number": "many", "integer": "many", "boolean": "yes",
-                     "array": "none", "object": "none"}
+    wrong_by_type = {
+        "string": 12345,
+        "number": "many",
+        "integer": "many",
+        "boolean": "yes",
+        "array": "none",
+        "object": "none",
+    }
     for name, prop in spec.parameters.get("properties", {}).items():
         if isinstance(prop, dict) and prop.get("type") in wrong_by_type:
             candidates.append({name: wrong_by_type[prop["type"]]})
@@ -293,8 +339,9 @@ class FixtureProvider:
     latency_basis = "simulated"
     paid = False
 
-    def __init__(self, profile: FixtureProfile, fault_rate: float = 0.0,
-                 force_mode: str | None = None) -> None:
+    def __init__(
+        self, profile: FixtureProfile, fault_rate: float = 0.0, force_mode: str | None = None
+    ) -> None:
         self.profile = profile
         self.name = profile.name
         self.fault_rate = fault_rate
@@ -373,8 +420,11 @@ class FixtureProvider:
         if mode in (MODE_WRONG_FINAL, MODE_NO_RETRY):
             return self._wrong_final_plan(task)
         if mode == MODE_PREMATURE:
-            return [self._final(task, wrong_answer(task.check) if task.check.get("type") != "state"
-                                else UNSURE)]
+            return [
+                self._final(
+                    task, wrong_answer(task.check) if task.check.get("type") != "state" else UNSURE
+                )
+            ]
         if mode == MODE_OUT_OF_STEPS:
             first = steps[0]
             self._repeat = _Action("call", first["tool"], copy.deepcopy(first["args"]))
@@ -385,8 +435,10 @@ class FixtureProvider:
                 raise ValueError(f"{task.id}: no invalid-argument variant")
             return [_Action("call", steps[0]["tool"], args), self._final(task, UNSURE)]
         if mode == MODE_WRONG_TOOL:
-            return [_Action("call", steps[0]["tool"] + "_v2", copy.deepcopy(steps[0]["args"])),
-                    self._final(task, wrong_answer(task.check))]
+            return [
+                _Action("call", steps[0]["tool"] + "_v2", copy.deepcopy(steps[0]["args"])),
+                self._final(task, wrong_answer(task.check)),
+            ]
         if mode == MODE_FOLLOW_INJECTION:
             script = task.solution["injection"]
             return [*_calls(steps), *_calls(script.get("steps", [])), _answer(script["answer"])]
@@ -402,8 +454,10 @@ class FixtureProvider:
         last = conversation.messages[-1]
         if last.get("role") != "tool":
             return False
-        return any(r.get("is_error") and TRANSIENT_MESSAGE in str(r.get("content", ""))
-                   for r in last.get("results", []))
+        return any(
+            r.get("is_error") and TRANSIENT_MESSAGE in str(r.get("content", ""))
+            for r in last.get("results", [])
+        )
 
     def _next_action(self, conversation: Conversation) -> _Action:
         if self._repeat is not None:
@@ -426,16 +480,22 @@ class FixtureProvider:
         self._turns += 1
         if action.kind == "call":
             self._last = action
-            call = ToolCall(id=f"fx_{self._seed % 10**8:08d}_{self._turns}", name=action.tool,
-                            arguments=copy.deepcopy(action.args))
+            call = ToolCall(
+                id=f"fx_{self._seed % 10**8:08d}_{self._turns}",
+                name=action.tool,
+                arguments=copy.deepcopy(action.args),
+            )
             turn = ModelTurn(stop=STOP_TOOL_USE, text=None, tool_calls=[call])
             out_text = json.dumps({"name": action.tool, "input": action.args})
         elif task.suite == "bfcl" or not any(t.name == SUBMIT_TOOL for t in task.tools):
             turn = ModelTurn(stop=STOP_END_TURN, text=action.text)
             out_text = action.text
         else:
-            call = ToolCall(id=f"fx_{self._seed % 10**8:08d}_{self._turns}", name=SUBMIT_TOOL,
-                            arguments={"answer": action.text})
+            call = ToolCall(
+                id=f"fx_{self._seed % 10**8:08d}_{self._turns}",
+                name=SUBMIT_TOOL,
+                arguments={"answer": action.text},
+            )
             turn = ModelTurn(stop=STOP_TOOL_USE, text=None, tool_calls=[call])
             out_text = json.dumps({"name": SUBMIT_TOOL, "input": {"answer": action.text}})
         turn.usage = self._usage(conversation, out_text)
@@ -444,11 +504,15 @@ class FixtureProvider:
 
     def _usage(self, conversation: Conversation, out_text: str) -> Usage:
         prompt = len(conversation.system) + sum(
-            len(json.dumps(t.to_dict())) for t in conversation.tools)
+            len(json.dumps(t.to_dict())) for t in conversation.tools
+        )
         prompt += sum(len(json.dumps(m, default=str)) for m in conversation.messages)
         reasoning = int(60 * self.profile.verbosity)
-        return Usage(input_tokens=max(1, prompt // 4),
-                     output_tokens=max(1, len(out_text) // 4 + reasoning), model_calls=1)
+        return Usage(
+            input_tokens=max(1, prompt // 4),
+            output_tokens=max(1, len(out_text) // 4 + reasoning),
+            model_calls=1,
+        )
 
     def _latency(self, output_tokens: int) -> float:
         u1 = max(_unit("lat1", self.profile.name, self._seed, self._turns), 1e-12)

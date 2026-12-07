@@ -42,25 +42,59 @@ from agent_eval_harness.types import (
 REPO = Path(__file__).resolve().parents[1]
 CONFIGS = REPO / "configs"
 HASHES = {"s": "a" * 64}
-SUITE_INFO_KEYS = {"baseline_rate", "candidate_rate", "difference", "tolerance", "mde_80",
-                   "mode", "blocked", "completion"}
+SUITE_INFO_KEYS = {
+    "baseline_rate",
+    "candidate_rate",
+    "difference",
+    "tolerance",
+    "mde_80",
+    "mode",
+    "blocked",
+    "completion",
+}
 
 
-def _result(task_id: str, attempt: int, outcome: str, *, config: str = "cand",
-            suite: str = "s", cost: float = 0.001, latency: float = 100.0) -> Result:
+def _result(
+    task_id: str,
+    attempt: int,
+    outcome: str,
+    *,
+    config: str = "cand",
+    suite: str = "s",
+    cost: float = 0.001,
+    latency: float = 100.0,
+) -> Result:
     status = STATUS_PROVIDER_ERROR if outcome == OUTCOME_EXCLUDED else STATUS_COMPLETED
-    return Result(suite=suite, task_id=task_id, category="c", config=config, attempt=attempt,
-                  agent_kind="simulated", status=status, outcome=outcome, grader="checker",
-                  code="x", reason="", cost_usd=cost, cost_basis="projected",
-                  latency_ms=latency, latency_basis="simulated")
+    return Result(
+        suite=suite,
+        task_id=task_id,
+        category="c",
+        config=config,
+        attempt=attempt,
+        agent_kind="simulated",
+        status=status,
+        outcome=outcome,
+        grader="checker",
+        code="x",
+        reason="",
+        cost_usd=cost,
+        cost_basis="projected",
+        latency_ms=latency,
+        latency_basis="simulated",
+    )
 
 
-def _run(config: str, passes: list[int], attempts: int = 10, suite: str = "s",
-         **kw: Any) -> list[Result]:
+def _run(
+    config: str, passes: list[int], attempts: int = 10, suite: str = "s", **kw: Any
+) -> list[Result]:
     """Task t<i> passes its first passes[i] attempts and fails the rest."""
-    return [_result(f"t{i}", a, OUTCOME_PASS if a <= c else OUTCOME_FAIL, config=config,
-                    suite=suite, **kw)
-            for i, c in enumerate(passes) for a in range(1, attempts + 1)]
+    return [
+        _result(
+            f"t{i}", a, OUTCOME_PASS if a <= c else OUTCOME_FAIL, config=config, suite=suite, **kw
+        )
+        for i, c in enumerate(passes)
+        for a in range(1, attempts + 1)
+    ]
 
 
 def _baseline(passes: list[int], attempts: int = 10, suite: str = "s") -> dict[str, Any]:
@@ -68,13 +102,20 @@ def _baseline(passes: list[int], attempts: int = 10, suite: str = "s") -> dict[s
     return make_baseline(_run("base", passes, attempts, suite), "base", hashes)
 
 
-def _gate(base_passes: list[int], cand_passes: list[int], attempts: int = 10,
-          **options: Any) -> GateDecision:
-    return evaluate(_baseline(base_passes, attempts), _run("cand", cand_passes, attempts),
-                    "cand", HASHES, GateOptions(**options))
+def _gate(
+    base_passes: list[int], cand_passes: list[int], attempts: int = 10, **options: Any
+) -> GateDecision:
+    return evaluate(
+        _baseline(base_passes, attempts),
+        _run("cand", cand_passes, attempts),
+        "cand",
+        HASHES,
+        GateOptions(**options),
+    )
 
 
 # The rule --------------------------------------------------------------------------------
+
 
 def test_identical_runs_pass() -> None:
     decision = _gate([10, 5, 0, 7], [10, 5, 0, 7])
@@ -90,10 +131,10 @@ def test_identical_runs_pass() -> None:
     assert info["blocked"] is False and info["completion"] == 1.0
 
 
-@pytest.mark.parametrize(("tolerance", "blocked"), [(0.02, True), (0.0999, True),
-                                                    (0.1, False), (0.2, False)])
-def test_uniform_drop_blocks_exactly_beyond_the_tolerance(tolerance: float,
-                                                          blocked: bool) -> None:
+@pytest.mark.parametrize(
+    ("tolerance", "blocked"), [(0.02, True), (0.0999, True), (0.1, False), (0.2, False)]
+)
+def test_uniform_drop_blocks_exactly_beyond_the_tolerance(tolerance: float, blocked: bool) -> None:
     # Every task drops from 10/10 to 9/10: d = -0.1 on every task and SE = 0.
     decision = _gate([10] * 4, [9] * 4, tolerance=tolerance)
     assert decision.suites["s"]["blocked"] is blocked
@@ -121,7 +162,7 @@ def test_non_inferiority_blocks_unless_the_pessimistic_end_clears() -> None:
     same = _gate([10, 5, 0, 7], [10, 5, 0, 7], mode="non_inferiority")
     assert same.exit_code == EXIT_PASS  # lower end 0 > -0.02
     # d = -0.1 with no noise: a tolerance just above 0.1 clears, one just below blocks.
-    edge =_gate([10] * 4, [9] * 4, mode="non_inferiority", tolerance=0.1 + 1e-12)
+    edge = _gate([10] * 4, [9] * 4, mode="non_inferiority", tolerance=0.1 + 1e-12)
     assert edge.exit_code == EXIT_PASS
     worse = _gate([10] * 4, [9] * 4, mode="non_inferiority", tolerance=0.0999)
     assert worse.exit_code == EXIT_BLOCK
@@ -133,14 +174,23 @@ def test_an_improvement_never_blocks() -> None:
 
 
 @settings(max_examples=60, deadline=None)
-@given(st.integers(2, 10).flatmap(lambda n: st.tuples(
-    st.integers(1, 6).flatmap(lambda k: st.tuples(
-        st.just(k),
-        st.lists(st.integers(0, k), min_size=n, max_size=n),
-        st.lists(st.integers(0, k), min_size=n, max_size=n))),
-    st.sampled_from([0.0, 0.02, 0.05, 0.1]))))
+@given(
+    st.integers(2, 10).flatmap(
+        lambda n: st.tuples(
+            st.integers(1, 6).flatmap(
+                lambda k: st.tuples(
+                    st.just(k),
+                    st.lists(st.integers(0, k), min_size=n, max_size=n),
+                    st.lists(st.integers(0, k), min_size=n, max_size=n),
+                )
+            ),
+            st.sampled_from([0.0, 0.02, 0.05, 0.1]),
+        )
+    )
+)
 def test_block_iff_mean_plus_t_se_below_minus_tolerance(
-        case: tuple[tuple[int, list[int], list[int]], float]) -> None:
+    case: tuple[tuple[int, list[int], list[int]], float],
+) -> None:
     (k, base, cand), tolerance = case
     n = len(base)
     d = [(c - b) / k for b, c in zip(base, cand, strict=True)]
@@ -168,6 +218,7 @@ def test_one_blocked_suite_blocks_the_change() -> None:
 
 # Cost and latency ceilings -----------------------------------------------------------------
 
+
 def test_cost_per_attempt_ceiling() -> None:
     base = _baseline([10, 5, 0, 7])
     cand = _run("cand", [10, 5, 0, 7], cost=0.002)
@@ -184,23 +235,35 @@ def test_latency_p95_ceiling() -> None:
     over = evaluate(base, cand, "cand", HASHES, GateOptions(max_latency_p95_ms=200.0))
     assert over.exit_code == EXIT_BLOCK
     assert over.reasons == ["latency p95 250.0 ms is above the ceiling 200.0 ms"]
-    assert evaluate(base, cand, "cand", HASHES,
-                    GateOptions(max_latency_p95_ms=250.0)).exit_code == EXIT_PASS
+    assert (
+        evaluate(base, cand, "cand", HASHES, GateOptions(max_latency_p95_ms=250.0)).exit_code
+        == EXIT_PASS
+    )
 
 
 def test_ceilings_add_to_a_statistical_block() -> None:
-    decision = evaluate(_baseline([10] * 4), _run("cand", [0] * 4, cost=1.0, latency=9e3),
-                        "cand", HASHES,
-                        GateOptions(max_cost_per_attempt_usd=0.5, max_latency_p95_ms=10.0))
+    decision = evaluate(
+        _baseline([10] * 4),
+        _run("cand", [0] * 4, cost=1.0, latency=9e3),
+        "cand",
+        HASHES,
+        GateOptions(max_cost_per_attempt_usd=0.5, max_latency_p95_ms=10.0),
+    )
     assert decision.exit_code == EXIT_BLOCK and len(decision.reasons) == 3
 
 
 # Invalid input (exit 2) --------------------------------------------------------------------
 
-@pytest.mark.parametrize("change", [
-    {"schema_version": SCHEMA_VERSION + 1}, {"schema_version": None}, {"kind": "report"},
-    {"kind": None},
-])
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        {"schema_version": SCHEMA_VERSION + 1},
+        {"schema_version": None},
+        {"kind": "report"},
+        {"kind": None},
+    ],
+)
 def test_unknown_schema_or_kind(change: dict[str, Any]) -> None:
     baseline = {**_baseline([10, 5]), **change}
     with pytest.raises(GateInputError, match="unknown schema or kind"):
@@ -221,13 +284,18 @@ def test_a_baseline_missing_its_tasks_or_hashes(drop: str) -> None:
         evaluate(baseline, _run("cand", [10, 5]), "cand", HASHES)
 
 
-@pytest.mark.parametrize("rows", [
-    [{"task_id": "t0", "attempts": 10}, {"task_id": "t1", "passes": 1, "attempts": 10}],
-    [{"task_id": "t0", "passes": 11, "attempts": 10}, {"task_id": "t1", "passes": 1,
-                                                       "attempts": 10}],
-    [{"task_id": "t0", "passes": None, "attempts": 10}],
-    [["t0", 1, 10]],
-])
+@pytest.mark.parametrize(
+    "rows",
+    [
+        [{"task_id": "t0", "attempts": 10}, {"task_id": "t1", "passes": 1, "attempts": 10}],
+        [
+            {"task_id": "t0", "passes": 11, "attempts": 10},
+            {"task_id": "t1", "passes": 1, "attempts": 10},
+        ],
+        [{"task_id": "t0", "passes": None, "attempts": 10}],
+        [["t0", 1, 10]],
+    ],
+)
 def test_malformed_baseline_rows(rows: list[Any]) -> None:
     baseline = _baseline([10, 5])
     baseline["tasks"]["s"] = rows
@@ -271,8 +339,7 @@ def test_different_task_sets() -> None:
 
 def test_unequal_attempts_per_task() -> None:
     with pytest.raises(GateInputError, match=r"attempts per task differ \(\[5, 6\]\)"):
-        evaluate(_baseline([5, 2], attempts=5), _run("cand", [5, 2], attempts=6), "cand",
-                 HASHES)
+        evaluate(_baseline([5, 2], attempts=5), _run("cand", [5, 2], attempts=6), "cand", HASHES)
     ragged = [*_run("cand", [5, 2], attempts=5), _result("t0", 6, OUTCOME_PASS)]
     with pytest.raises(GateInputError, match="attempts per task differ"):
         evaluate(_baseline([5, 2], attempts=5), ragged, "cand", HASHES)
@@ -312,11 +379,17 @@ def test_gate_input_error_is_a_value_error() -> None:
 
 # Baseline and decision records -------------------------------------------------------------
 
+
 def test_make_baseline_records_counts_and_context() -> None:
     rows = _run("base", [10, 5], attempts=10) + _run("other", [1, 1])
     rows[3] = _result("t0", 4, OUTCOME_EXCLUDED, config="base")
-    manifest = {"run_name": "r", "config_hash": "h", "git_commit": None,
-                "package_version": "0.1.0", "ignored": 1}
+    manifest = {
+        "run_name": "r",
+        "config_hash": "h",
+        "git_commit": None,
+        "package_version": "0.1.0",
+        "ignored": 1,
+    }
     baseline = make_baseline(rows, "base", {"s": "a" * 64, "unused": "z"}, manifest)
     assert baseline["schema_version"] == SCHEMA_VERSION and baseline["kind"] == "baseline"
     assert baseline["config"] == "base"
@@ -324,10 +397,15 @@ def test_make_baseline_records_counts_and_context() -> None:
     assert baseline["completion"] == {"s": pytest.approx(19 / 20)}
     assert baseline["tasks"]["s"] == [
         {"task_id": "s/t0", "passes": 9, "attempts": 9},
-        {"task_id": "s/t1", "passes": 5, "attempts": 10}]
+        {"task_id": "s/t1", "passes": 5, "attempts": 10},
+    ]
     assert baseline["cost_latency"]["attempts"] == 19
-    assert baseline["run"] == {"run_name": "r", "config_hash": "h", "git_commit": None,
-                               "package_version": "0.1.0"}
+    assert baseline["run"] == {
+        "run_name": "r",
+        "config_hash": "h",
+        "git_commit": None,
+        "package_version": "0.1.0",
+    }
     assert make_baseline(rows, "base", {"s": "x"})["run"]["run_name"] is None
     with pytest.raises(GateInputError, match="no results for configuration 'nope'"):
         make_baseline(rows, "nope", HASHES)
@@ -356,19 +434,30 @@ def test_step_summary() -> None:
 
 # End to end on real offline runs -----------------------------------------------------------
 
+
 @pytest.fixture(scope="module")
 def runs(tmp_path_factory: pytest.TempPathFactory) -> Iterator[dict[str, Any]]:
     """The reliable baseline, a no-op candidate and a planted regression, run once."""
     root = tmp_path_factory.mktemp("gate-runs")
-    base_config = parse_config({
-        "schema_version": 1, "name": "gate-base", "suites": ["ops", "bfcl"], "attempts": 5,
-        "seed": 20261207, "fault_rate": 0.1, "concurrency": 8, "output_dir": str(root / "base"),
-        "agents": [{"name": "reliable", "provider": "fixture", "profile": "fixture-reliable"}],
-    }, env={})
+    base_config = parse_config(
+        {
+            "schema_version": 1,
+            "name": "gate-base",
+            "suites": ["ops", "bfcl"],
+            "attempts": 5,
+            "seed": 20261207,
+            "fault_rate": 0.1,
+            "concurrency": 8,
+            "output_dir": str(root / "base"),
+            "agents": [{"name": "reliable", "provider": "fixture", "profile": "fixture-reliable"}],
+        },
+        env={},
+    )
     manifest = run(base_config)
     hashes = {s: info["sha256"] for s, info in manifest["suites"].items()}
-    baseline = make_baseline(load_results(root / "base" / "results.jsonl"), "reliable", hashes,
-                             manifest)
+    baseline = make_baseline(
+        load_results(root / "base" / "results.jsonl"), "reliable", hashes, manifest
+    )
     (root / "baseline.json").write_text(json.dumps(baseline), encoding="utf-8")
     out: dict[str, Any] = {"root": root, "baseline": baseline, "hashes": hashes}
     for name in ("gate-noop", "gate-regressed"):
@@ -417,11 +506,28 @@ def test_a_changed_suite_is_invalid(runs: dict[str, Any]) -> None:
 
 def test_cli_exit_codes_for_malformed_baselines(runs: dict[str, Any], tmp_path: Path) -> None:
     run_dir = str(runs["root"] / "gate-noop")
-    for name, text in (("no-tasks.json", '{"schema_version": 1, "kind": "baseline"}'),
-                       ("list.json", "[1, 2]"), ("broken.json", "{")):
+    for name, text in (
+        ("no-tasks.json", '{"schema_version": 1, "kind": "baseline"}'),
+        ("list.json", "[1, 2]"),
+        ("broken.json", "{"),
+    ):
         path = tmp_path / name
         path.write_text(text, encoding="utf-8")
-        assert main(["gate", "--baseline", str(path), "--run-dir", run_dir,
-                     "--config", "candidate"]) == EXIT_INVALID
-    assert main(["gate", "--baseline", str(runs["root"] / "baseline.json"), "--run-dir",
-                 run_dir, "--config", "candidate"]) == EXIT_PASS
+        assert (
+            main(["gate", "--baseline", str(path), "--run-dir", run_dir, "--config", "candidate"])
+            == EXIT_INVALID
+        )
+    assert (
+        main(
+            [
+                "gate",
+                "--baseline",
+                str(runs["root"] / "baseline.json"),
+                "--run-dir",
+                run_dir,
+                "--config",
+                "candidate",
+            ]
+        )
+        == EXIT_PASS
+    )

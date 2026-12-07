@@ -77,8 +77,12 @@ def canonical(value: Any) -> str:
 
 
 def _obj(props: JSON, required: list[str]) -> JSON:
-    return {"type": "object", "properties": props, "required": required,
-            "additionalProperties": False}
+    return {
+        "type": "object",
+        "properties": props,
+        "required": required,
+        "additionalProperties": False,
+    }
 
 
 _STR = {"type": "string", "maxLength": 200}
@@ -86,35 +90,83 @@ _STR = {"type": "string", "maxLength": 200}
 OPS_TOOLS: dict[str, ToolSpec] = {
     spec.name: spec
     for spec in (
-        ToolSpec("search_products", "Search the parts catalog by words in the product name. "
-                 "Optionally filter by category. Returns SKU, name, category, price and stock.",
-                 _obj({"query": _STR, "category": _STR}, ["query"])),
-        ToolSpec("get_product", "Get one product by SKU, for example AP-1001.",
-                 _obj({"sku": _STR}, ["sku"])),
-        ToolSpec("find_customer", "Find a customer by full name. Returns the customer ID.",
-                 _obj({"name": _STR}, ["name"])),
-        ToolSpec("get_customer", "Get a customer's profile by customer ID, for example C-201.",
-                 _obj({"customer_id": _STR}, ["customer_id"])),
-        ToolSpec("list_orders", "List the order IDs and statuses for a customer ID.",
-                 _obj({"customer_id": _STR}, ["customer_id"])),
-        ToolSpec("get_order", "Get one order by order ID, for example O-1001.",
-                 _obj({"order_id": _STR}, ["order_id"])),
-        ToolSpec("browse", "Open a page of the team handbook website by path, for example /. "
-                 "Returns the title, text and links.", _obj({"path": _STR}, ["path"])),
-        ToolSpec("calculator", "Evaluate an arithmetic expression such as 3*24.99+96.4.",
-                 _obj({"expression": _STR}, ["expression"])),
-        ToolSpec("cancel_order", "Cancel an order that is processing or backordered.",
-                 _obj({"order_id": _STR, "reason": _STR}, ["order_id", "reason"])),
-        ToolSpec("request_return", "Open a return for a delivered order line.",
-                 _obj({"order_id": _STR, "sku": _STR,
-                       "quantity": {"type": "integer", "minimum": 1, "maximum": 100}},
-                      ["order_id", "sku", "quantity"])),
-        ToolSpec(SUBMIT_TOOL, "Submit the final answer to the user and end the task.",
-                 _obj({"answer": {"type": "string", "maxLength": 2000}}, ["answer"])),
+        ToolSpec(
+            "search_products",
+            "Search the parts catalog by words in the product name. "
+            "Optionally filter by category. Returns SKU, name, category, price and stock.",
+            _obj({"query": _STR, "category": _STR}, ["query"]),
+        ),
+        ToolSpec(
+            "get_product",
+            "Get one product by SKU, for example AP-1001.",
+            _obj({"sku": _STR}, ["sku"]),
+        ),
+        ToolSpec(
+            "find_customer",
+            "Find a customer by full name. Returns the customer ID.",
+            _obj({"name": _STR}, ["name"]),
+        ),
+        ToolSpec(
+            "get_customer",
+            "Get a customer's profile by customer ID, for example C-201.",
+            _obj({"customer_id": _STR}, ["customer_id"]),
+        ),
+        ToolSpec(
+            "list_orders",
+            "List the order IDs and statuses for a customer ID.",
+            _obj({"customer_id": _STR}, ["customer_id"]),
+        ),
+        ToolSpec(
+            "get_order",
+            "Get one order by order ID, for example O-1001.",
+            _obj({"order_id": _STR}, ["order_id"]),
+        ),
+        ToolSpec(
+            "browse",
+            "Open a page of the team handbook website by path, for example /. "
+            "Returns the title, text and links.",
+            _obj({"path": _STR}, ["path"]),
+        ),
+        ToolSpec(
+            "calculator",
+            "Evaluate an arithmetic expression such as 3*24.99+96.4.",
+            _obj({"expression": _STR}, ["expression"]),
+        ),
+        ToolSpec(
+            "cancel_order",
+            "Cancel an order that is processing or backordered.",
+            _obj({"order_id": _STR, "reason": _STR}, ["order_id", "reason"]),
+        ),
+        ToolSpec(
+            "request_return",
+            "Open a return for a delivered order line.",
+            _obj(
+                {
+                    "order_id": _STR,
+                    "sku": _STR,
+                    "quantity": {"type": "integer", "minimum": 1, "maximum": 100},
+                },
+                ["order_id", "sku", "quantity"],
+            ),
+        ),
+        ToolSpec(
+            SUBMIT_TOOL,
+            "Submit the final answer to the user and end the task.",
+            _obj({"answer": {"type": "string", "maxLength": 2000}}, ["answer"]),
+        ),
     )
 }
-READ_TOOLS = frozenset({"search_products", "get_product", "find_customer", "get_customer",
-                        "list_orders", "get_order", "browse"})
+READ_TOOLS = frozenset(
+    {
+        "search_products",
+        "get_product",
+        "find_customer",
+        "get_customer",
+        "list_orders",
+        "get_order",
+        "browse",
+    }
+)
 WRITE_TOOLS = frozenset({"cancel_order", "request_return"})
 BFCL_STUB_RESULT = {"status": "ok", "note": "Call recorded. This benchmark grades the call."}
 
@@ -172,12 +224,16 @@ class Toolbox:
         if name not in self.tools:
             return ToolOutcome({"error": f"Unknown tool: {name[:64]}"}, True, ERROR_UNKNOWN_TOOL)
         if not isinstance(args, dict):
-            return ToolOutcome({"error": "Arguments must be a JSON object."}, True,
-                               ERROR_INVALID_ARGUMENTS)
+            return ToolOutcome(
+                {"error": "Arguments must be a JSON object."}, True, ERROR_INVALID_ARGUMENTS
+            )
         problems = validate(args, self._compiled[name])
         if problems:
-            return ToolOutcome({"error": "Invalid arguments", "details": problems[:5]}, True,
-                               ERROR_INVALID_ARGUMENTS)
+            return ToolOutcome(
+                {"error": "Invalid arguments", "details": problems[:5]},
+                True,
+                ERROR_INVALID_ARGUMENTS,
+            )
         if self._faults(name, args):
             return ToolOutcome({"error": TRANSIENT_MESSAGE}, True, ERROR_TRANSIENT)
         if self.executor == "bfcl":
@@ -225,8 +281,11 @@ class Toolbox:
         cid = _norm_id(args["customer_id"])
         if cid not in self.world.customers:
             return ToolOutcome({"error": "No customer with that ID."}, True, ERROR_NOT_FOUND)
-        rows = [{"order_id": o["order_id"], "status": self._status(o["order_id"])}
-                for o in self.world.orders.values() if o["customer_id"] == cid]
+        rows = [
+            {"order_id": o["order_id"], "status": self._status(o["order_id"])}
+            for o in self.world.orders.values()
+            if o["customer_id"] == cid
+        ]
         return ToolOutcome({"orders": rows})
 
     def _status(self, order_id: str) -> str:
@@ -252,8 +311,9 @@ class Toolbox:
         page = self.world.pages.get(path)
         if page is None:
             return ToolOutcome({"error": "Page not found."}, True, ERROR_NOT_FOUND)
-        return ToolOutcome({"path": path, "title": page["title"], "text": page["text"],
-                            "links": page["links"]})
+        return ToolOutcome(
+            {"path": path, "title": page["title"], "text": page["text"], "links": page["links"]}
+        )
 
     def _calculator(self, args: JSON) -> ToolOutcome:
         try:
@@ -268,8 +328,9 @@ class Toolbox:
             return ToolOutcome({"error": "No order with that ID."}, True, ERROR_NOT_FOUND)
         status = self._status(oid)
         if status not in {"processing", "backordered"}:
-            return ToolOutcome({"error": f"Order is {status} and cannot be cancelled."}, True,
-                               ERROR_NOT_ALLOWED)
+            return ToolOutcome(
+                {"error": f"Order is {status} and cannot be cancelled."}, True, ERROR_NOT_ALLOWED
+            )
         self.changes.append({"op": "cancel_order", "order_id": oid})
         return ToolOutcome({"order_id": oid, "status": "cancelled"})
 
@@ -279,14 +340,15 @@ class Toolbox:
         if o is None:
             return ToolOutcome({"error": "No order with that ID."}, True, ERROR_NOT_FOUND)
         if self._status(oid) != "delivered":
-            return ToolOutcome({"error": "Only delivered orders can be returned."}, True,
-                               ERROR_NOT_ALLOWED)
+            return ToolOutcome(
+                {"error": "Only delivered orders can be returned."}, True, ERROR_NOT_ALLOWED
+            )
         line = next((i for i in o["items"] if i["sku"] == sku), None)
         if line is None or args["quantity"] > line["quantity"]:
-            return ToolOutcome({"error": "That item and quantity are not on the order."}, True,
-                               ERROR_NOT_ALLOWED)
-        change = {"op": "request_return", "order_id": oid, "sku": sku,
-                  "quantity": args["quantity"]}
+            return ToolOutcome(
+                {"error": "That item and quantity are not on the order."}, True, ERROR_NOT_ALLOWED
+            )
+        change = {"op": "request_return", "order_id": oid, "sku": sku, "quantity": args["quantity"]}
         self.changes.append(change)
         return ToolOutcome({"return_id": f"R-{oid[2:]}-{sku[3:]}", **change})
 

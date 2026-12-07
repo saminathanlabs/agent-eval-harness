@@ -48,8 +48,9 @@ TAU_FAILURE_TYPES: dict[str, str] = {
     "no_write_taken": "Made none of the required writes.",
     "missing_write": "Made some required writes but not all.",
     "missing_required_output": "Writes were right, but a required fact was not told to the user.",
-    "state_mismatch_other":
-        "Final state differs for another reason (for example a duplicate write).",
+    "state_mismatch_other": (
+        "Final state differs for another reason (for example a duplicate write)."
+    ),
 }
 _WRONG_STATE_CODES = frozenset({"wrong_state", "unexpected_write"})
 
@@ -70,8 +71,11 @@ def _unretried_fault(trace: Trace) -> str | None:
         if call is None:
             continue
         key = (call["name"], canonical(call["arguments"]))
-        later = [c for c in calls[calls.index(call) + 1:]
-                 if (c["name"], canonical(c["arguments"])) == key]
+        later = [
+            c
+            for c in calls[calls.index(call) + 1 :]
+            if (c["name"], canonical(c["arguments"])) == key
+        ]
         if not later:
             return f"{call['name']} returned a transient error and was not retried"
     return None

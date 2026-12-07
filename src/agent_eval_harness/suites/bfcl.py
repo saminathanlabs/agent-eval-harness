@@ -27,8 +27,9 @@ SUBSET_SIZE = 40
 
 def sanitize_name(name: str) -> str:
     if "-" in name:
-        raise ValueError(f"BFCL name {name!r} already contains '-', "
-                         "so the mapping would not be reversible")
+        raise ValueError(
+            f"BFCL name {name!r} already contains '-', so the mapping would not be reversible"
+        )
     return name.replace(".", "-")
 
 
@@ -48,8 +49,14 @@ def select_subset(questions: list[JSON], answers: list[JSON]) -> list[JSON]:
     out = []
     for item_id in subset_ids():
         q, a = by_q[item_id], by_a[item_id]
-        out.append({"id": item_id, "question": q["question"], "function": q["function"],
-                    "ground_truth": a["ground_truth"]})
+        out.append(
+            {
+                "id": item_id,
+                "question": q["question"],
+                "function": q["function"],
+                "ground_truth": a["ground_truth"],
+            }
+        )
     return out
 
 
@@ -88,7 +95,7 @@ def build_bfcl_tasks(subset: list[JSON]) -> list[Task]:
         if len(item["function"]) != 1 or len(item["ground_truth"]) != 1:
             raise ValueError(f"{item['id']}: expected exactly one function and one answer")
         fn = item["function"][0]
-        (gt_name, gt_args), = item["ground_truth"][0].items()
+        ((gt_name, gt_args),) = item["ground_truth"][0].items()
         if gt_name != fn["name"]:
             raise ValueError(f"{item['id']}: answer names a different function")
         compile_schema(fn["parameters"], dialect="bfcl")
@@ -104,10 +111,17 @@ def build_bfcl_tasks(subset: list[JSON]) -> list[Task]:
                 category="function_calling",
                 prompt=prompt,
                 tools=(ToolSpec(name, str(fn.get("description", "")), params),),
-                check={"type": "bfcl", "function": name, "original_name": fn["name"],
-                       "ground_truth": gt_args, "required": required},
-                solution={"steps": [{"tool": name, "args": gold_arguments(gt_args, required)}],
-                          "answer": "Done."},
+                check={
+                    "type": "bfcl",
+                    "function": name,
+                    "original_name": fn["name"],
+                    "ground_truth": gt_args,
+                    "required": required,
+                },
+                solution={
+                    "steps": [{"tool": name, "args": gold_arguments(gt_args, required)}],
+                    "answer": "Done.",
+                },
                 max_steps=4,
                 source=SOURCE,
             )

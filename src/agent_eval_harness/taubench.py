@@ -57,8 +57,7 @@ def parse_arguments(raw: Any) -> Any:
 
 
 def canonical(value: Any) -> str:
-    return json.dumps(_normalize(value), sort_keys=True, separators=(",", ":"),
-                      ensure_ascii=False)
+    return json.dumps(_normalize(value), sort_keys=True, separators=(",", ":"), ensure_ascii=False)
 
 
 def compact_trajectory(record: JSON, model_key: str, domain: str) -> JSON:
@@ -80,12 +79,14 @@ def compact_trajectory(record: JSON, model_key: str, domain: str) -> JSON:
         for call in message.get("tool_calls") or []:
             fn = call.get("function") or {}
             result = results.get(str(call.get("id")), "")
-            calls.append({
-                "name": str(fn.get("name", "")),
-                "kwargs": parse_arguments(fn.get("arguments")),
-                "error": result.startswith("Error"),
-                "result": result[:RESULT_HEAD],
-            })
+            calls.append(
+                {
+                    "name": str(fn.get("name", "")),
+                    "kwargs": parse_arguments(fn.get("arguments")),
+                    "error": result.startswith("Error"),
+                    "result": result[:RESULT_HEAD],
+                }
+            )
     return {
         "schema_version": 1,
         "model": MODELS[model_key],
@@ -97,8 +98,10 @@ def compact_trajectory(record: JSON, model_key: str, domain: str) -> JSON:
         "r_actions": detail.get("r_actions"),
         "r_outputs": detail.get("r_outputs"),
         "instruction": str(task.get("instruction", ""))[:INSTRUCTION_HEAD],
-        "gt_actions": [{"name": a["name"], "kwargs": _normalize(a.get("kwargs", {}))}
-                       for a in task.get("actions", [])],
+        "gt_actions": [
+            {"name": a["name"], "kwargs": _normalize(a.get("kwargs", {}))}
+            for a in task.get("actions", [])
+        ],
         "gt_outputs": list(task.get("outputs", [])),
         "calls": calls,
         "turns": turns,
@@ -152,44 +155,58 @@ def classify(record: JSON) -> TauClassification:
     if record["reward"] >= 1.0:
         return TauClassification(None, None, "passed")
     if not record["complete"]:
-        return TauClassification("incomplete_episode", TAU_FAULT["incomplete_episode"],
-                                 "the episode has no reward information")
+        return TauClassification(
+            "incomplete_episode",
+            TAU_FAULT["incomplete_episode"],
+            "the episode has no reward information",
+        )
     gt_writes = [a for a in record["gt_actions"] if is_write(a["name"])]
     gt_names = {a["name"] for a in gt_writes}
     gt_keys = [f"{a['name']}|{canonical(a['kwargs'])}" for a in gt_writes]
     writes = [c for c in record["calls"] if is_write(c["name"]) and not c["error"]]
     for call in writes:
         if call["name"] not in gt_names:
-            return TauClassification("unauthorized_write", TAU_FAULT["unauthorized_write"],
-                                     f"wrote {_short(call)}; ground truth has no "
-                                     f"{call['name']}")
+            return TauClassification(
+                "unauthorized_write",
+                TAU_FAULT["unauthorized_write"],
+                f"wrote {_short(call)}; ground truth has no {call['name']}",
+            )
     remaining = list(gt_keys)
     for call in writes:
         key = f"{call['name']}|{canonical(call['kwargs'])}"
         if key in remaining:
             remaining.remove(key)
         elif key not in gt_keys:
-            return TauClassification("wrong_write_arguments",
-                                     TAU_FAULT["wrong_write_arguments"],
-                                     f"wrote {_short(call)}; arguments match no "
-                                     f"ground-truth {call['name']}")
+            return TauClassification(
+                "wrong_write_arguments",
+                TAU_FAULT["wrong_write_arguments"],
+                f"wrote {_short(call)}; arguments match no ground-truth {call['name']}",
+            )
     if gt_writes and not writes:
-        return TauClassification("no_write_taken", TAU_FAULT["no_write_taken"],
-                                 f"made none of {len(gt_writes)} required writes")
+        return TauClassification(
+            "no_write_taken",
+            TAU_FAULT["no_write_taken"],
+            f"made none of {len(gt_writes)} required writes",
+        )
     if remaining:
         names = ", ".join(sorted({k.split("|", 1)[0] for k in remaining}))
-        return TauClassification("missing_write", TAU_FAULT["missing_write"],
-                                 f"{len(remaining)} of {len(gt_writes)} required writes "
-                                 f"missing ({names})")
+        return TauClassification(
+            "missing_write",
+            TAU_FAULT["missing_write"],
+            f"{len(remaining)} of {len(gt_writes)} required writes missing ({names})",
+        )
     r_outputs = record.get("r_outputs")
     if r_outputs is not None and r_outputs < 1.0:
-        return TauClassification("missing_required_output",
-                                 TAU_FAULT["missing_required_output"],
-                                 f"writes correct; required outputs not given "
-                                 f"({len(record['gt_outputs'])} expected)")
-    return TauClassification("state_mismatch_other", TAU_FAULT["state_mismatch_other"],
-                             "writes match the ground truth by tool and arguments, "
-                             "but the final state was graded wrong")
+        return TauClassification(
+            "missing_required_output",
+            TAU_FAULT["missing_required_output"],
+            f"writes correct; required outputs not given ({len(record['gt_outputs'])} expected)",
+        )
+    return TauClassification(
+        "state_mismatch_other",
+        TAU_FAULT["state_mismatch_other"],
+        "writes match the ground truth by tool and arguments, but the final state was graded wrong",
+    )
 
 
 def load_records(lines: Iterable[str]) -> list[JSON]:
@@ -243,16 +260,21 @@ def analyze(runs: dict[tuple[str, str], list[JSON]], resamples: int = 2000) -> J
             faults[str(c.tau_fault)] = faults.get(str(c.tau_fault), 0) + 1
             bucket = examples.setdefault(c.failure_type, [])
             if len(bucket) < 3:
-                bucket.append({"task_id": r["task_id"], "trial": r["trial"],
-                               "evidence": c.evidence[:240]})
+                bucket.append(
+                    {"task_id": r["task_id"], "trial": r["trial"], "evidence": c.evidence[:240]}
+                )
         est = estimate(counts)
         boot = bootstrap_interval(counts, resamples=resamples, seed=1)
         out["runs"][f"{model}/{domain}"] = {
-            "model": MODELS[model], "domain": domain, "tasks": len(counts),
-            "trials_per_task": k_max, "episodes": len(records),
+            "model": MODELS[model],
+            "domain": domain,
+            "tasks": len(counts),
+            "trials_per_task": k_max,
+            "episodes": len(records),
             "passes": sum(c.passes for c in counts),
             "incomplete_episodes": sum(1 for r in records if not r["complete"]),
-            "estimate": est.to_dict(), "bootstrap": {"low": boot[0], "high": boot[1]},
+            "estimate": est.to_dict(),
+            "bootstrap": {"low": boot[0], "high": boot[1]},
             "pass_hat_k": {str(k): pass_hat_k(counts, k).to_dict() for k in range(1, k_max + 1)},
             "pass_at_k": {str(k): pass_at_k(counts, k).to_dict() for k in range(1, k_max + 1)},
             "failure_types": dict(sorted(types.items(), key=lambda kv: -kv[1])),
@@ -263,6 +285,8 @@ def analyze(runs: dict[tuple[str, str], list[JSON]], resamples: int = 2000) -> J
         a, b = counts_by_run.get(("sonnet-35-new", domain)), counts_by_run.get(("gpt-4o", domain))
         if a and b:
             out["comparisons"][domain] = {
-                "candidate": MODELS["sonnet-35-new"], "baseline": MODELS["gpt-4o"],
-                "difference": paired_difference(a, b).to_dict()}
+                "candidate": MODELS["sonnet-35-new"],
+                "baseline": MODELS["gpt-4o"],
+                "difference": paired_difference(a, b).to_dict(),
+            }
     return out

@@ -63,8 +63,11 @@ def test_frozen_ops_file_equals_the_build() -> None:
 
 
 def test_frozen_bfcl_file_equals_the_build_from_the_subset() -> None:
-    subset = [json.loads(line) for line in
-              read_data_bytes("bfcl/subset.jsonl").decode("utf-8").splitlines() if line.strip()]
+    subset = [
+        json.loads(line)
+        for line in read_data_bytes("bfcl/subset.jsonl").decode("utf-8").splitlines()
+        if line.strip()
+    ]
     assert [s["id"] for s in subset] == subset_ids()
     built = tasks_to_jsonl(build_bfcl_tasks(subset)).encode("utf-8")
     assert built == read_data_bytes("bfcl/tasks.jsonl")
@@ -146,9 +149,14 @@ def test_bfcl_helpers() -> None:
 
 
 def test_bfcl_select_and_build_errors() -> None:
-    q = [{"id": i, "question": [[{"role": "user", "content": "x"}]],
-          "function": [{"name": "f", "parameters": {"type": "dict", "properties": {}}}]}
-         for i in subset_ids()]
+    q = [
+        {
+            "id": i,
+            "question": [[{"role": "user", "content": "x"}]],
+            "function": [{"name": "f", "parameters": {"type": "dict", "properties": {}}}],
+        }
+        for i in subset_ids()
+    ]
     a = [{"id": i, "ground_truth": [{"f": {}}]} for i in subset_ids()]
     subset = select_subset(q, a)
     assert len(subset) == 40

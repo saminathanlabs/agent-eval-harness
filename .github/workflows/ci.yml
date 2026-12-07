@@ -67,8 +67,9 @@ jobs:
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: ruff check --output-format=github .
 
-      # `ruff format --check src` is left out on purpose: src/ is not ruff-formatted yet.
-      # Add it (or run `make format-check`) once the code has been formatted.
+      - name: Ruff format check
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: ruff format --check .
 
       - name: Mypy (strict, settings from pyproject.toml)
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}

@@ -123,8 +123,16 @@ class Task:
     @classmethod
     def from_dict(cls, data: JSON) -> Task:
         allowed = {
-            "schema_version", "id", "suite", "category", "prompt", "tools",
-            "check", "solution", "max_steps", "source",
+            "schema_version",
+            "id",
+            "suite",
+            "category",
+            "prompt",
+            "tools",
+            "check",
+            "solution",
+            "max_steps",
+            "source",
         }
         _check_keys(data, allowed, {"id", "suite", "category", "prompt", "check"}, "task")
         _check_schema_version(data, "task")
@@ -167,8 +175,11 @@ class Usage:
     @classmethod
     def from_dict(cls, data: JSON) -> Usage:
         allowed = {
-            "input_tokens", "output_tokens", "cache_read_tokens",
-            "cache_write_tokens", "model_calls",
+            "input_tokens",
+            "output_tokens",
+            "cache_read_tokens",
+            "cache_write_tokens",
+            "model_calls",
         }
         _check_keys(data, allowed, set(), "usage")
         return cls(**{k: int(v) for k, v in data.items()})
@@ -229,9 +240,25 @@ class Trace:
     @classmethod
     def from_dict(cls, data: JSON) -> Trace:
         allowed = {
-            "schema_version", "suite", "task_id", "config", "attempt", "seed", "agent_kind",
-            "status", "events", "final_answer", "error", "usage", "cost_usd", "cost_basis",
-            "latency_ms", "latency_basis", "changes", "steps", "meta",
+            "schema_version",
+            "suite",
+            "task_id",
+            "config",
+            "attempt",
+            "seed",
+            "agent_kind",
+            "status",
+            "events",
+            "final_answer",
+            "error",
+            "usage",
+            "cost_usd",
+            "cost_basis",
+            "latency_ms",
+            "latency_basis",
+            "changes",
+            "steps",
+            "meta",
         }
         required = {"suite", "task_id", "config", "attempt", "seed", "agent_kind", "status"}
         _check_keys(data, allowed, required, "trace")
@@ -309,10 +336,23 @@ class Result:
     @classmethod
     def from_dict(cls, data: JSON) -> Result:
         fields = set(cls.__dataclass_fields__)
-        _check_keys(data, fields | {"schema_version"}, fields - {
-            "failure_type", "failure_evidence", "cost_usd", "cost_basis", "latency_ms",
-            "latency_basis", "input_tokens", "output_tokens", "steps",
-        }, "result")
+        _check_keys(
+            data,
+            fields | {"schema_version"},
+            fields
+            - {
+                "failure_type",
+                "failure_evidence",
+                "cost_usd",
+                "cost_basis",
+                "latency_ms",
+                "latency_basis",
+                "input_tokens",
+                "output_tokens",
+                "steps",
+            },
+            "result",
+        )
         _check_schema_version(data, "result")
         values = {k: v for k, v in data.items() if k != "schema_version"}
         return cls(**values)

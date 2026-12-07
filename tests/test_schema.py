@@ -11,16 +11,25 @@ from hypothesis import strategies as st
 from agent_eval_harness.schema import SchemaError, compile_schema, validate
 from agent_eval_harness.suites import load_suite
 
-OBJ = {"type": "object", "properties": {
-    "name": {"type": "string", "minLength": 1, "maxLength": 5, "description": "who"},
-    "n": {"type": "integer", "minimum": 1, "maximum": 10},
-    "x": {"type": "number"},
-    "flag": {"type": "boolean"},
-    "tags": {"type": "array", "items": {"type": "string", "enum": ["a", "b"]},
-             "minItems": 1, "maxItems": 2},
-    "inner": {"type": "object", "properties": {"k": {"type": "null"}}},
-    "either": {"type": ["string", "integer"]},
-}, "required": ["name"], "additionalProperties": False}
+OBJ = {
+    "type": "object",
+    "properties": {
+        "name": {"type": "string", "minLength": 1, "maxLength": 5, "description": "who"},
+        "n": {"type": "integer", "minimum": 1, "maximum": 10},
+        "x": {"type": "number"},
+        "flag": {"type": "boolean"},
+        "tags": {
+            "type": "array",
+            "items": {"type": "string", "enum": ["a", "b"]},
+            "minItems": 1,
+            "maxItems": 2,
+        },
+        "inner": {"type": "object", "properties": {"k": {"type": "null"}}},
+        "either": {"type": ["string", "integer"]},
+    },
+    "required": ["name"],
+    "additionalProperties": False,
+}
 
 
 def _errors(value: Any, schema: Any = OBJ) -> list[str]:
@@ -28,34 +37,44 @@ def _errors(value: Any, schema: Any = OBJ) -> list[str]:
 
 
 def test_valid_value() -> None:
-    value = {"name": "ab", "n": 3, "x": 1.5, "flag": False, "tags": ["a"],
-             "inner": {"k": None}, "either": 4}
+    value = {
+        "name": "ab",
+        "n": 3,
+        "x": 1.5,
+        "flag": False,
+        "tags": ["a"],
+        "inner": {"k": None},
+        "either": 4,
+    }
     assert _errors(value) == []
     assert _errors({"name": "ab", "either": "s"}) == []
 
 
-@pytest.mark.parametrize(("value", "fragment"), [
-    ([], "expected object, got list"),
-    ({}, "missing required property 'name'"),
-    ({"name": "ab", "zzz": 1}, "unexpected property 'zzz'"),
-    ({"name": ""}, "shorter than 1"),
-    ({"name": "abcdef"}, "longer than 5"),
-    ({"name": "a", "n": 0}, "below minimum 1"),
-    ({"name": "a", "n": 11}, "above maximum 10"),
-    ({"name": "a", "n": 2.5}, "$.n: expected integer, got float"),
-    ({"name": "a", "n": True}, "$.n: expected integer, got bool"),
-    ({"name": "a", "x": True}, "$.x: expected number, got bool"),
-    ({"name": "a", "x": float("nan")}, "$.x: expected number"),
-    ({"name": "a", "x": float("inf")}, "$.x: expected number"),
-    ({"name": "a", "x": "1"}, "$.x: expected number, got str"),
-    ({"name": "a", "flag": 1}, "$.flag: expected boolean"),
-    ({"name": "a", "tags": []}, "fewer than 1 items"),
-    ({"name": "a", "tags": ["a", "b", "a"]}, "more than 2 items"),
-    ({"name": "a", "tags": ["c"]}, "$.tags[0]: value is not one of the allowed values"),
-    ({"name": "a", "tags": [1]}, "$.tags[0]: expected string"),
-    ({"name": "a", "inner": {"k": 0}}, "$.inner.k: expected null"),
-    ({"name": "a", "either": 1.5}, "expected string/integer, got float"),
-])
+@pytest.mark.parametrize(
+    ("value", "fragment"),
+    [
+        ([], "expected object, got list"),
+        ({}, "missing required property 'name'"),
+        ({"name": "ab", "zzz": 1}, "unexpected property 'zzz'"),
+        ({"name": ""}, "shorter than 1"),
+        ({"name": "abcdef"}, "longer than 5"),
+        ({"name": "a", "n": 0}, "below minimum 1"),
+        ({"name": "a", "n": 11}, "above maximum 10"),
+        ({"name": "a", "n": 2.5}, "$.n: expected integer, got float"),
+        ({"name": "a", "n": True}, "$.n: expected integer, got bool"),
+        ({"name": "a", "x": True}, "$.x: expected number, got bool"),
+        ({"name": "a", "x": float("nan")}, "$.x: expected number"),
+        ({"name": "a", "x": float("inf")}, "$.x: expected number"),
+        ({"name": "a", "x": "1"}, "$.x: expected number, got str"),
+        ({"name": "a", "flag": 1}, "$.flag: expected boolean"),
+        ({"name": "a", "tags": []}, "fewer than 1 items"),
+        ({"name": "a", "tags": ["a", "b", "a"]}, "more than 2 items"),
+        ({"name": "a", "tags": ["c"]}, "$.tags[0]: value is not one of the allowed values"),
+        ({"name": "a", "tags": [1]}, "$.tags[0]: expected string"),
+        ({"name": "a", "inner": {"k": 0}}, "$.inner.k: expected null"),
+        ({"name": "a", "either": 1.5}, "expected string/integer, got float"),
+    ],
+)
 def test_invalid_values(value: Any, fragment: str) -> None:
     errors = _errors(value)
     assert errors and any(fragment in e for e in errors), errors
@@ -78,26 +97,29 @@ def test_untyped_schema_accepts_anything_but_checks_keywords() -> None:
     assert _errors("q", {"enum": ["a"]}) == ["$: value is not one of the allowed values"]
 
 
-@pytest.mark.parametrize(("schema", "fragment"), [
-    ([], "schema must be an object"),
-    ({"type": "object", "pattern": "x"}, "unsupported keywords ['pattern']"),
-    ({"type": "object", "oneOf": []}, "unsupported keywords"),
-    ({"type": "blob"}, "unsupported type 'blob'"),
-    ({"type": 3}, "type must be a string"),
-    ({"type": "dict"}, "unsupported type 'dict'"),
-    ({"type": "object", "properties": []}, "properties: must be an object"),
-    ({"type": "object", "properties": {"a": {"type": "x"}}}, "$.a: unsupported type"),
-    ({"type": "object", "required": "a"}, "required: must be a list of strings"),
-    ({"type": "object", "required": [1]}, "required: must be a list of strings"),
-    ({"type": "array", "items": {"format": "x"}}, "$[]: unsupported keywords"),
-    ({"enum": "a"}, "enum: must be a list"),
-    ({"type": "object", "additionalProperties": {"type": "string"}}, "only true or false"),
-    ({"minimum": "1"}, "minimum: must be a number"),
-    ({"maximum": True}, "maximum: must be a number"),
-    ({"maxLength": -1}, "maxLength: must be a non-negative integer"),
-    ({"minItems": 1.5}, "minItems: must be a non-negative integer"),
-    ({"type": "object", "optional": True}, "unsupported keywords ['optional']"),
-])
+@pytest.mark.parametrize(
+    ("schema", "fragment"),
+    [
+        ([], "schema must be an object"),
+        ({"type": "object", "pattern": "x"}, "unsupported keywords ['pattern']"),
+        ({"type": "object", "oneOf": []}, "unsupported keywords"),
+        ({"type": "blob"}, "unsupported type 'blob'"),
+        ({"type": 3}, "type must be a string"),
+        ({"type": "dict"}, "unsupported type 'dict'"),
+        ({"type": "object", "properties": []}, "properties: must be an object"),
+        ({"type": "object", "properties": {"a": {"type": "x"}}}, "$.a: unsupported type"),
+        ({"type": "object", "required": "a"}, "required: must be a list of strings"),
+        ({"type": "object", "required": [1]}, "required: must be a list of strings"),
+        ({"type": "array", "items": {"format": "x"}}, "$[]: unsupported keywords"),
+        ({"enum": "a"}, "enum: must be a list"),
+        ({"type": "object", "additionalProperties": {"type": "string"}}, "only true or false"),
+        ({"minimum": "1"}, "minimum: must be a number"),
+        ({"maximum": True}, "maximum: must be a number"),
+        ({"maxLength": -1}, "maxLength: must be a non-negative integer"),
+        ({"minItems": 1.5}, "minItems: must be a non-negative integer"),
+        ({"type": "object", "optional": True}, "unsupported keywords ['optional']"),
+    ],
+)
 def test_bad_schemas_are_refused(schema: Any, fragment: str) -> None:
     with pytest.raises(SchemaError) as info:
         compile_schema(schema)
@@ -110,18 +132,23 @@ def test_unknown_dialect() -> None:
 
 
 def test_compile_drops_annotations_only() -> None:
-    compiled = compile_schema({"type": "string", "description": "d", "title": "t",
-                               "default": "x", "maxLength": 3})
+    compiled = compile_schema(
+        {"type": "string", "description": "d", "title": "t", "default": "x", "maxLength": 3}
+    )
     assert compiled == {"type": "string", "maxLength": 3}
 
 
 def test_bfcl_dialect() -> None:
-    schema = {"type": "dict", "properties": {
-        "f": {"type": "float", "optional": True},
-        "t": {"type": "tuple", "items": {"type": "integer"}},
-        "a": {"type": "any"},
-        "m": {"type": ["float", "any"]},
-    }, "required": ["f"]}
+    schema = {
+        "type": "dict",
+        "properties": {
+            "f": {"type": "float", "optional": True},
+            "t": {"type": "tuple", "items": {"type": "integer"}},
+            "a": {"type": "any"},
+            "m": {"type": ["float", "any"]},
+        },
+        "required": ["f"],
+    }
     compiled = compile_schema(schema, dialect="bfcl")
     assert compiled["type"] == "object"
     assert compiled["properties"]["f"] == {"type": "number"}
@@ -162,9 +189,11 @@ def test_every_bfcl_gold_argument_set_is_valid() -> None:
 
 json_values = st.recursive(
     st.none() | st.booleans() | st.integers() | st.floats(allow_nan=True) | st.text(max_size=8),
-    lambda inner: st.lists(inner, max_size=3) | st.dictionaries(st.text(max_size=4), inner,
-                                                                 max_size=3),
-    max_leaves=10)
+    lambda inner: (
+        st.lists(inner, max_size=3) | st.dictionaries(st.text(max_size=4), inner, max_size=3)
+    ),
+    max_leaves=10,
+)
 
 
 @given(json_values)

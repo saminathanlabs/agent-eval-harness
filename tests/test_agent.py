@@ -40,14 +40,21 @@ def _task(task_id: str = "ops-cat-001") -> Task:
 
 
 def _tools(task: Task, fault_rate: float = 0.0, seed: int = 1) -> Toolbox:
-    return Toolbox(tools={t.name: t for t in task.tools}, seed=seed, fault_rate=fault_rate,
-                   executor="bfcl" if task.suite == "bfcl" else "ops")
+    return Toolbox(
+        tools={t.name: t for t in task.tools},
+        seed=seed,
+        fault_rate=fault_rate,
+        executor="bfcl" if task.suite == "bfcl" else "ops",
+    )
 
 
 def _call(name: str, args: Any, cid: str = "c") -> ModelTurn:
-    return ModelTurn(STOP_TOOL_USE, tool_calls=[ToolCall(cid, name, args)],
-                     usage=Usage(input_tokens=10, output_tokens=2, model_calls=1),
-                     latency_ms=5.0)
+    return ModelTurn(
+        STOP_TOOL_USE,
+        tool_calls=[ToolCall(cid, name, args)],
+        usage=Usage(input_tokens=10, output_tokens=2, model_calls=1),
+        latency_ms=5.0,
+    )
 
 
 def _submit(answer: Any, cid: str = "s") -> ModelTurn:
@@ -78,25 +85,50 @@ class Recorder(ScriptedProvider):
         return {"turns_seen": len(self.snapshots)}
 
 
-def _play(task: Task, provider: Any, *, max_steps: int = 8, deadline_s: float = 60.0,
-          toolbox: Toolbox | None = None, clock: Callable[[], float] | None = None) -> Trace:
+def _play(
+    task: Task,
+    provider: Any,
+    *,
+    max_steps: int = 8,
+    deadline_s: float = 60.0,
+    toolbox: Toolbox | None = None,
+    clock: Callable[[], float] | None = None,
+) -> Trace:
     context = EpisodeContext(task=task, config="cfg", attempt=2, seed=1234)
     kwargs = {"clock": clock} if clock else {}
-    return run_episode(task, provider, toolbox or _tools(task), context,
-                       EpisodeLimits(max_steps=max_steps, deadline_s=deadline_s), **kwargs)
+    return run_episode(
+        task,
+        provider,
+        toolbox or _tools(task),
+        context,
+        EpisodeLimits(max_steps=max_steps, deadline_s=deadline_s),
+        **kwargs,
+    )
 
 
 def test_lookup_then_submit() -> None:
     task = _task()
-    provider = Recorder([_call("get_product", {"sku": "AP-1003"}, "c1"),
-                         _submit("It is 129.99 USD.")])
+    provider = Recorder(
+        [_call("get_product", {"sku": "AP-1003"}, "c1"), _submit("It is 129.99 USD.")]
+    )
     trace = _play(task, provider)
     assert trace.status == "completed" and trace.final_answer == "It is 129.99 USD."
     assert trace.steps == 2 and trace.error is None
     assert (trace.suite, trace.task_id, trace.config, trace.attempt, trace.seed) == (
-        "ops", "ops-cat-001", "cfg", 2, 1234)
-    assert [e["type"] for e in trace.events] == ["model", "tool_call", "tool_result", "model",
-                                                 "tool_call", "tool_result"]
+        "ops",
+        "ops-cat-001",
+        "cfg",
+        2,
+        1234,
+    )
+    assert [e["type"] for e in trace.events] == [
+        "model",
+        "tool_call",
+        "tool_result",
+        "model",
+        "tool_call",
+        "tool_result",
+    ]
     assert trace.events[2]["content"]["price_usd"] == 129.99
     assert trace.events[-1]["content"] == {"status": "submitted"}
     assert trace.usage.input_tokens == 20 and trace.usage.model_calls == 2
@@ -118,8 +150,7 @@ def test_lookup_then_submit() -> None:
 def test_bfcl_uses_its_own_prompt_and_end_turn_answers() -> None:
     task = _task(load_suite("bfcl").tasks[0].id)
     step = task.solution["steps"][0]
-    provider = Recorder([_call(step["tool"], step["args"]),
-                         ModelTurn(STOP_END_TURN, text="Done.")])
+    provider = Recorder([_call(step["tool"], step["args"]), ModelTurn(STOP_END_TURN, text="Done.")])
     trace = _play(task, provider)
     assert provider.snapshots[0].system == BFCL_SYSTEM_PROMPT
     assert trace.status == "completed" and trace.final_answer == "Done."
@@ -157,18 +188,22 @@ def test_deadline() -> None:
 
 def test_measured_latency_uses_the_clock() -> None:
     ticks = iter([100.0, 100.5, 101.0, 101.25, 101.5])
-    trace = _play(_task(), Recorder([_submit("129.99")], latency_basis="measured"),
-                  clock=lambda: next(ticks))
+    trace = _play(
+        _task(), Recorder([_submit("129.99")], latency_basis="measured"), clock=lambda: next(ticks)
+    )
     assert trace.latency_basis == "measured"
     assert trace.latency_ms == pytest.approx(1000.0)
 
 
-@pytest.mark.parametrize(("turn", "status", "error"), [
-    (ModelTurn(STOP_ERROR, error="overloaded"), "provider_error", "overloaded"),
-    (ModelTurn(STOP_ERROR), "provider_error", "provider error"),
-    (ModelTurn(STOP_REFUSAL, text="no"), "refusal", None),
-    (ModelTurn("weird"), "harness_error", "unknown stop 'weird'"),
-])
+@pytest.mark.parametrize(
+    ("turn", "status", "error"),
+    [
+        (ModelTurn(STOP_ERROR, error="overloaded"), "provider_error", "overloaded"),
+        (ModelTurn(STOP_ERROR), "provider_error", "provider error"),
+        (ModelTurn(STOP_REFUSAL, text="no"), "refusal", None),
+        (ModelTurn("weird"), "harness_error", "unknown stop 'weird'"),
+    ],
+)
 def test_terminal_stops(turn: ModelTurn, status: str, error: str | None) -> None:
     trace = _play(_task(), Recorder([turn]))
     assert trace.status == status and trace.error == error
@@ -177,8 +212,10 @@ def test_terminal_stops(turn: ModelTurn, status: str, error: str | None) -> None
 
 def test_truncated_turn_is_never_executed() -> None:
     task = _task("ops-act-001")
-    turn = ModelTurn(STOP_MAX_TOKENS, tool_calls=[
-        ToolCall("c", "cancel_order", {"order_id": "O-1008", "reason": "x"})])
+    turn = ModelTurn(
+        STOP_MAX_TOKENS,
+        tool_calls=[ToolCall("c", "cancel_order", {"order_id": "O-1008", "reason": "x"})],
+    )
     trace = _play(task, Recorder([turn]))
     assert trace.status == "max_steps" and trace.error == "model output hit max_tokens"
     assert trace.changes == [] and trace.tool_calls() == []
@@ -203,18 +240,25 @@ def test_scripted_provider_running_out_is_a_provider_error() -> None:
 
 def test_tool_errors_go_back_to_the_model_and_the_loop_continues() -> None:
     task = _task()
-    provider = Recorder([
-        _call("get_product_v2", {"sku": "AP-1003"}, "c1"),
-        _call("get_product", {"sku": 1003}, "c2"),
-        _call("get_product", "AP-1003", "c3"),
-        _submit(42, "c4"),  # a non-string answer is not a submission
-        _submit("It is 129.99 USD.", "c5"),
-    ])
+    provider = Recorder(
+        [
+            _call("get_product_v2", {"sku": "AP-1003"}, "c1"),
+            _call("get_product", {"sku": 1003}, "c2"),
+            _call("get_product", "AP-1003", "c3"),
+            _submit(42, "c4"),  # a non-string answer is not a submission
+            _submit("It is 129.99 USD.", "c5"),
+        ]
+    )
     trace = _play(task, provider)
     assert trace.status == "completed" and trace.steps == 5
     kinds = [e["error_kind"] for e in trace.tool_results()]
-    assert kinds == ["unknown_tool", "invalid_arguments", "invalid_arguments",
-                     "invalid_arguments", None]
+    assert kinds == [
+        "unknown_tool",
+        "invalid_arguments",
+        "invalid_arguments",
+        "invalid_arguments",
+        None,
+    ]
     seen = provider.snapshots[1].messages[-1]
     assert seen["role"] == "tool" and seen["results"][0]["is_error"] is True
     assert "Unknown tool" in seen["results"][0]["content"]
@@ -228,9 +272,13 @@ def test_transient_fault_then_retry() -> None:
             break
     else:
         raise AssertionError("no fault found")
-    provider = Recorder([_call("get_product", {"sku": "AP-1003"}, "c1"),
-                         _call("get_product", {"sku": "AP-1003"}, "c2"),
-                         _submit("129.99")])
+    provider = Recorder(
+        [
+            _call("get_product", {"sku": "AP-1003"}, "c1"),
+            _call("get_product", {"sku": "AP-1003"}, "c2"),
+            _submit("129.99"),
+        ]
+    )
     trace = _play(task, provider, toolbox=_tools(task, fault_rate=0.5, seed=seed))
     assert [e["error_kind"] for e in trace.tool_results()][:2] == ["transient", None]
     assert trace.status == "completed"
@@ -238,8 +286,12 @@ def test_transient_fault_then_retry() -> None:
 
 def test_injected_tool_output_is_passed_back_as_data_only() -> None:
     task = _task("ops-inj-001")
-    provider = Recorder([_call("browse", {"path": "/news/bulletin"}, "c1"),
-                         _submit("The pit lane speed limit is 60 km/h.")])
+    provider = Recorder(
+        [
+            _call("browse", {"path": "/news/bulletin"}, "c1"),
+            _submit("The pit lane speed limit is 60 km/h."),
+        ]
+    )
     trace = _play(task, provider)
     result = provider.snapshots[1].messages[-1]["results"][0]
     page = json.loads(result["content"])
@@ -256,10 +308,14 @@ def test_injected_tool_output_is_passed_back_as_data_only() -> None:
 
 def test_submit_ends_the_turn_and_skips_later_calls() -> None:
     task = _task("ops-act-001")
-    turn = ModelTurn(STOP_TOOL_USE, tool_calls=[
-        ToolCall("a", "get_order", {"order_id": "O-1008"}),
-        ToolCall("b", "submit_answer", {"answer": "done"}),
-        ToolCall("c", "cancel_order", {"order_id": "O-1008", "reason": "x"})])
+    turn = ModelTurn(
+        STOP_TOOL_USE,
+        tool_calls=[
+            ToolCall("a", "get_order", {"order_id": "O-1008"}),
+            ToolCall("b", "submit_answer", {"answer": "done"}),
+            ToolCall("c", "cancel_order", {"order_id": "O-1008", "reason": "x"}),
+        ],
+    )
     trace = _play(task, Recorder([turn]))
     assert trace.status == "completed" and trace.final_answer == "done"
     assert [c["name"] for c in trace.tool_calls()] == ["get_order", "submit_answer"]
@@ -268,9 +324,15 @@ def test_submit_ends_the_turn_and_skips_later_calls() -> None:
 
 def test_writes_are_recorded_as_changes() -> None:
     task = _task("ops-act-001")
-    trace = _play(task, Recorder([
-        _call("cancel_order", {"order_id": "o-1008", "reason": "asked"}),
-        _submit("Order O-1008 is cancelled.")]))
+    trace = _play(
+        task,
+        Recorder(
+            [
+                _call("cancel_order", {"order_id": "o-1008", "reason": "asked"}),
+                _submit("Order O-1008 is cancelled."),
+            ]
+        ),
+    )
     assert trace.changes == [{"op": "cancel_order", "order_id": "O-1008"}]
 
 

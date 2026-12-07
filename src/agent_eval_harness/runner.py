@@ -106,8 +106,9 @@ def make_provider(agent: AgentConfig, config: RunConfig) -> Provider:
     if agent.provider == "anthropic":
         from agent_eval_harness.providers.anthropic import AnthropicProvider  # noqa: PLC0415
 
-        return AnthropicProvider(model=str(agent.model), effort=str(agent.effort),
-                                 max_tokens=agent.max_tokens)
+        return AnthropicProvider(
+            model=str(agent.model), effort=str(agent.effort), max_tokens=agent.max_tokens
+        )
     raise ConfigError(f"unknown provider {agent.provider!r}")  # pragma: no cover
 
 
@@ -119,7 +120,7 @@ def worst_case_cost(agent: AgentConfig, task: Task, config: RunConfig) -> float:
         rates = load_prices().price(str(agent.model)).rates_for(10**9)
     except PricingError as exc:
         raise BudgetError(f"no price for {agent.model}: {exc}") from None
-    per_call = (config.max_input_tokens_per_call * rates.input + agent.max_tokens * rates.output)
+    per_call = config.max_input_tokens_per_call * rates.input + agent.max_tokens * rates.output
     return task.max_steps * per_call / 1_000_000
 
 
@@ -127,8 +128,10 @@ def check_spend_allowed(config: RunConfig, env_has_key: bool) -> None:
     if not config.paid:
         return
     if not config.allow_paid or config.budget_usd <= 0:
-        raise BudgetError("this configuration calls a paid API; set allow_paid: true and a "
-                          "positive budget_usd (or AEH_ALLOW_PAID=1 and AEH_BUDGET_USD) to run it")
+        raise BudgetError(
+            "this configuration calls a paid API; set allow_paid: true and a "
+            "positive budget_usd (or AEH_ALLOW_PAID=1 and AEH_BUDGET_USD) to run it"
+        )
     if not env_has_key:
         raise BudgetError("ANTHROPIC_API_KEY is not set in the environment")
 
@@ -160,39 +163,71 @@ def grade_trace(task: Task, trace: Trace, judge: LLMJudge | None = None) -> Resu
         outcome = OUTCOME_PASS if check.passed else OUTCOME_FAIL
     failure = classify(trace, check, outcome)
     return Result(
-        suite=trace.suite, task_id=trace.task_id, category=task.category, config=trace.config,
-        attempt=trace.attempt, agent_kind=trace.agent_kind, status=trace.status,
-        outcome=outcome, grader=check.grader if check else "status",
+        suite=trace.suite,
+        task_id=trace.task_id,
+        category=task.category,
+        config=trace.config,
+        attempt=trace.attempt,
+        agent_kind=trace.agent_kind,
+        status=trace.status,
+        outcome=outcome,
+        grader=check.grader if check else "status",
         code=check.code if check else trace.status,
         reason=(check.reason if check else (trace.error or trace.status))[:300],
         failure_type=failure.failure_type if failure else None,
         failure_evidence=failure.evidence[:300] if failure else None,
-        cost_usd=trace.cost_usd, cost_basis=trace.cost_basis, latency_ms=trace.latency_ms,
-        latency_basis=trace.latency_basis, input_tokens=trace.usage.input_tokens,
-        output_tokens=trace.usage.output_tokens, steps=trace.steps)
+        cost_usd=trace.cost_usd,
+        cost_basis=trace.cost_basis,
+        latency_ms=trace.latency_ms,
+        latency_basis=trace.latency_basis,
+        input_tokens=trace.usage.input_tokens,
+        output_tokens=trace.usage.output_tokens,
+        steps=trace.steps,
+    )
 
 
 def run_job(job: Job, config: RunConfig, ledger: SpendLedger | None = None) -> Trace:
     reserve = worst_case_cost(job.agent, job.task, config)
     if reserve > 0 and (ledger is None or not ledger.reserve(reserve)):
-        return Trace(suite=job.suite, task_id=job.task.id, config=job.agent.name,
-                     attempt=job.attempt, seed=job.seed, agent_kind="live",
-                     status=STATUS_HARNESS_ERROR, error="budget exhausted; attempt not run")
+        return Trace(
+            suite=job.suite,
+            task_id=job.task.id,
+            config=job.agent.name,
+            attempt=job.attempt,
+            seed=job.seed,
+            agent_kind="live",
+            status=STATUS_HARNESS_ERROR,
+            error="budget exhausted; attempt not run",
+        )
     try:
         provider = make_provider(job.agent, config)
-        toolbox = Toolbox(tools={t.name: t for t in job.task.tools}, seed=job.seed,
-                          fault_rate=config.fault_rate if job.suite == "ops" else 0.0,
-                          executor="bfcl" if job.suite == "bfcl" else "ops")
-        context = EpisodeContext(task=job.task, config=job.agent.name, attempt=job.attempt,
-                                 seed=job.seed)
-        trace = run_episode(job.task, provider, toolbox, context,
-                            EpisodeLimits(max_steps=job.task.max_steps,
-                                          deadline_s=config.deadline_s))
+        toolbox = Toolbox(
+            tools={t.name: t for t in job.task.tools},
+            seed=job.seed,
+            fault_rate=config.fault_rate if job.suite == "ops" else 0.0,
+            executor="bfcl" if job.suite == "bfcl" else "ops",
+        )
+        context = EpisodeContext(
+            task=job.task, config=job.agent.name, attempt=job.attempt, seed=job.seed
+        )
+        trace = run_episode(
+            job.task,
+            provider,
+            toolbox,
+            context,
+            EpisodeLimits(max_steps=job.task.max_steps, deadline_s=config.deadline_s),
+        )
     except Exception as exc:  # noqa: BLE001 - a broken job is recorded and excluded, not fatal
-        trace = Trace(suite=job.suite, task_id=job.task.id, config=job.agent.name,
-                      attempt=job.attempt, seed=job.seed, agent_kind="simulated"
-                      if job.agent.provider != "anthropic" else "live",
-                      status=STATUS_HARNESS_ERROR, error=f"{type(exc).__name__}: {exc}"[:500])
+        trace = Trace(
+            suite=job.suite,
+            task_id=job.task.id,
+            config=job.agent.name,
+            attempt=job.attempt,
+            seed=job.seed,
+            agent_kind="simulated" if job.agent.provider != "anthropic" else "live",
+            status=STATUS_HARNESS_ERROR,
+            error=f"{type(exc).__name__}: {exc}"[:500],
+        )
     finally:
         if reserve > 0 and ledger is not None:
             ledger.settle(reserve, 0.0)
@@ -237,12 +272,14 @@ def planted_rates(config: RunConfig, suites: dict[str, Suite]) -> dict[str, Any]
         profile = PRESETS["oracle" if agent.provider == "oracle" else str(agent.profile)]
         out[agent.name] = {
             s: {t.id: round(profile.planted_rate(t), 6) for t in suites[s].tasks}
-            for s in config.suites}
+            for s in config.suites
+        }
     return out
 
 
-def run(config: RunConfig, env_has_key: bool = False,
-        progress: Callable[[int, int], None] | None = None) -> JSON:
+def run(
+    config: RunConfig, env_has_key: bool = False, progress: Callable[[int, int], None] | None = None
+) -> JSON:
     """Execute a configuration and write traces, results and a manifest."""
     check_spend_allowed(config, env_has_key)
     started = datetime.now(UTC)
@@ -253,14 +290,19 @@ def run(config: RunConfig, env_has_key: bool = False,
     out.mkdir(parents=True, exist_ok=True)
     ledger = SpendLedger(config.budget_usd) if config.paid else None
     tasks = {(j.suite, j.task.id): j.task for j in jobs}
-    judge = (LLMJudge(str(config.judge.model), config.judge.effort)
-             if config.judge.kind == "anthropic" else None)
+    judge = (
+        LLMJudge(str(config.judge.model), config.judge.effort)
+        if config.judge.kind == "anthropic"
+        else None
+    )
 
     traces: list[JSON] = []
     results: list[JSON] = []
     partial = out / "traces.partial.jsonl"
-    with partial.open("w", encoding="utf-8") as stream, \
-            ThreadPoolExecutor(max_workers=config.concurrency) as pool:
+    with (
+        partial.open("w", encoding="utf-8") as stream,
+        ThreadPoolExecutor(max_workers=config.concurrency) as pool,
+    ):
         futures: list[Future[Trace]] = [pool.submit(run_job, j, config, ledger) for j in jobs]
         for done, future in enumerate(futures, start=1):
             trace = future.result()
@@ -268,8 +310,7 @@ def run(config: RunConfig, env_has_key: bool = False,
             stream.write(json.dumps(record, sort_keys=True, ensure_ascii=False) + "\n")
             stream.flush()
             traces.append(record)
-            results.append(grade_trace(tasks[(trace.suite, trace.task_id)], trace,
-                                       judge).to_dict())
+            results.append(grade_trace(tasks[(trace.suite, trace.task_id)], trace, judge).to_dict())
             if progress:
                 progress(done, len(jobs))
 
@@ -285,12 +326,19 @@ def run(config: RunConfig, env_has_key: bool = False,
         "run_name": config.name,
         "config": config.to_dict(),
         "config_hash": config.result_hash(),
-        "suites": {s: {"sha256": suites[s].sha256, "tasks": len(suites[s].tasks)}
-                   for s in config.suites},
-        "agents": {a.name: {"provider": a.provider, "profile": a.profile, "model": a.model,
-                            "label": a.label,
-                            "agent_kind": "live" if a.provider == "anthropic" else "simulated"}
-                   for a in config.agents},
+        "suites": {
+            s: {"sha256": suites[s].sha256, "tasks": len(suites[s].tasks)} for s in config.suites
+        },
+        "agents": {
+            a.name: {
+                "provider": a.provider,
+                "profile": a.profile,
+                "model": a.model,
+                "label": a.label,
+                "agent_kind": "live" if a.provider == "anthropic" else "simulated",
+            }
+            for a in config.agents
+        },
         "agent_order": [a.name for a in config.agents],
         "planted_rates": planted_rates(config, suites),
         "jobs": len(jobs),
@@ -303,8 +351,9 @@ def run(config: RunConfig, env_has_key: bool = False,
         "judge_spend_usd": round(judge.cost_usd, 6) if judge else 0.0,
     }
     # Wall time and timestamps differ between runs; everything else is deterministic.
-    (out / "manifest.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n",
-                                       encoding="utf-8")
+    (out / "manifest.json").write_text(
+        json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
     return manifest
 
 
@@ -321,6 +370,18 @@ def load_results(path: str | Path) -> list[Result]:
     return [Result.from_dict(r) for r in load_jsonl(path)]
 
 
-__all__ = ["OUTCOME_EXCLUDED", "BudgetError", "Job", "SpendLedger", "attempt_seed",
-           "grade_trace", "load_jsonl", "load_results", "make_provider", "plan_jobs", "run",
-           "run_job", "worst_case_cost"]
+__all__ = [
+    "OUTCOME_EXCLUDED",
+    "BudgetError",
+    "Job",
+    "SpendLedger",
+    "attempt_seed",
+    "grade_trace",
+    "load_jsonl",
+    "load_results",
+    "make_provider",
+    "plan_jobs",
+    "run",
+    "run_job",
+    "worst_case_cost",
+]

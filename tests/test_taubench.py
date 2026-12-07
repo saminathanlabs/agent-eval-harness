@@ -29,12 +29,21 @@ from agent_eval_harness.taxonomy import TAU_FAILURE_TYPES
 # Helpers -----------------------------------------------------------------------------------
 
 
-@pytest.mark.parametrize(("name", "write"), [
-    ("get_user_details", False), ("find_user_id_by_email", False), ("list_all_airports", False),
-    ("search_direct_flight", False), ("calculate", False), ("think", False),
-    ("transfer_to_human_agents", False), ("book_reservation", True),
-    ("cancel_pending_order", True), ("exchange_delivered_order_items", True),
-])
+@pytest.mark.parametrize(
+    ("name", "write"),
+    [
+        ("get_user_details", False),
+        ("find_user_id_by_email", False),
+        ("list_all_airports", False),
+        ("search_direct_flight", False),
+        ("calculate", False),
+        ("think", False),
+        ("transfer_to_human_agents", False),
+        ("book_reservation", True),
+        ("cancel_pending_order", True),
+        ("exchange_delivered_order_items", True),
+    ],
+)
 def test_is_write(name: str, write: bool) -> None:
     assert is_write(name) is write
 
@@ -55,25 +64,46 @@ def test_canonical_is_order_free_and_compact() -> None:
 
 # compact_trajectory ------------------------------------------------------------------------
 
+
 def _raw(**extra: Any) -> dict[str, Any]:
     record: dict[str, Any] = {
-        "task_id": "7", "trial": 2, "reward": 1.0,
+        "task_id": "7",
+        "trial": 2,
+        "reward": 1.0,
         "info": {
-            "task": {"instruction": "x" * 700,
-                     "actions": [{"name": "cancel_pending_order",
-                                  "kwargs": {"order_id": "#W1", "amount": 10.0}},
-                                 {"name": "get_order_details"}],
-                     "outputs": ["42"]},
+            "task": {
+                "instruction": "x" * 700,
+                "actions": [
+                    {"name": "cancel_pending_order", "kwargs": {"order_id": "#W1", "amount": 10.0}},
+                    {"name": "get_order_details"},
+                ],
+                "outputs": ["42"],
+            },
             "reward_info": {"reward": 1.0, "info": {"r_actions": 1.0, "r_outputs": 1.0}},
         },
         "traj": [
             {"role": "system", "content": "policy text that must not be kept"},
             {"role": "user", "content": "please cancel"},
-            {"role": "assistant", "content": None, "tool_calls": [
-                {"id": "c1", "function": {"name": "get_order_details",
-                                          "arguments": '{"order_id": "#W1"}'}},
-                {"id": "c2", "function": {"name": "cancel_pending_order",
-                                          "arguments": {"order_id": "#W1", "amount": 10.0}}}]},
+            {
+                "role": "assistant",
+                "content": None,
+                "tool_calls": [
+                    {
+                        "id": "c1",
+                        "function": {
+                            "name": "get_order_details",
+                            "arguments": '{"order_id": "#W1"}',
+                        },
+                    },
+                    {
+                        "id": "c2",
+                        "function": {
+                            "name": "cancel_pending_order",
+                            "arguments": {"order_id": "#W1", "amount": 10.0},
+                        },
+                    },
+                ],
+            },
             {"role": "tool", "tool_call_id": "c1", "content": "r" * 300},
             {"role": "tool", "tool_call_id": "c2", "content": "Error: order is delivered"},
             {"role": "assistant", "content": "done", "tool_calls": None},
@@ -93,12 +123,17 @@ def test_compact_trajectory_keeps_what_the_analysis_needs() -> None:
     assert out["instruction"] == "x" * 600
     assert out["gt_actions"] == [
         {"name": "cancel_pending_order", "kwargs": {"order_id": "#W1", "amount": 10}},
-        {"name": "get_order_details", "kwargs": {}}]
+        {"name": "get_order_details", "kwargs": {}},
+    ]
     assert out["gt_outputs"] == ["42"]
     assert out["turns"] == {"user": 2, "assistant": 2}
     first, second = out["calls"]
-    assert first == {"name": "get_order_details", "kwargs": {"order_id": "#W1"},
-                     "error": False, "result": "r" * 160}
+    assert first == {
+        "name": "get_order_details",
+        "kwargs": {"order_id": "#W1"},
+        "error": False,
+        "result": "r" * 160,
+    }
     assert second["kwargs"] == {"order_id": "#W1", "amount": 10}
     assert second["error"] is True and second["result"] == "Error: order is delivered"
     assert "policy text" not in json.dumps(out)
@@ -107,8 +142,12 @@ def test_compact_trajectory_keeps_what_the_analysis_needs() -> None:
 def test_compact_trajectory_of_an_incomplete_episode() -> None:
     raw = _raw(reward=0.0)
     raw["info"] = {"task": {"instruction": "i"}}
-    raw["traj"].append({"role": "assistant", "tool_calls": [
-        {"id": "missing", "function": {"name": "think", "arguments": "{}"}}]})
+    raw["traj"].append(
+        {
+            "role": "assistant",
+            "tool_calls": [{"id": "missing", "function": {"name": "think", "arguments": "{}"}}],
+        }
+    )
     out = compact_trajectory(raw, "sonnet-35-new", "airline")
     assert out["model"] == "claude-3.5-sonnet-20241022"
     assert out["complete"] is False and out["r_actions"] is None and out["r_outputs"] is None
@@ -120,18 +159,29 @@ def test_compact_trajectory_of_an_incomplete_episode() -> None:
 
 # classify ----------------------------------------------------------------------------------
 
-def _rec(calls: list[tuple[str, dict[str, Any], bool]], gt: list[tuple[str, dict[str, Any]]],
-         **extra: Any) -> dict[str, Any]:
-    record = {"reward": 0.0, "complete": True, "r_outputs": None, "gt_outputs": [],
-              "gt_actions": [{"name": n, "kwargs": k} for n, k in gt],
-              "calls": [{"name": n, "kwargs": k, "error": e} for n, k, e in calls]}
+
+def _rec(
+    calls: list[tuple[str, dict[str, Any], bool]],
+    gt: list[tuple[str, dict[str, Any]]],
+    **extra: Any,
+) -> dict[str, Any]:
+    record = {
+        "reward": 0.0,
+        "complete": True,
+        "r_outputs": None,
+        "gt_outputs": [],
+        "gt_actions": [{"name": n, "kwargs": k} for n, k in gt],
+        "calls": [{"name": n, "kwargs": k, "error": e} for n, k, e in calls],
+    }
     record.update(extra)
     return record
 
 
-GT = [("get_order_details", {"order_id": "#W1"}),
-      ("cancel_pending_order", {"order_id": "#W1", "reason": "no longer needed"}),
-      ("modify_user_address", {"user_id": "u1", "zip": "10001"})]
+GT = [
+    ("get_order_details", {"order_id": "#W1"}),
+    ("cancel_pending_order", {"order_id": "#W1", "reason": "no longer needed"}),
+    ("modify_user_address", {"user_id": "u1", "zip": "10001"}),
+]
 CANCEL = ("cancel_pending_order", {"order_id": "#W1", "reason": "no longer needed"}, False)
 MODIFY = ("modify_user_address", {"user_id": "u1", "zip": "10001"}, False)
 
@@ -159,8 +209,12 @@ def test_classify_unauthorized_write() -> None:
 def test_classify_ignores_failed_and_read_calls() -> None:
     # The unauthorized write errored and the read is not a write, so the episode is
     # judged on its successful writes alone.
-    calls = [("refund_order", {}, True), ("get_order_details", {"order_id": "#W9"}, False),
-             CANCEL, MODIFY]
+    calls = [
+        ("refund_order", {}, True),
+        ("get_order_details", {"order_id": "#W9"}, False),
+        CANCEL,
+        MODIFY,
+    ]
     result = classify(_rec(calls, GT, r_outputs=0.0, gt_outputs=["a", "b"]))
     assert result.failure_type == "missing_required_output"
     assert result.tau_fault == "goal_partially_completed"
@@ -177,10 +231,14 @@ def test_classify_wrong_write_arguments() -> None:
 
 def test_classify_numbers_compare_after_normalisation() -> None:
     gt = [("pay", {"amount": 10})]
-    assert classify(_rec([("pay", {"amount": 10.0}, False)], gt)).failure_type == \
-        "state_mismatch_other"
-    assert classify(_rec([("pay", {"amount": "10"}, False)], gt)).failure_type == \
-        "wrong_write_arguments"
+    assert (
+        classify(_rec([("pay", {"amount": 10.0}, False)], gt)).failure_type
+        == "state_mismatch_other"
+    )
+    assert (
+        classify(_rec([("pay", {"amount": "10"}, False)], gt)).failure_type
+        == "wrong_write_arguments"
+    )
 
 
 def test_classify_no_write_taken() -> None:
@@ -200,11 +258,11 @@ def test_classify_state_mismatch_other() -> None:
     duplicate = classify(_rec([CANCEL, CANCEL, MODIFY], GT))
     assert duplicate.failure_type == "state_mismatch_other" and duplicate.tau_fault == "other"
     # Writes match and the outputs scored 1: still graded wrong, so "other".
-    assert classify(_rec([CANCEL, MODIFY], GT, r_outputs=1.0)).failure_type == \
-        "state_mismatch_other"
+    assert (
+        classify(_rec([CANCEL, MODIFY], GT, r_outputs=1.0)).failure_type == "state_mismatch_other"
+    )
     # No writes required and none made.
-    assert classify(_rec([], [("get_order_details", {})])).failure_type == \
-        "state_mismatch_other"
+    assert classify(_rec([], [("get_order_details", {})])).failure_type == "state_mismatch_other"
 
 
 def test_tau_types_cover_the_taxonomy() -> None:
@@ -214,10 +272,21 @@ def test_tau_types_cover_the_taxonomy() -> None:
 
 # Loading and counting ----------------------------------------------------------------------
 
+
 def _line(task_id: int, trial: int, reward: float, complete: bool = True) -> str:
-    return json.dumps({"schema_version": 1, "task_id": task_id, "trial": trial,
-                       "reward": reward, "complete": complete, "r_outputs": None,
-                       "gt_outputs": [], "gt_actions": [], "calls": []})
+    return json.dumps(
+        {
+            "schema_version": 1,
+            "task_id": task_id,
+            "trial": trial,
+            "reward": reward,
+            "complete": complete,
+            "r_outputs": None,
+            "gt_outputs": [],
+            "gt_actions": [],
+            "calls": [],
+        }
+    )
 
 
 def test_load_records() -> None:
@@ -230,17 +299,25 @@ def test_load_records() -> None:
 
 
 def test_task_counts_for() -> None:
-    records = load_records([_line(10, 0, 1.0), _line(2, 0, 0.0), _line(10, 1, 0.5),
-                            _line(2, 1, 1.0), _line(10, 2, 1.0), _line(2, 2, 0.0, False)])
+    records = load_records(
+        [
+            _line(10, 0, 1.0),
+            _line(2, 0, 0.0),
+            _line(10, 1, 0.5),
+            _line(2, 1, 1.0),
+            _line(10, 2, 1.0),
+            _line(2, 2, 0.0, False),
+        ]
+    )
     assert task_counts_for(records) == [TaskCount("2", 1, 3), TaskCount("10", 2, 3)]
 
 
 # analyze -----------------------------------------------------------------------------------
 
+
 def _run(rewards: dict[int, list[float]]) -> list[dict[str, Any]]:
     """Records per task and trial; a reward of -1 marks an incomplete episode."""
-    lines = [_line(t, i, r, complete=r >= 0) for t, rs in rewards.items()
-             for i, r in enumerate(rs)]
+    lines = [_line(t, i, r, complete=r >= 0) for t, rs in rewards.items() for i, r in enumerate(rs)]
     records = load_records(lines)
     for r in records:
         r["reward"] = max(r["reward"], 0.0)
@@ -251,8 +328,14 @@ def test_analyze_small_runs() -> None:
     gpt = _run({1: [1.0, 0.0], 2: [0.0, 0.0], 3: [1.0, 1.0]})
     sonnet = _run({1: [1.0, 1.0], 2: [1.0, -1.0], 3: [1.0, 1.0]})
     airline = _run({1: [1.0, 1.0], 2: [0.0, 1.0]})
-    out = analyze({("gpt-4o", "retail"): gpt, ("sonnet-35-new", "retail"): sonnet,
-                   ("gpt-4o", "airline"): airline}, resamples=50)
+    out = analyze(
+        {
+            ("gpt-4o", "retail"): gpt,
+            ("sonnet-35-new", "retail"): sonnet,
+            ("gpt-4o", "airline"): airline,
+        },
+        resamples=50,
+    )
     assert out["source"] == SOURCE and out["models"] == MODELS
     assert set(out["runs"]) == {"gpt-4o/airline", "gpt-4o/retail", "sonnet-35-new/retail"}
     run = out["runs"]["gpt-4o/retail"]
@@ -289,18 +372,28 @@ def test_analyze_keeps_at_most_three_examples_per_type() -> None:
 
 @pytest.fixture(scope="module")
 def bundled() -> dict[str, Any]:
-    runs = {(m, d): load_records(read_data_bytes(f"taubench/{m}-{d}.jsonl")
-                                 .decode("utf-8").splitlines())
-            for m in MODELS for d in DOMAINS}
+    runs = {
+        (m, d): load_records(
+            read_data_bytes(f"taubench/{m}-{d}.jsonl").decode("utf-8").splitlines()
+        )
+        for m in MODELS
+        for d in DOMAINS
+    }
     return analyze(runs, resamples=100)
 
 
-@pytest.mark.parametrize(("key", "tasks", "trials", "rate"), [
-    ("gpt-4o/airline", 50, 4, 0.42), ("gpt-4o/retail", 115, 4, 0.604),
-    ("sonnet-35-new/airline", 50, 8, 0.46), ("sonnet-35-new/retail", 115, 8, 0.692),
-])
-def test_bundled_pass_rates(bundled: dict[str, Any], key: str, tasks: int, trials: int,
-                            rate: float) -> None:
+@pytest.mark.parametrize(
+    ("key", "tasks", "trials", "rate"),
+    [
+        ("gpt-4o/airline", 50, 4, 0.42),
+        ("gpt-4o/retail", 115, 4, 0.604),
+        ("sonnet-35-new/airline", 50, 8, 0.46),
+        ("sonnet-35-new/retail", 115, 8, 0.692),
+    ],
+)
+def test_bundled_pass_rates(
+    bundled: dict[str, Any], key: str, tasks: int, trials: int, rate: float
+) -> None:
     run = bundled["runs"][key]
     assert run["tasks"] == tasks and run["trials_per_task"] == trials
     assert run["episodes"] == tasks * trials

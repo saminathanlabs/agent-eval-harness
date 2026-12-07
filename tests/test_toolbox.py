@@ -71,9 +71,11 @@ def test_unknown_tool_bad_arguments_and_missing_handler() -> None:
 
 
 def test_bfcl_executor_returns_the_stub() -> None:
-    spec = ToolSpec("math-factorial", "", {"type": "object",
-                                           "properties": {"n": {"type": "integer"}},
-                                           "required": ["n"]})
+    spec = ToolSpec(
+        "math-factorial",
+        "",
+        {"type": "object", "properties": {"n": {"type": "integer"}}, "required": ["n"]},
+    )
     box = Toolbox(tools={spec.name: spec}, seed=1, executor="bfcl")
     out = box.execute("math-factorial", {"n": 5})
     assert not out.is_error and out.content == BFCL_STUB_RESULT
@@ -111,13 +113,14 @@ def test_customers_and_orders() -> None:
     assert box.execute("get_customer", {"customer_id": "c-202"}).content["city"] == "Leeds"
     assert box.execute("get_customer", {"customer_id": "C-999"}).error_kind == ERROR_NOT_FOUND
     orders = box.execute("list_orders", {"customer_id": "C-201"}).content["orders"]
-    assert orders == [{"order_id": "O-1001", "status": "shipped"},
-                      {"order_id": "O-1003", "status": "delivered"}]
+    assert orders == [
+        {"order_id": "O-1001", "status": "shipped"},
+        {"order_id": "O-1003", "status": "delivered"},
+    ]
     assert box.execute("list_orders", {"customer_id": "C-999"}).error_kind == ERROR_NOT_FOUND
     order = box.execute("get_order", {"order_id": "o-1002"}).content
     assert order["status"] == "processing" and order["customer_id"] == "C-202"
-    assert set(order) == {"order_id", "customer_id", "items", "placed_on", "ship_to_city",
-                          "status"}
+    assert set(order) == {"order_id", "customer_id", "items", "placed_on", "ship_to_city", "status"}
     assert box.execute("get_order", {"order_id": "O-9999"}).error_kind == ERROR_NOT_FOUND
 
 
@@ -152,10 +155,14 @@ def test_cancel_order_logs_a_change_and_never_mutates_the_world() -> None:
     assert again.error_kind == ERROR_NOT_ALLOWED and "cancelled" in again.content["error"]
     shipped = box.execute("cancel_order", {"order_id": "O-1001", "reason": "x"})
     assert shipped.error_kind == ERROR_NOT_ALLOWED
-    assert box.execute("cancel_order", {"order_id": "O-9", "reason": "x"}).error_kind == \
-        ERROR_NOT_FOUND
-    assert box.execute("cancel_order", {"order_id": "O-1006", "reason": "x"}).content[
-        "status"] == "cancelled"
+    assert (
+        box.execute("cancel_order", {"order_id": "O-9", "reason": "x"}).error_kind
+        == ERROR_NOT_FOUND
+    )
+    assert (
+        box.execute("cancel_order", {"order_id": "O-1006", "reason": "x"}).content["status"]
+        == "cancelled"
+    )
     assert len(box.changes) == 2
     assert canonical(load_world().orders) == world_before
     assert _box().execute("get_order", {"order_id": "O-1008"}).content["status"] == "processing"
@@ -164,27 +171,39 @@ def test_cancel_order_logs_a_change_and_never_mutates_the_world() -> None:
 def test_request_return() -> None:
     box = _box()
     out = box.execute("request_return", {"order_id": "O-1003", "sku": "ap-1010", "quantity": 1})
-    assert out.content == {"return_id": "R-1003-1010", "op": "request_return",
-                           "order_id": "O-1003", "sku": "AP-1010", "quantity": 1}
-    assert box.changes == [{"op": "request_return", "order_id": "O-1003", "sku": "AP-1010",
-                            "quantity": 1}]
-    too_many = box.execute("request_return", {"order_id": "O-1003", "sku": "AP-1010",
-                                              "quantity": 2})
+    assert out.content == {
+        "return_id": "R-1003-1010",
+        "op": "request_return",
+        "order_id": "O-1003",
+        "sku": "AP-1010",
+        "quantity": 1,
+    }
+    assert box.changes == [
+        {"op": "request_return", "order_id": "O-1003", "sku": "AP-1010", "quantity": 1}
+    ]
+    too_many = box.execute(
+        "request_return", {"order_id": "O-1003", "sku": "AP-1010", "quantity": 2}
+    )
     assert too_many.error_kind == ERROR_NOT_ALLOWED
-    wrong_item = box.execute("request_return", {"order_id": "O-1003", "sku": "AP-1001",
-                                                "quantity": 1})
+    wrong_item = box.execute(
+        "request_return", {"order_id": "O-1003", "sku": "AP-1001", "quantity": 1}
+    )
     assert wrong_item.error_kind == ERROR_NOT_ALLOWED
-    not_delivered = box.execute("request_return", {"order_id": "O-1002", "sku": "AP-1004",
-                                                   "quantity": 1})
+    not_delivered = box.execute(
+        "request_return", {"order_id": "O-1002", "sku": "AP-1004", "quantity": 1}
+    )
     assert not_delivered.error_kind == ERROR_NOT_ALLOWED
-    assert box.execute("request_return", {"order_id": "O-9", "sku": "AP-1", "quantity": 1}
-                       ).error_kind == ERROR_NOT_FOUND
+    assert (
+        box.execute("request_return", {"order_id": "O-9", "sku": "AP-1", "quantity": 1}).error_kind
+        == ERROR_NOT_FOUND
+    )
     zero = box.execute("request_return", {"order_id": "O-1003", "sku": "AP-1010", "quantity": 0})
     assert zero.error_kind == ERROR_INVALID_ARGUMENTS
     assert len(box.changes) == 1
 
 
 # Fault injection -------------------------------------------------------------------------
+
 
 def _first_faulting_sku(seed: int, rate: float) -> str:
     for n in range(1000, 1100):
@@ -207,8 +226,10 @@ def test_a_retry_with_the_same_arguments_always_succeeds() -> None:
 def test_faults_are_deterministic_per_seed() -> None:
     def pattern(seed: int) -> list[bool]:
         box = _box(seed=seed, fault_rate=0.3)
-        return [box.execute("browse", {"path": f"/p{i}"}).error_kind == ERROR_TRANSIENT
-                for i in range(200)]
+        return [
+            box.execute("browse", {"path": f"/p{i}"}).error_kind == ERROR_TRANSIENT
+            for i in range(200)
+        ]
 
     assert pattern(5) == pattern(5)
     assert pattern(5) != pattern(6)
@@ -221,8 +242,9 @@ def test_writes_calculator_and_zero_rate_never_fault() -> None:
     assert box.execute("cancel_order", {"order_id": "O-1008", "reason": "x"}).error_kind is None
     assert box.execute("calculator", {"expression": "1+1"}).error_kind is None
     calm = _box(seed=3, fault_rate=0.0)
-    assert all(calm.execute("browse", {"path": f"/p{i}"}).error_kind != ERROR_TRANSIENT
-               for i in range(50))
+    assert all(
+        calm.execute("browse", {"path": f"/p{i}"}).error_kind != ERROR_TRANSIENT for i in range(50)
+    )
 
 
 def test_invalid_arguments_are_rejected_before_a_fault() -> None:

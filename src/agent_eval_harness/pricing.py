@@ -56,8 +56,12 @@ class PriceTable:
 
 
 def _rates(data: dict[str, Any]) -> Rates:
-    return Rates(float(data["input"]), float(data["output"]), float(data["cache_write"]),
-                 float(data["cache_read"]))
+    return Rates(
+        float(data["input"]),
+        float(data["output"]),
+        float(data["cache_write"]),
+        float(data["cache_read"]),
+    )
 
 
 @cache
@@ -81,6 +85,9 @@ def call_cost(model: str, usage: Usage, table: PriceTable | None = None) -> floa
     price = (table or load_prices()).price(model)
     prompt = usage.input_tokens + usage.cache_read_tokens + usage.cache_write_tokens
     r = price.rates_for(prompt)
-    return (usage.input_tokens * r.input + usage.output_tokens * r.output
-            + usage.cache_write_tokens * r.cache_write
-            + usage.cache_read_tokens * r.cache_read) / MILLION
+    return (
+        usage.input_tokens * r.input
+        + usage.output_tokens * r.output
+        + usage.cache_write_tokens * r.cache_write
+        + usage.cache_read_tokens * r.cache_read
+    ) / MILLION

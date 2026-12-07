@@ -43,9 +43,16 @@ def _slack() -> str:
     return "xo" + "xb-" + "1234-5678-" + "abcd" * 3
 
 
-KEYS = {"anthropic": _anthropic, "openai": _openai, "openai_legacy": _openai_legacy,
-        "github": _github, "github_pat": _github_pat, "aws": _aws, "google": _google,
-        "slack": _slack}
+KEYS = {
+    "anthropic": _anthropic,
+    "openai": _openai,
+    "openai_legacy": _openai_legacy,
+    "github": _github,
+    "github_pat": _github_pat,
+    "aws": _aws,
+    "google": _google,
+    "slack": _slack,
+}
 
 
 @pytest.mark.parametrize("kind", sorted(KEYS))
@@ -65,11 +72,17 @@ def test_bearer_tokens() -> None:
     assert redact_text(f"bearer {token}") == MASK
 
 
-@pytest.mark.parametrize(("template", "name"), [
-    ("x-api-key: {v}", "x-api-key"), ("X-Api-Key={v}", "X-Api-Key"),
-    ('"api_key": "{v}"', '"api_key": "'), ("apikey={v}", "apikey="),
-    ("api-key = {v}", "api-key = "), ('{{"authorization": "{v}"}}', '{"authorization": "'),
-])
+@pytest.mark.parametrize(
+    ("template", "name"),
+    [
+        ("x-api-key: {v}", "x-api-key"),
+        ("X-Api-Key={v}", "X-Api-Key"),
+        ('"api_key": "{v}"', '"api_key": "'),
+        ("apikey={v}", "apikey="),
+        ("api-key = {v}", "api-key = "),
+        ('{{"authorization": "{v}"}}', '{"authorization": "'),
+    ],
+)
 def test_key_value_headers_keep_the_name(template: str, name: str) -> None:
     value = "v" * 6 + "1234567"
     out = redact_text(template.format(v=value))
@@ -78,15 +91,27 @@ def test_key_value_headers_keep_the_name(template: str, name: str) -> None:
 
 
 def test_short_or_ordinary_text_is_kept() -> None:
-    for text in ("sk-short", "api_key: abc", "the task asks for 129.99 USD",
-                 "Bearer token", "sky-high prices", "ask-ant-colony"):
+    for text in (
+        "sk-short",
+        "api_key: abc",
+        "the task asks for 129.99 USD",
+        "Bearer token",
+        "sky-high prices",
+        "ask-ant-colony",
+    ):
         assert redact_text(text) == text
 
 
 def test_redact_walks_nested_structures() -> None:
     key = _anthropic()
-    data: Any = {"events": [{"text": f"leaked {key}"}, ("tuple", key)], key: 1,
-                 "n": 3, "none": None, "ok": True, "f": 1.5}
+    data: Any = {
+        "events": [{"text": f"leaked {key}"}, ("tuple", key)],
+        key: 1,
+        "n": 3,
+        "none": None,
+        "ok": True,
+        "f": 1.5,
+    }
     out = redact(data)
     assert out["events"][0]["text"] == f"leaked {MASK}"
     assert out["events"][1] == ["tuple", MASK]

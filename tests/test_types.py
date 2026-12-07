@@ -21,14 +21,40 @@ from agent_eval_harness.types import (
 )
 
 TOOL: dict[str, Any] = {"name": "lookup", "description": "find", "parameters": {"type": "object"}}
-TASK: dict[str, Any] = {"schema_version": 1, "id": "t-1", "suite": "ops", "category": "lookup",
-        "prompt": "Find it.", "tools": [TOOL], "check": {"type": "contains", "value": "x"},
-        "solution": {"answer": "x"}, "max_steps": 6, "source": "unit test"}
-TRACE: dict[str, Any] = {"suite": "ops", "task_id": "t-1", "config": "cfg", "attempt": 2, "seed": 9,
-         "agent_kind": "simulated", "status": "completed"}
-RESULT: dict[str, Any] = {"suite": "ops", "task_id": "t-1", "category": "lookup", "config": "cfg",
-          "attempt": 2, "agent_kind": "simulated", "status": "completed", "outcome": "pass",
-          "grader": "checker", "code": "ok", "reason": "matched"}
+TASK: dict[str, Any] = {
+    "schema_version": 1,
+    "id": "t-1",
+    "suite": "ops",
+    "category": "lookup",
+    "prompt": "Find it.",
+    "tools": [TOOL],
+    "check": {"type": "contains", "value": "x"},
+    "solution": {"answer": "x"},
+    "max_steps": 6,
+    "source": "unit test",
+}
+TRACE: dict[str, Any] = {
+    "suite": "ops",
+    "task_id": "t-1",
+    "config": "cfg",
+    "attempt": 2,
+    "seed": 9,
+    "agent_kind": "simulated",
+    "status": "completed",
+}
+RESULT: dict[str, Any] = {
+    "suite": "ops",
+    "task_id": "t-1",
+    "category": "lookup",
+    "config": "cfg",
+    "attempt": 2,
+    "agent_kind": "simulated",
+    "status": "completed",
+    "outcome": "pass",
+    "grader": "checker",
+    "code": "ok",
+    "reason": "matched",
+}
 
 
 def _json(data: Any) -> Any:
@@ -48,15 +74,18 @@ def test_task_defaults() -> None:
     assert task.tools == () and task.solution == {} and task.max_steps == 12 and task.source == ""
 
 
-@pytest.mark.parametrize(("change", "message"), [
-    ({"extra": 1}, "unknown keys"),
-    ({"schema_version": 2}, "unsupported schema_version"),
-    ({"max_steps": 0}, "max_steps out of range"),
-    ({"max_steps": 101}, "max_steps out of range"),
-    ({"tools": [{"name": "x"}]}, "tool: missing keys"),
-    ({"tools": [{**TOOL, "returns": {}}]}, "tool: unknown keys"),
-    ({"tools": ["lookup"]}, "tool: expected an object"),
-])
+@pytest.mark.parametrize(
+    ("change", "message"),
+    [
+        ({"extra": 1}, "unknown keys"),
+        ({"schema_version": 2}, "unsupported schema_version"),
+        ({"max_steps": 0}, "max_steps out of range"),
+        ({"max_steps": 101}, "max_steps out of range"),
+        ({"tools": [{"name": "x"}]}, "tool: missing keys"),
+        ({"tools": [{**TOOL, "returns": {}}]}, "tool: unknown keys"),
+        ({"tools": ["lookup"]}, "tool: expected an object"),
+    ],
+)
 def test_task_refuses_drift(change: dict[str, Any], message: str) -> None:
     with pytest.raises(RecordError, match=message):
         Task.from_dict({**TASK, **change})
@@ -85,12 +114,25 @@ def test_usage_add_and_round_trip() -> None:
 
 
 def test_trace_round_trip_and_helpers() -> None:
-    events = [{"type": "model"}, {"type": "tool_call", "name": "a"},
-              {"type": "tool_result", "name": "a"}, {"type": "tool_call", "name": "b"}]
-    trace = Trace(**TRACE, events=events, final_answer="x", usage=Usage(5, 6),
-                  cost_usd=0.25, cost_basis="projected", latency_ms=12.5,
-                  latency_basis="simulated", changes=[{"op": "cancel"}], steps=3,
-                  meta={"k": "v"})
+    events = [
+        {"type": "model"},
+        {"type": "tool_call", "name": "a"},
+        {"type": "tool_result", "name": "a"},
+        {"type": "tool_call", "name": "b"},
+    ]
+    trace = Trace(
+        **TRACE,
+        events=events,
+        final_answer="x",
+        usage=Usage(5, 6),
+        cost_usd=0.25,
+        cost_basis="projected",
+        latency_ms=12.5,
+        latency_basis="simulated",
+        changes=[{"op": "cancel"}],
+        steps=3,
+        meta={"k": "v"},
+    )
     data = _json(trace.to_dict())
     assert data["schema_version"] == 1
     assert Trace.from_dict(data) == trace
@@ -104,18 +146,28 @@ def test_trace_defaults_from_minimal_record() -> None:
     assert trace.events == [] and trace.usage == Usage() and trace.cost_basis == "none"
 
 
-@pytest.mark.parametrize(("field", "value"), [
-    ("status", "finished"), ("agent_kind", "human"), ("cost_basis", "list_price"),
-    ("latency_basis", "wall"),
-])
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [
+        ("status", "finished"),
+        ("agent_kind", "human"),
+        ("cost_basis", "list_price"),
+        ("latency_basis", "wall"),
+    ],
+)
 def test_trace_refuses_unknown_enums(field: str, value: str) -> None:
     with pytest.raises(RecordError, match=f"unknown {field}"):
         Trace.from_dict({**TRACE, field: value})
 
 
-@pytest.mark.parametrize("change", [
-    {"surprise": 1}, {"schema_version": 3}, {"usage": {"bogus": 1}},
-])
+@pytest.mark.parametrize(
+    "change",
+    [
+        {"surprise": 1},
+        {"schema_version": 3},
+        {"usage": {"bogus": 1}},
+    ],
+)
 def test_trace_refuses_drift(change: dict[str, Any]) -> None:
     with pytest.raises(RecordError):
         Trace.from_dict({**TRACE, **change})
