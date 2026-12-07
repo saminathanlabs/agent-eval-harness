@@ -1,0 +1,44 @@
+{
+  "exit_code": 0,
+  "reasons": [
+    "no suite dropped beyond the tolerance"
+  ],
+  "schema_version": 1,
+  "suites": {
+    "bfcl": {
+      "baseline_rate": 0.78,
+      "blocked": false,
+      "candidate_rate": 0.8300000000000001,
+      "completion": 1.0,
+      "difference": {
+        "critical": 2.0226909200368937,
+        "high": 0.1175525659086745,
+        "low": -0.01755256590867451,
+        "mean": 0.049999999999999996,
+        "n_tasks": 40,
+        "se": 0.033397374378603704
+      },
+      "mde_80": 0.11566050533129141,
+      "mode": "regression",
+      "tolerance": 0.02
+    },
+    "ops": {
+      "baseline_rate": 0.8277777777777778,
+      "blocked": false,
+      "candidate_rate": 0.8388888888888889,
+      "completion": 1.0,
+      "difference": {
+        "critical": 2.030107928250345,
+        "high": 0.08335312095041408,
+        "low": -0.06113089872819186,
+        "mean": 0.01111111111111111,
+        "n_tasks": 36,
+        "se": 0.0355853050145787
+      },
+      "mde_80": 0.12219135814274111,
+      "mode": "regression",
+      "tolerance": 0.02
+    }
+  },
+  "verdict": "pass"
+}

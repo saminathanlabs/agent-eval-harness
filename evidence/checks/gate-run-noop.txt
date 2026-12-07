@@ -1,0 +1,7 @@
+$ env PYTHONPATH=src /home/user/.venvs/aeh/bin/python -m agent_eval_harness.cli run configs/gate-noop.yaml --output /tmp/tmp.UyshtqFq0J/noop --quiet
+# commit cf3aa88a76340ec602d48b2e40accf21435b5e13 (uncommitted changes in src, tests, pyproject: 0 files)
+# date 2026-12-07T08:31:51Z
+
+wrote /tmp/tmp.UyshtqFq0J/noop (380 attempts, 0.276 s, spend 0.0 USD)
+
+# exit 0 (expected 0)

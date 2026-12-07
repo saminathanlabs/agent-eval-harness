@@ -1,0 +1,8 @@
+$ env PYTHONPATH=src /home/user/.venvs/aeh/bin/python -m agent_eval_harness.cli suites list
+# commit cf3aa88a76340ec602d48b2e40accf21435b5e13 (uncommitted changes in src, tests, pyproject: 0 files)
+# date 2026-12-07T08:31:43Z
+
+ops: 36 tasks (abstain 4, actions 4, catalog 8, injection 4, orders 8, rubric 2, web 6) sha256 76d63a540897ca69
+bfcl: 40 tasks (function_calling 40) sha256 e53b5718597bda71
+
+# exit 0 (expected 0)

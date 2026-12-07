@@ -1,0 +1,31 @@
+$ /tmp/tmp.3XP3AzIRvx/venv/bin/agent-eval --help
+# commit cf3aa88a76340ec602d48b2e40accf21435b5e13 (uncommitted changes in src, tests, pyproject: 0 files)
+# date 2026-12-07T08:31:50Z
+
+usage: agent-eval [-h] [--version]
+                  {suites,run,report,simulate,baseline,gate,dashboard,taubench,agreement,label,demo}
+                  ...
+
+Evaluate tool-using agents with confidence intervals, a regression gate, judge
+agreement checks and a failure taxonomy.
+
+positional arguments:
+  {suites,run,report,simulate,baseline,gate,dashboard,taubench,agreement,label,demo}
+    suites              list or verify the bundled task suites
+    run                 run a configuration (YAML)
+    report              build report.json and report.md for a run
+    simulate            coverage, hero and gate-power simulations
+    baseline            write a gate baseline from one config of a run
+    gate                compare a run with a baseline (exit 0 pass, 1 block, 2
+                        invalid)
+    dashboard           build the self-contained HTML dashboard
+    taubench            analyse the vendored τ-bench trajectories
+    agreement           judge agreement on the PandaLM human labels
+    label               human labelling: export a blind sheet or import labels
+    demo                offline end-to-end pipeline into one folder
+
+options:
+  -h, --help            show this help message and exit
+  --version             show program's version number and exit
+
+# exit 0 (expected 0)

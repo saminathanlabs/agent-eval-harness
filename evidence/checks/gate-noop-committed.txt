@@ -1,0 +1,15 @@
+$ env PYTHONPATH=src /home/user/.venvs/aeh/bin/python -m agent_eval_harness.cli gate --baseline baselines/baseline.json --run-dir /tmp/tmp.UyshtqFq0J/noop --config candidate
+# commit cf3aa88a76340ec602d48b2e40accf21435b5e13 (uncommitted changes in src, tests, pyproject: 0 files)
+# date 2026-12-07T08:31:51Z
+
+## Gate passed
+
+| Suite | Baseline | Candidate | Change | 95% CI | MDE (80%) | Blocked |
+|---|---|---|---|---|---|---|
+| bfcl | 0.780 | 0.830 | +0.050 | -0.018 to +0.118 | 0.116 | no |
+| ops | 0.828 | 0.839 | +0.011 | -0.061 to +0.083 | 0.122 | no |
+
+- no suite dropped beyond the tolerance
+
+
+# exit 0 (expected 0)

@@ -1,0 +1,7 @@
+$ /tmp/tmp.3XP3AzIRvx/venv/bin/agent-eval --version
+# commit cf3aa88a76340ec602d48b2e40accf21435b5e13 (uncommitted changes in src, tests, pyproject: 0 files)
+# date 2026-12-07T08:31:50Z
+
+agent-eval 0.1.0
+
+# exit 0 (expected 0)

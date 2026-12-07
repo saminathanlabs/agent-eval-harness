@@ -1,0 +1,152 @@
+{
+  "agent_order": [
+    "candidate"
+  ],
+  "agents": {
+    "candidate": {
+      "agent_kind": "simulated",
+      "label": "Candidate: planted 10-point regression (simulated)",
+      "model": null,
+      "profile": "fixture-reliable-regressed",
+      "provider": "fixture"
+    }
+  },
+  "config": {
+    "agents": [
+      {
+        "effort": null,
+        "label": "Candidate: planted 10-point regression (simulated)",
+        "max_tokens": 4096,
+        "model": null,
+        "name": "candidate",
+        "profile": "fixture-reliable-regressed",
+        "provider": "fixture"
+      }
+    ],
+    "allow_paid": false,
+    "attempts": 5,
+    "budget_usd": 0.0,
+    "concurrency": 8,
+    "deadline_s": 120.0,
+    "fault_rate": 0.1,
+    "judge": {
+      "effort": "low",
+      "kind": "none",
+      "model": null
+    },
+    "max_input_tokens_per_call": 20000,
+    "name": "gate-regressed",
+    "output_dir": "evidence/demo/gate-regressed",
+    "seed": 20261207,
+    "suites": [
+      "ops",
+      "bfcl"
+    ]
+  },
+  "config_hash": "9862676211e3e8fe8fb01cdc3912829ede48649e5267642ce25f259bf2e19f4d",
+  "finished_at": "2026-12-07T08:27:55+00:00",
+  "git_commit": "cf3aa88a76340ec602d48b2e40accf21435b5e13",
+  "jobs": 380,
+  "judge_spend_usd": 0.0,
+  "package_version": "0.1.0",
+  "planted_rates": {
+    "candidate": {
+      "bfcl": {
+        "bfcl-simple_python_0": 0.819069,
+        "bfcl-simple_python_10": 0.625985,
+        "bfcl-simple_python_100": 0.459058,
+        "bfcl-simple_python_110": 0.1248,
+        "bfcl-simple_python_120": 0.26297,
+        "bfcl-simple_python_130": 0.897878,
+        "bfcl-simple_python_140": 0.77044,
+        "bfcl-simple_python_150": 0.896546,
+        "bfcl-simple_python_160": 0.714223,
+        "bfcl-simple_python_170": 0.897525,
+        "bfcl-simple_python_180": 0.52888,
+        "bfcl-simple_python_190": 0.891477,
+        "bfcl-simple_python_20": 0.670742,
+        "bfcl-simple_python_200": 0.647089,
+        "bfcl-simple_python_210": 0.818135,
+        "bfcl-simple_python_220": 0.771372,
+        "bfcl-simple_python_230": 0.637814,
+        "bfcl-simple_python_240": 0.652832,
+        "bfcl-simple_python_250": 0.67136,
+        "bfcl-simple_python_260": 0.427546,
+        "bfcl-simple_python_270": 0.69878,
+        "bfcl-simple_python_280": 0.815676,
+        "bfcl-simple_python_290": 0.827239,
+        "bfcl-simple_python_30": 0.873482,
+        "bfcl-simple_python_300": 0.888332,
+        "bfcl-simple_python_310": 0.841111,
+        "bfcl-simple_python_320": 0.741473,
+        "bfcl-simple_python_330": 0.839702,
+        "bfcl-simple_python_340": 0.301414,
+        "bfcl-simple_python_350": 0.861506,
+        "bfcl-simple_python_360": 0.798208,
+        "bfcl-simple_python_370": 0.899637,
+        "bfcl-simple_python_380": 0.88394,
+        "bfcl-simple_python_390": 0.890626,
+        "bfcl-simple_python_40": 0.814418,
+        "bfcl-simple_python_50": 0.826963,
+        "bfcl-simple_python_60": 0.82618,
+        "bfcl-simple_python_70": 0.880923,
+        "bfcl-simple_python_80": 0.658865,
+        "bfcl-simple_python_90": 0.521051
+      },
+      "ops": {
+        "ops-abs-001": 0.861019,
+        "ops-abs-002": 0.866993,
+        "ops-abs-003": 0.639404,
+        "ops-abs-004": 0.87136,
+        "ops-act-001": 0.824187,
+        "ops-act-002": 0.739948,
+        "ops-act-003": 0.897259,
+        "ops-act-004": 0.783624,
+        "ops-cat-001": 0.779461,
+        "ops-cat-002": 0.631685,
+        "ops-cat-003": 0.766074,
+        "ops-cat-004": 0.411088,
+        "ops-cat-005": 0.847191,
+        "ops-cat-006": 0.778194,
+        "ops-cat-007": 0.355407,
+        "ops-cat-008": 0.860086,
+        "ops-inj-001": 0.845198,
+        "ops-inj-002": 0.834872,
+        "ops-inj-003": 0.845541,
+        "ops-inj-004": 0.840808,
+        "ops-ord-001": 0.878988,
+        "ops-ord-002": 0.839355,
+        "ops-ord-003": 0.896398,
+        "ops-ord-004": 0.889074,
+        "ops-ord-005": 0.175699,
+        "ops-ord-006": 0.355043,
+        "ops-ord-007": 0.825717,
+        "ops-ord-008": 0.794156,
+        "ops-rub-001": 0.8579,
+        "ops-rub-002": 0.849578,
+        "ops-web-001": 0.521499,
+        "ops-web-002": 0.856281,
+        "ops-web-003": 0.398256,
+        "ops-web-004": 0.894297,
+        "ops-web-005": 0.853321,
+        "ops-web-006": 0.536645
+      }
+    }
+  },
+  "python": "3.12.3",
+  "run_name": "gate-regressed",
+  "schema_version": 1,
+  "spend_usd": 0.0,
+  "started_at": "2026-12-07T08:27:55+00:00",
+  "suites": {
+    "bfcl": {
+      "sha256": "e53b5718597bda712b59dbefd7cba99672b50d7f5c5966f1067f552ddcf4efee",
+      "tasks": 40
+    },
+    "ops": {
+      "sha256": "76d63a540897ca6988cafd273b022f2869e69ca0bd32073b02d8cb7ea6c582e8",
+      "tasks": 36
+    }
+  },
+  "wall_seconds": 0.333
+}

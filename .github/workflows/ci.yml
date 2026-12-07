@@ -145,6 +145,22 @@ jobs:
             test -s "runs/ci-demo/$f" || { echo "::error::missing runs/ci-demo/$f"; exit 1; }
           done
 
+      # The committed baseline (baselines/baseline.json) is what a real pipeline gates
+      # against. A fresh no-op run must pass it and a fresh regressed run must be blocked.
+      - name: Gate fresh runs against the committed baseline
+        run: |
+          agent-eval run configs/gate-noop.yaml --output runs/ci-gate-noop --quiet
+          agent-eval gate --baseline baselines/baseline.json --run-dir runs/ci-gate-noop \
+            --config candidate
+          agent-eval run configs/gate-regressed.yaml --output runs/ci-gate-regressed --quiet
+          status=0
+          agent-eval gate --baseline baselines/baseline.json \
+            --run-dir runs/ci-gate-regressed --config candidate || status=$?
+          if [ "$status" -ne 1 ]; then
+            echo "::error::regressed run against the committed baseline exited $status, expected 1"
+            exit 1
+          fi
+
       # Re-evaluates the two gates from the demo's own files (deterministic) to append
       # their Markdown tables to the job summary.
       - name: Write gate decisions to the job summary
