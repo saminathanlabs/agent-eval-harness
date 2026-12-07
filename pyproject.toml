@@ -1,0 +1,90 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agent-eval-harness"
+version = "0.1.0"
+description = "Eval harness for tool-using AI agents: repeated runs, confidence intervals, judge calibration, failure taxonomy, a CI regression gate and a telemetry dashboard."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Saminathan Adaikkappan" }]
+keywords = ["llm", "agents", "evaluation", "benchmark", "tool-use", "ci"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Operating System :: OS Independent",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Software Development :: Testing",
+  "Private :: Do Not Upload",
+]
+dependencies = ["PyYAML>=6.0.1,<7"]
+
+[project.optional-dependencies]
+anthropic = ["anthropic>=1.0,<3"]
+openai = ["openai>=1.40,<4"]
+dev = [
+  "pytest>=8.2",
+  "pytest-cov>=5.0",
+  "ruff>=0.6",
+  "mypy>=1.10",
+  "types-PyYAML>=6.0",
+  "bandit>=1.7.9",
+  "pip-audit>=2.7",
+]
+
+[project.scripts]
+agent-eval = "agent_eval_harness.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agent_eval_harness"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/agent_eval_harness", "tests", "README.md", "configs", "docs"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+markers = ["slow: end to end runs that take more than a few seconds"]
+
+[tool.coverage.run]
+source = ["agent_eval_harness"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+fail_under = 85
+exclude_lines = ["pragma: no cover", "if TYPE_CHECKING:", "raise NotImplementedError"]
+omit = ["*/agent_eval_harness/agents/providers/anthropic_provider.py", "*/agent_eval_harness/agents/providers/openai_provider.py"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF", "N", "C4", "PT"]
+ignore = ["S101", "RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S", "N802"]
+
+[tool.mypy]
+python_version = "3.10"
+packages = ["agent_eval_harness"]
+mypy_path = "src"
+strict = false
+warn_unused_ignores = true
+warn_redundant_casts = true
+disallow_untyped_defs = true
+no_implicit_optional = true
+check_untyped_defs = true
+ignore_missing_imports = true
+
+[tool.bandit]
+exclude_dirs = ["tests"]
