@@ -18,7 +18,7 @@ One offline HTML file that lets a reviewer answer five questions in under a minu
 4. Is the grading method trustworthy? (PandaLM human labels)
 5. What does each configuration cost and how slow is it?
 
-## 2. Framing rules (from the advisor review)
+## 2. Framing rules (from the design review)
 
 1. It is calibration telemetry, not a race or leaderboard. No podium, no "winner", no ranking language. Fixtures appear in a fixed order, never sorted by score.
 2. Every number carries a basis badge: `REAL` (recorded model trajectories or human labels), `SIMULATED` (fixtures, simulated latency), `PROJECTED` (cost from a price table, not billed).

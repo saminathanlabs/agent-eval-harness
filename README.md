@@ -2,7 +2,7 @@
 
 Evaluate tool-using AI agents the way you would run an experiment: many attempts per task, pass rates with 95% confidence intervals, a judge that is checked against human labels, a failure taxonomy with evidence, cost and latency per task, and a paired regression gate that blocks a change in CI.
 
-Private portfolio project by Saminathan Labs. MIT license. Python 3.11 and 3.12.
+Portfolio project by Saminathan Labs. MIT license. Python 3.11 and 3.12.
 
 ## What is real and what is simulated
 
@@ -12,7 +12,7 @@ Read this before any number below.
 |---|---|---|---|
 | Harness runs (76 tasks × 3 configurations × 5 attempts) | **Simulated agents** with planted, known per-task success rates, run through the real agent loop, tools and checkers | The intervals cover the known truth; the gate blocks a planted regression and passes a no-op | Anything about a real model. These are not model results and are never ranked |
 | τ-bench analysis | **Real recorded trajectories** of gpt-4o and Claude 3.5 Sonnet (Oct 2024), published by the τ-bench authors (MIT) | The statistics and the failure taxonomy on real model behavior | Current model quality (these runs are from 2024) |
-| Judge agreement | **Real human labels**: PandaLM test set, 999 items, 3 annotators (Apache-2.0) | The kappa method reproduces the published human agreement and rejects two weak recorded judges | That an in-domain judge for these suites is valid. That needs 100+ of the owner's own labels (see [docs/LABELING.md](docs/LABELING.md)) |
+| Judge agreement | **Real human labels**: PandaLM test set, 999 items, 3 annotators (Apache-2.0) | The kappa method reproduces the published human agreement and rejects two weak recorded judges | That an in-domain judge for these suites is valid. That needs at least 100 human labels (see [docs/LABELING.md](docs/LABELING.md)) |
 | Cost | **Projected** from token counts × the published Anthropic price table (retrieved 2026-12-07) | The cost and latency plumbing and the per-task, p50, p95 and cost-per-success views | A real bill. Nothing in this repository called a paid API |
 | Latency | **Simulated** for the fixture agents | The latency plumbing and labels | Real latency |
 
@@ -53,7 +53,7 @@ Full numbers: [evidence/demo/fixtures/report.md](evidence/demo/fixtures/report.m
 Everything below runs offline and spends nothing.
 
 ```bash
-git clone git@github.com:saminathanlabs/agent-eval-harness.git
+git clone https://github.com/saminathanlabs/agent-eval-harness.git
 cd agent-eval-harness
 make install                      # .venv with the hash-locked dev set, package in editable mode
 make demo                         # full pipeline into runs/demo (about 30 seconds)
@@ -68,6 +68,16 @@ pip install .
 agent-eval suites verify
 agent-eval demo --out runs/demo --reps 1000
 ```
+
+With Docker:
+
+```bash
+docker build -t agent-eval-harness .
+docker run --rm agent-eval-harness --version
+docker run --rm agent-eval-harness suites verify
+```
+
+The image is a Linux image for `linux/amd64` and `linux/arm64`. It is meant to run on Linux (including Ubuntu), on macOS with Intel or Apple silicon through Docker Desktop, and on Windows through Docker Desktop with the WSL 2 backend. The CI `docker` job builds it for both platforms and runs `--version` and `suites verify` on each. This is not yet verified: the first CI run on GitHub is the image's first build. No prebuilt image is published.
 
 The demo runs the three simulated configurations, builds the report, runs the coverage and gate-power simulations, writes a baseline, runs the two gate checks (no-op and planted regression) and builds the dashboard.
 
@@ -118,7 +128,7 @@ See [SECURITY.md](SECURITY.md) and the threat model in [docs/03-architecture.md]
 
 ## Quality
 
-821 tests, 99% line coverage, ruff, mypy strict, bandit, pip-audit, a secret scan and a colour contrast check, on Python 3.11 and 3.12. `make lint type test security` runs the same checks as CI. The dashboard passes 39 of 39 hands-on browser checks at four screen widths ([test report](docs/05-test-report.md)). Every acceptance criterion is mapped to its evidence in [AUDIT.md](AUDIT.md).
+821 tests, 99% line coverage, ruff, mypy strict, bandit, pip-audit, a secret scan and a colour contrast check, on Python 3.11 and 3.12. `make lint format-check type cov security` runs the same checks as the CI `quality` and `test` jobs. A separate CI job builds the Docker image for `linux/amd64` and `linux/arm64` and runs it on both. The dashboard passes 39 of 39 hands-on browser checks at four screen widths ([test report](docs/05-test-report.md)). Every acceptance criterion is mapped to its evidence in [AUDIT.md](AUDIT.md).
 
 ## Repository layout
 
@@ -130,8 +140,9 @@ src/agent_eval_harness/data/ frozen suites, synthetic world and site, τ-bench a
 configs/                     fixtures.yaml, gate-noop.yaml, gate-regressed.yaml, live-anthropic.yaml
 baselines/                   committed gate baseline (reliable simulated agent)
 evidence/demo/               the demo run cited in the docs: reports, traces, decisions, dashboard
-docs/                        PRD, epics, design, architecture, reviews, statistics, write-up,
-                             demo script, labeling guide, browser test report
+docs/                        PRD, epics, design, architecture, design review, statistics,
+                             write-up, demo walkthrough, labeling guide, browser test report
+labels/                      model reference labels for the 120-item labeling sample
 tests/                       unit, property and integration tests (network blocked)
 scripts/                     pinned data fetch with sha256 checks, secret scan
 ```
@@ -142,7 +153,7 @@ scripts/                     pinned data fetch with sha256 checks, secret scan
 |---|---|
 | Product | [docs/01-prd.md](docs/01-prd.md), [docs/epics-and-stories.md](docs/epics-and-stories.md) |
 | Design | [docs/02-design.md](docs/02-design.md) |
-| Architecture | [docs/03-architecture.md](docs/03-architecture.md), [reviews](docs/reviews/) |
+| Architecture | [docs/03-architecture.md](docs/03-architecture.md), [docs/design-review.md](docs/design-review.md) |
 | Method | [docs/STATISTICS.md](docs/STATISTICS.md), [docs/LABELING.md](docs/LABELING.md) |
 | Test | [docs/05-test-report.md](docs/05-test-report.md) |
 | Audit | [AUDIT.md](AUDIT.md) |
@@ -152,6 +163,6 @@ scripts/                     pinned data fetch with sha256 checks, secret scan
 ## Limits
 
 1. No live model was run. Real model behavior comes only from recorded 2024 τ-bench trajectories.
-2. The in-domain judge is not validated. The agreement method is validated on PandaLM, which is a different task (three-way pairwise preference).
+2. The in-domain judge is not validated against people. The agreement method is validated on PandaLM, which is a different task (three-way pairwise preference). Two different models labeled the 120-item blind sample as reference labels ([labels/](labels/)); where they agree (119 items) they match the harness verdict on every item. These are model labels, not human labels. The owner reviewed the one item the models disagree on and labeled it fail, which also matches the harness.
 3. The `ops` web is synthetic and offline; it does not measure robustness on the real web.
 4. Cost is projected and fixture latency is simulated. Both are labeled everywhere they appear.

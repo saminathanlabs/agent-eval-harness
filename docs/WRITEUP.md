@@ -52,7 +52,7 @@ The simulated agents are calibration instruments, not models, and are never rank
 2. **Security.** Keys only from the environment; one trace writer redacts key-like strings; tools run on a read-only in-memory world with a bounded AST calculator and a fail-closed schema validator; the dashboard escapes all data and runs under a hash-based CSP with no network access; CI pins actions by commit SHA, installs tools from a hash-locked file and runs bandit, pip-audit and a secret scan.
 3. **Cost safety.** Paid runs are off by default and need an explicit flag, a positive budget and a key. A shared ledger reserves the worst-case cost of each call before it is made, so concurrent workers cannot overshoot.
 4. **Provenance.** Every vendored file is pinned to an upstream commit with its sha256 and license in a manifest that is checked on every load.
-5. **Process.** Product requirements, epics and stories, design spec and architecture came first, each reviewed by an independent advisor and engineer pass before code; a hands-on browser test with screenshots and an audit that maps every acceptance criterion to evidence came last.
+5. **Process.** Product requirements, epics and stories, design spec and architecture came first, each checked in a product review and an engineering review before code ([design review](design-review.md)); a hands-on browser test with screenshots and an audit that maps every acceptance criterion to evidence came last.
 
 ## Limits
 

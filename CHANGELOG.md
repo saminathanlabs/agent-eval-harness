@@ -4,7 +4,7 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ## [0.1.0] - 2026-12-07
 
-First release, built on branch `build/v1-harness`.
+First public release. Built on branch `build/v1-harness` and prepared for publication on `build/v2-public-readiness`.
 
 ### Added
 
@@ -20,9 +20,12 @@ First release, built on branch `build/v1-harness`.
 - JSON and Markdown reports and a self-contained HTML dashboard (Race Telemetry style) under a strict Content Security Policy.
 - CLI `agent-eval` with `suites`, `run`, `report`, `simulate`, `baseline`, `gate`, `dashboard`, `taubench`, `agreement`, `label` and `demo`.
 - CI on Python 3.11 and 3.12: ruff lint and format, mypy strict, pytest with coverage, bandit, pip-audit, secret scan, a colour contrast check, package build and the gate demo; actions pinned by commit SHA and tools installed from a hash-locked file.
-- Dockerfile (non-root, pinned base image), Makefile, `.env.example`.
+- Dockerfile (non-root, base image pinned by digest to a multi-platform index, ships `LICENSE` and `NOTICE`), Makefile, `.env.example`, and a `.gitattributes` that keeps LF line endings so the hash-checked data stays intact on Windows.
+- CI job that builds the Docker image for `linux/amd64` and `linux/arm64` and runs it on both platforms. Nothing is pushed to a registry.
 - Evidence tooling: `scripts/collect_evidence.sh` records 21 checks with the command, commit, time and exit code; `scripts/browser_check.py` runs the design's manual test plan in a real browser (39 checks with screenshots); `scripts/check_contrast.py` checks text, chart marks and button borders against WCAG contrast (also in CI and `make security`).
-- Documentation: PRD, epics and stories, design spec, architecture with two reviews, statistics, write-up, demo script, labeling guide, browser test report, audit.
+- Documentation: PRD, epics and stories, design spec, architecture, design review, statistics, write-up, demo walkthrough, labeling guide, browser test report, audit.
+- Model reference labels for the 120-item labeling sample from two different models, with their agreement and the owner's label, from human review, for the one item they disagree on (`labels/`).
+- Pre-release secret scan of the working tree and full history (`evidence/checks/pre-release-secret-scan.md`).
 
 ### Fixed
 

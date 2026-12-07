@@ -6,8 +6,8 @@
 | Date | 2026-12-07 |
 | Owner | saminathanlabs |
 | Phase | 1 of 6 (product, design, architecture, build, test, audit) |
-| Related | [Epics and stories](epics-and-stories.md), [Design](02-design.md), [Architecture](03-architecture.md), [Review changes](reviews/changes-from-review.md) |
-| Change log | v1 drafted; v2 applies the [review changes](reviews/changes-from-review.md); v2.1 names the spend switch as built (NFR-02, E3 story) |
+| Related | [Epics and stories](epics-and-stories.md), [Design](02-design.md), [Architecture](03-architecture.md), [Design review](design-review.md) |
+| Change log | v1 drafted; v2 applies the [design review](design-review.md); v2.1 names the spend switch as built (NFR-02, E3 story); v2.2 records the owner's decision to publish the repository after v0.1.0 (constraint 2, non-goal 5) |
 
 ## 1. Problem
 
@@ -69,7 +69,7 @@ The harness is evaluated as carefully as the agents it measures. Fixtures with p
 | Resume of interrupted runs | Offline runs finish in seconds; live runs are the case that needs it |
 | OpenAI-compatible adapter (Ollama, vLLM) | No local model was available in the build environment, so it could not be tested |
 | Pairwise judge mode | Never runs here; agreement method is validated on PandaLM labels instead |
-| Dependabot, Python 3.10 and 3.13 in CI | Hygiene with little signal on a private repo; 3.11 and 3.12 are tested |
+| Dependabot, Python 3.10 and 3.13 in CI | Hygiene with little signal on a portfolio repository with no users; 3.11 and 3.12 are tested |
 | In-domain judge kappa | Needs ≥ 100 labels from a person; tooling ships, the number is not claimed |
 | Live model runs | Cost money; adapter ships with tests against SDK-shaped fakes |
 
@@ -79,7 +79,7 @@ The harness is evaluated as carefully as the agents it measures. Fixtures with p
 2. A hosted service, database or multi-tenant UI. Artifacts are files.
 3. Browsing the live internet from evaluated agents.
 4. Ranking commercial models. Fixture numbers are not model results.
-5. Spending money or publishing anything. The repository stays private.
+5. Spending money, or publishing anything during the build. The repository stayed private until the owner decided to publish it after v0.1.0.
 
 ## 6. Requirements
 
@@ -134,15 +134,15 @@ The harness is evaluated as carefully as the agents it measures. Fixtures with p
 | AC-11 | Tests and CI | pytest and coverage output, workflow file |
 | AC-12 | Security controls | Scan outputs (bandit, pip-audit, secret scan), SECURITY.md, sandbox, schema, redaction and XSS tests |
 | AC-13 | Two-page write-up and 3-minute demo script | docs/WRITEUP.md, docs/DEMO_SCRIPT.md |
-| AC-14 | Zero spend, nothing public | Spend guard tests, repository visibility check before each push |
+| AC-14 | Zero spend, nothing public during the build | Spend guard tests, repository visibility check before each push |
 
 ## 8. Constraints and assumptions
 
 1. No money: no paid API calls. Live model runs are documented and opt-in.
-2. Private: the repository is private and nothing is published.
+2. Private during the build: nothing was published while the work was in progress. Publishing afterwards was the owner's decision and followed a secret scan of the full history.
 3. Public or synthetic data only. Nothing from any employer, client or private source.
-4. The build environment had no access to local model weights (Ollama or Hugging Face), so no LLM agent or judge runs here. Fixtures exercise the harness; real model behavior comes from recorded public trajectories.
-5. The in-domain judge is not validated in v0.1. The agreement method is validated on a public human-labeled set, and the labeling workflow is ready for the owner's labels.
+4. The build environment had no access to local model weights (Ollama or Hugging Face), so no LLM agent or judge runs in the recorded evidence. Fixtures exercise the harness; real model behavior comes from recorded public trajectories.
+5. The in-domain judge is not validated in v0.1. The agreement method is validated on a public human-labeled set, and the labeling workflow is ready for human labels.
 
 ## 9. Risks
 
@@ -158,9 +158,9 @@ The harness is evaluated as carefully as the agents it measures. Fixtures with p
 
 ## 10. Milestones
 
-1. Planning: PRD, epics and stories, architecture, two independent reviews, changes recorded.
+1. Planning: PRD, epics and stories, architecture, a product review and an engineering review, changes recorded.
 2. Design: dashboard spec.
 3. Build: core, suites, providers, runner, stats, judge and agreement, taxonomy, gate, report, dashboard.
 4. Quality: tests, CI, security scans, fixture validation, τ-bench analysis, baseline.
 5. Test: hands-on browser pass with screenshots.
-6. Audit and handover: AUDIT.md, write-up, demo script, push to the private repository.
+6. Audit and handover: AUDIT.md, write-up, demo walkthrough, push to the repository.

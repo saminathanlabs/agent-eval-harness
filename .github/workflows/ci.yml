@@ -4,7 +4,9 @@
 #   * Read-only token, no secrets, no pull_request_target: nothing here can write to
 #     the repository or reach a paid API. The anthropic extra is never installed and
 #     the harness's own paid-run switch is held off below.
-#   * Every dependency comes from the hash-locked requirements/ci.txt.
+#   * Every Python dependency of the test jobs comes from the hash-locked
+#     requirements/ci.txt. The docker job builds from the Dockerfile, whose base image
+#     is pinned by digest.
 #   * Every action is pinned to a full commit SHA (tag in the trailing comment). The
 #     SHAs were read from each action's own git tags on github.com.
 
@@ -239,3 +241,55 @@ jobs:
               sys.exit(f"{wheels[0]} is missing {missing}")
           print(f"{wheels[0]}: {len(names)} files, dashboard assets present")
           EOF
+
+  docker:
+    name: Docker image (linux/amd64 and linux/arm64)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The base image is pinned by digest in the Dockerfile. That digest must be a
+      # multi-platform index that covers both target platforms.
+      - name: Check the pinned base image covers both platforms
+        run: |
+          base="$(sed -n 's/^ARG PYTHON_IMAGE=//p' Dockerfile)"
+          test -n "$base" || { echo "::error::no ARG PYTHON_IMAGE in Dockerfile"; exit 1; }
+          echo "Base image: $base"
+          platforms="$(docker buildx imagetools inspect "$base" --format '{{json .Manifest}}' \
+            | python3 -c 'import json, sys
+          index = json.load(sys.stdin)
+          for m in index.get("manifests", []):
+              p = m.get("platform", {})
+              print(p.get("os", "") + "/" + p.get("architecture", ""))')"
+          echo "$platforms"
+          for want in linux/amd64 linux/arm64; do
+            grep -qx "$want" <<<"$platforms" || { echo "::error::$base has no $want image"; exit 1; }
+          done
+
+      - name: Set up QEMU (runs the arm64 build on an amd64 runner)
+        uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
+        with:
+          platforms: arm64
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      # Build only. Nothing is pushed to any registry.
+      - name: Build for linux/amd64 and linux/arm64
+        run: docker buildx build --platform linux/amd64,linux/arm64 -t agent-eval-harness:ci .
+
+      # Load each platform's image and run it, so the check covers a working CLI and
+      # its bundled data, not only a finished build.
+      - name: Run the image on each platform
+        run: |
+          for platform in linux/amd64 linux/arm64; do
+            tag="agent-eval-harness:ci-${platform#linux/}"
+            docker buildx build --platform "$platform" --load -t "$tag" .
+            echo "== $platform"
+            docker run --rm --platform "$platform" "$tag" --version
+            docker run --rm --platform "$platform" "$tag" suites verify
+          done
