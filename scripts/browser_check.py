@@ -2,14 +2,15 @@
 
     python scripts/browser_check.py DASHBOARD.html REPORT.json GATE_DIR OUT_DIR [--chrome PATH]
 
-It opens the dashboard in headless Chromium with Playwright and, at 1440, 768,
-390 and 360 px wide:
+It opens the dashboard in headless Chromium with Playwright. At 1440, 768, 390
+and 360 px wide it takes a screenshot of the first screen and of the whole page
+and checks for horizontal overflow, console errors, page errors and network
+requests. At 1440 and 390 px it also:
 
-* takes a screenshot of the first screen and of the whole page,
-* checks for horizontal overflow, console errors, page errors and network requests,
 * walks the page with the Tab key and checks every stop shows a focus ring,
 * opens and closes the table views, one by one and with "Show all tables",
 * shows a chart tooltip by pointer and by keyboard focus and checks its value,
+* focuses every chart mark and checks its tooltip matches its accessible name,
 * checks every button is at least 44 px tall.
 
 It also checks reduced motion (the hero animation stops), compares numbers on the
@@ -234,6 +235,30 @@ async def run(args: argparse.Namespace) -> int:
                 f"{width}px: tooltip value matches report.json and the table view",
                 f"{100 * rate:.1f}%" in (hover_tip or ""),
                 f"{100 * rate:.1f}%",
+            )
+            # Every chart mark: keyboard focus shows a tooltip with the same
+            # lines as the mark's accessible name.
+            per_mark = await page.evaluate(
+                """(() => {
+                  const marks = [...document.querySelectorAll('[role="img"][tabindex="0"]')];
+                  const tip = document.querySelector('.tip');
+                  const flat = (s) => (s || '').split(', ').join('');
+                  const bad = [];
+                  for (const m of marks) {
+                    m.focus();
+                    const label = m.getAttribute('aria-label');
+                    if (tip.hidden || !label || flat(tip.textContent) !== flat(label)) {
+                      bad.push(label);
+                    }
+                  }
+                  document.activeElement.blur();
+                  return { marks: marks.length, bad: bad.slice(0, 3), nbad: bad.length };
+                })()"""
+            )
+            log.check(
+                f"{width}px: every chart mark shows its tooltip on focus, matching its label",
+                per_mark["marks"] > 0 and per_mark["nbad"] == 0,
+                f"{per_mark['marks']} marks, {per_mark['nbad']} mismatched {per_mark['bad']}",
             )
             small = await page.evaluate(
                 "[...document.querySelectorAll('button')]"
