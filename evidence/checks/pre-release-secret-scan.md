@@ -31,6 +31,15 @@ The history was then rewritten to change commit authorship only. Every rewritten
 
 The owner's label for `L0016` was then added in one more commit on `build/v2-public-readiness`. `python scripts/scan_secrets.py` was run again on the tree, and the changed lines and commit message were checked for keys, tokens and email addresses: no findings.
 
+## Scan after the second history rewrite
+
+The history was then rewritten a second time, to remove two review transcripts and build-environment notes from older versions of the documents ([BRANCHES.md](../../BRANCHES.md#history-rewrite)). That rewrite only removed or reworded text. The rewritten history was scanned again on 2026-12-07:
+
+1. Every file version reachable from any branch or tag (21 commits, 301 distinct file versions), every commit message and the `v0.1.0` tag message, with the key patterns from `scripts/scan_secrets.py` and a check for `.env` files: no findings.
+2. The same file versions and messages for email addresses, IP addresses and home-directory paths: only the fictional dataset addresses and the `/home/user` paths listed below, and `example.com` placeholder addresses in the synthetic test world and the demo outputs.
+3. `python scripts/scan_secrets.py` on the working tree: no findings in 167 files.
+4. Every commit's author and committer, and the tag's tagger, is the owner's GitHub no-reply address.
+
 ## Findings and disposition
 
 | Finding | Where | Disposition |

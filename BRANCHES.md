@@ -22,7 +22,12 @@ The repository was private during the build. On 2026-12-07 the owner decided to 
 
 ## History rewrite
 
-On 2026-12-07, before the repository was made public, the history was rewritten to set the owner as the author and committer of every commit. File contents did not change: each rewritten commit has the same tree as the original. Evidence files and documents written before the rewrite cite the original commit IDs. This table maps them.
+On 2026-12-07, before the repository was made public, the history was rewritten twice:
+
+1. To set the owner as the author and committer of every commit. Each commit kept its tree.
+2. To remove two review transcripts, replaced by the [design review](docs/design-review.md), and build-environment notes from older versions of the documents. Apart from this file and the [scan record](evidence/checks/pre-release-secret-scan.md), the files on `main` did not change.
+
+Evidence files and documents written before the rewrites cite the original commit IDs. This table maps them to the published commits.
 
 | Original | Published | Subject |
 |---|---|---|
