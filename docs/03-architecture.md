@@ -5,7 +5,7 @@
 | Status | v3, as built (v2 was approved for build after review; v3 records where the build differs, see section 11) |
 | Date | 2026-12-07 |
 | Inputs | [PRD](01-prd.md), [Epics and stories](epics-and-stories.md), [Design](02-design.md) |
-| Reviews | [Changes made after review](reviews/changes-from-review.md) |
+| Review | [Design review](design-review.md): findings and the change made for each |
 
 ## 1. Overview
 
@@ -136,7 +136,7 @@ Notation: task i has c_i passes in k_i attempts, p_i = c_i / k_i, n tasks, N = Î
 
 **ADR-005. Agreement method validated on public human labels.** Context: no owner labels on day one, and PandaLM is three-way pairwise preference, not pass or fail. Decision: validate the kappa machinery on PandaLM (999 items, three annotators) and apply the 0.6 bar to recorded judges; ship the labeling workflow for in-domain labels. Consequence: the method is validated; the in-domain judge is explicitly not.
 
-**ADR-006. Self-contained HTML dashboard.** Context: nothing may be published and reviewers should open results offline. Decision: one HTML file with inline CSS, JS and escaped JSON data under a hash-based CSP; no CDN; system font fallbacks. Consequence: works from a file or a CI artifact.
+**ADR-006. Self-contained HTML dashboard.** Context: results must open offline, from a file or a CI artifact, with no server. Decision: one HTML file with inline CSS, JS and escaped JSON data under a hash-based CSP; no CDN; system font fallbacks. Consequence: works from a file or a CI artifact.
 
 **ADR-007. JSONL files instead of a database.** Context: runs are append-only and should be diffable and portable. Decision: JSONL per stage with schema versions. Consequence: no query engine; pandas or DuckDB can read the files.
 

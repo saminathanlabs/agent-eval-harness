@@ -6,7 +6,8 @@
 | Date | 2026-12-07 |
 | Role | Tester (fifth phase, after product, design, architecture and build) |
 | Scope | The package, its CLI, the regression gate, the evidence run and the HTML dashboard |
-| Code under test | Commit `6aed9f1` for `src/`, `tests/` and `pyproject.toml` (unchanged since; later commits touch only scripts and docs) |
+| Code under test | Commit `6aed9f1` for `src/`, `tests/` and `pyproject.toml` (unchanged since; later commits do not change these paths) |
+| Commit IDs | Original IDs from before the 2026-12-07 history rewrite; [BRANCHES.md](../BRANCHES.md#history-rewrite) maps them to the published commits |
 | Result | **Pass.** 21 of 21 automated checks, 39 of 39 hands-on browser checks, 16 of 16 colour contrast pairs. One known accessibility limit is recorded in section 7 |
 
 ## 1. Summary
@@ -14,7 +15,7 @@
 1. **Automated checks: 21 of 21 pass.** 821 tests on Python 3.12 and on Python 3.11, 99.21% line coverage, ruff lint and format, mypy strict, bandit, a secret scan, a colour contrast check, pip-audit, suite checksums, a clean install of the package, the CLI, and the regression gate on fresh runs against the committed baseline (a no-op passes with exit 0, a planted regression blocks with exit 1).
 2. **Hands-on browser test: 39 of 39 pass.** The dashboard was opened from disk in headless Chrome at 1440, 768, 390 and 360 px, walked with the keyboard, hovered, toggled, run with reduced motion, compared with `report.json`, broken on purpose and attacked with hostile strings. Every step of the design's manual test plan is covered (section 4).
 3. **Defects: 4 found in the browser and contrast pass, all fixed and re-tested** (section 6). Earlier defects found by the unit tests and scanners during the build are listed too.
-4. **Not tested here:** the Docker image (not built during this audit), the GitHub Actions run (jobs did not start; an account-level setting) and any live model (no paid calls by design). Section 8 explains each.
+4. **Not tested here:** the Docker image (not built during this audit; the CI `docker` job builds and runs it), the GitHub Actions run (jobs did not start while the repository was private) and any live model (no paid calls by design). Section 8 explains each.
 
 ## 2. Environment
 
@@ -24,7 +25,7 @@
 | Python | 3.12.3 (main) and 3.11.18 (second interpreter) |
 | Browser | Chrome for Testing headless shell 159.0.8154.6, flags `--use-gl=swiftshader --enable-unsafe-swiftshader` |
 | Browser driver | Playwright 1.65.3 (installed outside the project; not a project dependency) |
-| Palette validator | External palette validator `validate_palette.js` (Node, not part of this repository) |
+| Palette validator | External palette validator `validate_palette.js` (Node, not part of this repository); output in [palette-check.txt](test-evidence/browser/palette-check.txt) |
 | Network | Tests block sockets (`tests/conftest.py`); the dashboard is opened from a `file://` URL |
 | Spend | 0 USD. No API key was present and no paid call was made |
 
@@ -171,10 +172,10 @@ The status pair is kept as a known limit because red and green carry the convent
 
 | Item | Why | What exists instead |
 |---|---|---|
-| Docker image | The image was not built in the build environment | `Dockerfile` (base image pinned by digest, no secret baked in, runs as non-root uid `10001`). Build locally with `docker build -t agent-eval-harness .` |
-| GitHub Actions run | Jobs were not started. This is an account-level setting; nothing was changed and nothing was paid | The same checks were run locally and saved in `evidence/checks/`; the workflow is in `.github/workflows/ci.yml` |
+| Docker image | The build environment had no Docker engine, so the image was not built during this audit | `Dockerfile` (base image pinned by digest to a multi-platform index, no secret baked in, runs as non-root uid `10001`). The CI `docker` job builds the image for `linux/amd64` and `linux/arm64` and runs `--version` and `suites verify` on each. The image is meant to run on Linux, on macOS through Docker Desktop, and on Windows through Docker Desktop with the WSL 2 backend; the first CI run on GitHub is the first build. Build locally with `docker build -t agent-eval-harness .` |
+| GitHub Actions run | Jobs were not started while the repository was private. This is an account-level setting, not a workflow error; nothing was changed and nothing was paid | The same checks were run locally and saved in `evidence/checks/`; the workflow is in `.github/workflows/ci.yml` |
 | Live models | No paid calls, by requirement | `configs/live-anthropic.yaml`, off by default, with a spend guard covered by `tests/test_runner.py` |
-| In-domain LLM judge | Needs at least 100 human labels from the owner | The blind labeling workflow and its tests; see [LABELING.md](LABELING.md) |
+| In-domain LLM judge | Needs at least 100 human labels | The blind labeling workflow and its tests; see [LABELING.md](LABELING.md) |
 | Browsers other than Chromium | Not installed here | The page uses standard DOM and SVG only |
 
 ## 9. How to reproduce

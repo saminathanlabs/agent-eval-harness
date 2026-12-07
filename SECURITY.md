@@ -6,9 +6,11 @@ lists what the project defends against, how, and where the evidence lives.
 
 ## Reporting a problem
 
-This is a private repository. Report a suspected vulnerability to the repository owner
-directly, not in an issue. Include the version (`agent-eval --version` or the
-`generated_by` field of a report), the command you ran and what you saw.
+Do not report a suspected vulnerability in a public issue. Report it privately from the
+repository's **Security** tab (**Report a vulnerability**). If that option is not shown,
+open an issue that asks for a private contact and leave out the details. Include the
+version (`agent-eval --version` or the `generated_by` field of a report), the command you
+ran and what you saw.
 
 ## Threat model and controls
 
@@ -16,7 +18,7 @@ directly, not in an issue. Include the version (`agent-eval --version` or the
 |---|---|---|
 | A test or a default run spends money | Live providers are off unless a config sets `allow_paid: true` **and** a positive `budget_usd`, and the API key is in the environment. A spend ledger reserves the worst-case cost of every attempt before it starts and refuses attempts that would exceed the budget. The only live config (`configs/live-anthropic.yaml`) ships with `budget_usd: 0` and `allow_paid: false`. | `src/agent_eval_harness/runner.py` (`SpendLedger`, `worst_case_cost`, `check_spend_allowed`), `tests/test_runner.py` |
 | A test reaches the network | `tests/conftest.py` patches `socket.connect`, `create_connection` and `getaddrinfo` for every test, and removes `ANTHROPIC_API_KEY` from the environment. | `tests/conftest.py` |
-| Secrets in code or history | No key is read except from the environment by the official SDK. `.env.example` holds names only. `.gitignore` excludes `.env`, run outputs and caches. CI runs a secret pattern scan. | `.env.example`, `.gitignore`, `.github/workflows/ci.yml` |
+| Secrets in code or history | No key is read except from the environment by the official SDK. `.env.example` holds names only. `.gitignore` excludes `.env`, run outputs and caches. CI runs a secret pattern scan. Before the repository was made public, the working tree and every commit were scanned for credentials and private data. | `.env.example`, `.gitignore`, `.github/workflows/ci.yml`, `evidence/checks/pre-release-secret-scan.md` |
 | Prompt injection from tool output or task data | Tool results are returned to the model as data, never executed. The fixture suites plant injections in tool output and the taxonomy counts `followed_injection` as a failure type. The LLM judge wraps the answer under review in a tagged block, escapes `<` and `>` inside it and tells the judge to treat the block as data. | `src/agent_eval_harness/toolbox.py`, `src/agent_eval_harness/judge.py`, `tests/test_judge.py` |
 | Code execution from model output | No checker calls `eval`, `exec`, `pickle` or a shell. BFCL answers are graded on the structured tool call the model made (function name and JSON arguments) against the benchmark's accepted values, so model text is never parsed as code. The calculator tool goes through `safe_math`, which walks an `ast` tree against an allowlist of numeric operators and caps exponent size. | `src/agent_eval_harness/checkers.py`, `src/agent_eval_harness/safe_math.py`, `tests/test_safe_math.py` |
 | Cross-site scripting in the dashboard | The page is self-contained with a Content-Security-Policy of `default-src 'none'`. Script and style are allowed only by sha256 hash. Report data is embedded as JSON with `<`, `>`, `&`, U+2028 and U+2029 escaped, and the script builds the DOM with `textContent` and `createElementNS` only. A hostile-string report is rendered in the browser test to prove it. | `src/agent_eval_harness/dashboard.py`, `src/agent_eval_harness/web/app.js`, `tests/test_dashboard.py`, `docs/05-test-report.md` |

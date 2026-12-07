@@ -1,6 +1,6 @@
 # Epics and User Stories
 
-Status: v2, 2026-12-07, revised after the [product and engineering reviews](reviews/changes-from-review.md). Each story has acceptance criteria in Given / When / Then form. Story IDs are referenced from tests (`tests/test_*.py` docstrings) and from [AUDIT.md](../AUDIT.md). Priority: M = must, S = should, D = deferred (designed, not built in v0.1).
+Status: v2, 2026-12-07, revised after the [design review](design-review.md). Each story has acceptance criteria in Given / When / Then form. Story IDs are referenced from tests (`tests/test_*.py` docstrings) and from [AUDIT.md](../AUDIT.md). Priority: M = must, S = should, D = deferred (designed, not built in v0.1).
 
 ## E1. Task suites
 

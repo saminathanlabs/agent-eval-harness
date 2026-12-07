@@ -4,15 +4,16 @@
 |---|---|
 | Date | 2026-12-07 |
 | Scope | Every acceptance criterion in the PRD, the phase trail, the evidence behind each number, the data licenses and every cited source |
-| Code audited | Commit `6aed9f1` for `src/`, `tests/` and `pyproject.toml`; later commits change only scripts and docs |
+| Code audited | Commit `6aed9f1` for `src/`, `tests/` and `pyproject.toml`; later commits do not change `src/`, `tests/` or `pyproject.toml` |
+| Commit IDs | Original IDs from before the 2026-12-07 history rewrite; [BRANCHES.md](BRANCHES.md#history-rewrite) maps them to the published commits |
 | Spend | 0 USD. No API key was present and no paid call was made |
-| Visibility | Private repository. Checked before every push; the last check is in [repo-visibility.txt](evidence/checks/repo-visibility.txt) |
+| Visibility | Private through the build and this audit, checked before every push; the last check is in [repo-visibility.txt](evidence/checks/repo-visibility.txt). The owner later decided to publish the repository after a secret scan of the full history ([pre-release-secret-scan.md](evidence/checks/pre-release-secret-scan.md)) |
 
 ## 1. Result
 
 1. **11 of 14 acceptance criteria are met in full.**
-2. **2 are met locally but not yet in CI** (AC-07 and AC-11). The workflow exists, but GitHub did not start its jobs (an account-level setting). The same checks ran locally and their outputs are committed.
-3. **1 is partly met** (AC-05). The kappa method is validated on 999 real human-labeled items and reproduces the published human agreement. Both recorded LLM judges fail the 0.6 bar. A judge for this project's own suites is **not** validated, because that needs at least 100 labels from the owner, which do not exist yet. The labeling workflow for them is built and tested.
+2. **2 are met locally but not yet in CI** (AC-07 and AC-11). The workflow exists, but GitHub did not start its jobs while the repository was private (an account-level setting, not a workflow error). The same checks ran locally and their outputs are committed.
+3. **1 is partly met** (AC-05). The kappa method is validated on 999 real human-labeled items and reproduces the published human agreement. Both recorded LLM judges fail the 0.6 bar. A judge for this project's own suites is **not** validated, because that needs at least 100 human labels, which do not exist yet. The labeling workflow for them is built and tested. Two different models have since labeled the 120-item blind sample as reference labels: on the 119 items where they agree with each other they match the harness on every item (kappa 1.0). These are model labels, not human labels, so AC-05 stays partly met ([LABELING.md](docs/LABELING.md#model-reference-labels)).
 4. No result, label or source in this repository is made up. Simulated agents are labeled as simulated everywhere their numbers appear.
 
 ## 2. Phase trail
@@ -23,7 +24,7 @@ The work followed the order product, design, architecture, build, test. Every ph
 |---|---|---|---|
 | 1 | Product | [01-prd.md](docs/01-prd.md) (problem, users, scope, 14 acceptance criteria), [epics-and-stories.md](docs/epics-and-stories.md) | `da81f25`, 06:35 UTC |
 | 2 | Design | [02-design.md](docs/02-design.md) (Motion Lab Race Telemetry tokens, layout, states, accessibility, security rules, manual test plan) | `da81f25` |
-| 3 | Architecture | [03-architecture.md](docs/03-architecture.md) (modules, data flow, statistics, threat model), [changes made after review](docs/reviews/changes-from-review.md) | `da81f25` |
+| 3 | Architecture | [03-architecture.md](docs/03-architecture.md) (modules, data flow, statistics, threat model), [design review](docs/design-review.md) (findings and the change made for each) | `da81f25` |
 | 4 | Build | The package, its tests and [CHANGELOG.md](CHANGELOG.md). There is no separate 04 document: the code is the record | `3e5c3cf`, 08:11 UTC |
 | 4a | Method and communication | [STATISTICS.md](docs/STATISTICS.md), [LABELING.md](docs/LABELING.md), [WRITEUP.md](docs/WRITEUP.md), [DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) | `cf3aa88`, 08:27 UTC |
 | 5 | Test | [05-test-report.md](docs/05-test-report.md): 21 automated checks, 39 hands-on browser checks with screenshots, defects found and fixed | `f2cbd60` onward |
@@ -50,7 +51,7 @@ Each line names the evidence file and the command that regenerates it. Paths und
 | AC-11 | Tests and CI | **Met locally; CI run not observed** | 821 tests pass on Python 3.12 and on 3.11; 99.21% line coverage (floor 85%); ruff, ruff format and mypy strict are clean. The workflow runs the same steps | [pytest-py312](evidence/checks/pytest-py312.txt), [pytest-py311](evidence/checks/pytest-py311.txt), [coverage](evidence/checks/coverage.txt), [ruff-lint](evidence/checks/ruff-lint.txt), [ruff-format](evidence/checks/ruff-format.txt), [mypy-strict](evidence/checks/mypy-strict.txt), [ci.yml](.github/workflows/ci.yml) |
 | AC-12 | Security controls | **Met** | bandit reports no high-severity issue; pip-audit finds no known vulnerability; the secret scan finds nothing. Controls and their tests are listed in [SECURITY.md](SECURITY.md). The browser test renders a hostile-strings report and no script runs | [bandit](evidence/checks/bandit.txt), [pip-audit](evidence/checks/pip-audit.txt), [secret-scan](evidence/checks/secret-scan.txt), [colour-contrast](evidence/checks/colour-contrast.txt), [SECURITY.md](SECURITY.md) |
 | AC-13 | Two-page write-up and 3-minute demo script | **Met** | Both documents exist and cite only numbers from the evidence run | [WRITEUP.md](docs/WRITEUP.md), [DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) |
-| AC-14 | Zero spend, nothing public | **Met** | No API key was present; live configs need `allow_paid`, a positive budget and a key, and a spend ledger reserves worst-case cost before each call. The repository is private and was checked before every push. Nothing was published | `tests/test_runner.py`, `tests/conftest.py` (network blocked in tests), [live-anthropic.yaml](configs/live-anthropic.yaml), [repo-visibility.txt](evidence/checks/repo-visibility.txt) |
+| AC-14 | Zero spend, nothing public during the build | **Met** | No API key was present; live configs need `allow_paid`, a positive budget and a key, and a spend ledger reserves worst-case cost before each call. The repository was private through the build and was checked before every push. Nothing was published during the build | `tests/test_runner.py`, `tests/conftest.py` (network blocked in tests), [live-anthropic.yaml](configs/live-anthropic.yaml), [repo-visibility.txt](evidence/checks/repo-visibility.txt) |
 
 ## 4. How the numbers stay honest
 
@@ -78,10 +79,10 @@ Every file, its upstream URL, its sha256 and, for downloaded files, the upstream
 | Limit | Effect | What would close it |
 |---|---|---|
 | No live model was run | Real model behavior comes only from 2024 τ-bench trajectories | Run `configs/live-anthropic.yaml` with a budget, or a local model |
-| In-domain judge not validated | The judge is not claimed valid for these suites | 100+ owner labels through `agent-eval label sample` and `import` ([LABELING.md](docs/LABELING.md)) |
+| In-domain judge not validated | The judge is not claimed valid for these suites. Model reference labels exist for the 120-item sample ([labels/](labels/)), but they are not human labels | 100+ human labels through `agent-eval label sample` and `import` ([LABELING.md](docs/LABELING.md)) |
 | PandaLM's human agreement is on a filtered set | The PandaLM authors removed items with large annotator disagreement (about 2.5K down to about 1K) to keep agreement near 0.85, so the human baseline is optimistic | Stated here and in [STATISTICS.md](docs/STATISTICS.md); the judge bar is applied to the same items |
-| GitHub Actions did not run | No CI log yet | Re-run the workflow once GitHub starts the jobs; nothing else needs to change |
-| Docker image not built here | Image unverified | `docker build -t agent-eval-harness .` on a normal machine |
+| GitHub Actions did not run | No CI log yet | GitHub-hosted runners are free for public repositories, so the jobs are expected to start once the repository is public, and the first run on GitHub will confirm it; nothing in the workflow needs to change |
+| Docker image not built here | Image unverified | The CI `docker` job builds and runs the image for `linux/amd64` and `linux/arm64`; locally, `docker build -t agent-eval-harness .` |
 | Red and green status pair fails colour-vision separation | Some readers cannot tell PASS and BLOCK apart by colour | Already mitigated: icon, word and a "Blocked" column on every verdict |
 | Cost is projected and fixture latency is simulated | Not a real bill or real latency | A paid run would record billed usage |
 
