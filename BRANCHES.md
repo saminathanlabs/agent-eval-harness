@@ -15,6 +15,7 @@
 | `main` | 2026-12-07 | Default branch | Holds released work: v1 merged at `0b5c7a8`, release readiness on 2026-12-07 |
 | `build/v1-harness` | 2026-12-07 | v0.1.0: planning docs, harness, tests, CI, evidence, browser test, audit | Merged into `main` on 2026-12-07 (merge `0b5c7a8`) |
 | `build/v2-public-readiness` | 2026-12-07 | Release readiness for the public repository: documentation clean-up, model reference labels, Docker build in CI, pre-release secret scan | Landed on `main` on 2026-12-07 |
+| `docs/ci-verified` | 2026-12-07 | Record the passing CI run, including the Docker image, in the README, audit and test report | Merged into `main` on 2026-12-07 |
 
 ## Visibility
 

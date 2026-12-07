@@ -77,7 +77,7 @@ docker run --rm agent-eval-harness --version
 docker run --rm agent-eval-harness suites verify
 ```
 
-The image is a Linux image for `linux/amd64` and `linux/arm64`. It is meant to run on Linux (including Ubuntu), on macOS with Intel or Apple silicon through Docker Desktop, and on Windows through Docker Desktop with the WSL 2 backend. The CI `docker` job builds it for both platforms and runs `--version` and `suites verify` on each. This is not yet verified: the first CI run on GitHub is the image's first build. No prebuilt image is published.
+The image is a Linux image for `linux/amd64` and `linux/arm64`. It is meant to run on Linux (including Ubuntu), on macOS with Intel or Apple silicon through Docker Desktop, and on Windows through Docker Desktop with the WSL 2 backend. The CI `docker` job builds it for both platforms and runs `--version` and `suites verify` on each. That job passed in [CI run 47912284113](https://github.com/saminathanlabs/agent-eval-harness/actions/runs/47912284113) on commit `125929c`. No prebuilt image is published.
 
 The demo runs the three simulated configurations, builds the report, runs the coverage and gate-power simulations, writes a baseline, runs the two gate checks (no-op and planted regression) and builds the dashboard.
 
